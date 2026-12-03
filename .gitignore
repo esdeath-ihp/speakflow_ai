@@ -1,0 +1,11 @@
+# Environment secrets — NEVER commit these to git!
+.env
+.env.local
+.env.*.local
+
+# Dependencies & build/deploy artifacts
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
+*.log

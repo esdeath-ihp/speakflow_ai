@@ -1,0 +1,13 @@
+{
+  "name": "speakflow-ai",
+  "version": "1.1.0",
+  "description": "SpeakFlow AI — Cross-Platform Impromptu Speaking Studio with Secure .env Gemini Proxy",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

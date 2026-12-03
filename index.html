@@ -67,7 +67,10 @@
       overflow-x: hidden;
       position: relative;
       min-height: 100vh;
-      transition: background-color 0.45s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeSpeed;
+      transition: background-color 0.3s ease, color 0.25s ease;
     }
 
     html.dark body {
@@ -78,8 +81,13 @@
       font-family: 'Poppins', sans-serif;
     }
 
+    button, a, select, input, textarea, [role="button"], .sf-card-interactive {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     /* ======================================================================
-       SEAMLESS LUMINOUS AURORA BOREALIS BACKGROUND EFFECT
+       120FPS GPU-COMPOSITED LUMINOUS AURORA BACKDROP (ZERO BLUR FILTER COST)
        ====================================================================== */
     #aurora-backdrop {
       position: fixed;
@@ -87,144 +95,133 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
+      contain: strict;
+      transform: translateZ(0);
       background:
-        radial-gradient(circle at 15% 12%, rgba(14, 165, 233, 0.34), transparent 54%),
-        radial-gradient(circle at 84% 16%, rgba(139, 92, 246, 0.30), transparent 56%),
-        radial-gradient(circle at 48% 90%, rgba(16, 185, 129, 0.32), transparent 58%),
+        radial-gradient(circle at 15% 12%, rgba(14, 165, 233, 0.30), transparent 54%),
+        radial-gradient(circle at 84% 16%, rgba(139, 92, 246, 0.26), transparent 56%),
+        radial-gradient(circle at 48% 90%, rgba(16, 185, 129, 0.28), transparent 58%),
         linear-gradient(145deg, #dbeafe 0%, #e0f2fe 36%, #ede9fe 70%, #d1fae5 100%);
-      transition: background 0.5s ease;
     }
 
     html.dark #aurora-backdrop {
       background:
-        radial-gradient(circle at 16% 12%, rgba(14, 165, 233, 0.36), transparent 55%),
-        radial-gradient(circle at 84% 16%, rgba(139, 92, 246, 0.34), transparent 56%),
-        radial-gradient(circle at 48% 90%, rgba(16, 185, 129, 0.32), transparent 58%),
+        radial-gradient(circle at 16% 12%, rgba(14, 165, 233, 0.32), transparent 55%),
+        radial-gradient(circle at 84% 16%, rgba(139, 92, 246, 0.30), transparent 56%),
+        radial-gradient(circle at 48% 90%, rgba(16, 185, 129, 0.28), transparent 58%),
         linear-gradient(150deg, #050a18 0%, #0a152e 50%, #070e20 100%);
     }
 
+    /* Multi-stop soft radial gradients give identical luminous blur with 0px CSS blur pass */
     .aurora-orb {
       position: absolute;
       border-radius: 9999px;
-      will-change: transform, opacity;
-      mix-blend-mode: normal;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      contain: strict;
     }
 
     .aurora-orb-1 {
-      top: -20%;
-      left: -14%;
-      width: 80vw;
-      height: 74vh;
-      background: radial-gradient(circle at 45% 45%, rgba(14, 165, 233, 0.78) 0%, rgba(37, 99, 235, 0.45) 45%, transparent 74%);
-      filter: blur(105px);
-      animation: auroraFloat1 26s ease-in-out infinite alternate;
+      top: -26%;
+      left: -20%;
+      width: 78vw;
+      height: 76vh;
+      background: radial-gradient(circle at 50% 50%,
+        rgba(14, 165, 233, 0.44) 0%,
+        rgba(37, 99, 235, 0.26) 28%,
+        rgba(56, 189, 248, 0.10) 54%,
+        transparent 74%);
+      animation: auroraFloat1 28s ease-in-out infinite alternate;
     }
 
     .aurora-orb-2 {
-      top: -10%;
-      right: -16%;
-      width: 78vw;
-      height: 78vh;
-      background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.74) 0%, rgba(52, 211, 153, 0.42) 45%, transparent 74%);
-      filter: blur(112px);
-      animation: auroraFloat2 31s ease-in-out infinite alternate;
+      top: -16%;
+      right: -22%;
+      width: 76vw;
+      height: 76vh;
+      background: radial-gradient(circle at 50% 50%,
+        rgba(16, 185, 129, 0.40) 0%,
+        rgba(52, 211, 153, 0.22) 30%,
+        rgba(16, 185, 129, 0.08) 55%,
+        transparent 74%);
+      animation: auroraFloat2 32s ease-in-out infinite alternate;
     }
 
     .aurora-orb-3 {
-      bottom: -22%;
-      left: 6%;
-      width: 84vw;
+      bottom: -26%;
+      left: 8%;
+      width: 82vw;
       height: 76vh;
-      background: radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.72) 0%, rgba(168, 85, 247, 0.40) 46%, transparent 75%);
-      filter: blur(118px);
-      animation: auroraFloat3 35s ease-in-out infinite alternate;
+      background: radial-gradient(circle at 50% 50%,
+        rgba(124, 58, 237, 0.38) 0%,
+        rgba(168, 85, 247, 0.20) 30%,
+        rgba(245, 158, 11, 0.08) 56%,
+        transparent 75%);
+      animation: auroraFloat3 36s ease-in-out infinite alternate;
     }
 
-    .aurora-orb-4 {
-      top: 22%;
-      left: 20%;
-      width: 68vw;
-      height: 64vh;
-      background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.56) 0%, rgba(251, 191, 36, 0.28) 44%, transparent 74%);
-      filter: blur(110px);
-      animation: auroraFloat4 29s ease-in-out infinite alternate;
-    }
+    html.dark .aurora-orb-1 { opacity: 0.92; }
+    html.dark .aurora-orb-2 { opacity: 0.90; }
+    html.dark .aurora-orb-3 { opacity: 0.90; }
 
-    .aurora-orb-5 {
-      bottom: -12%;
-      right: -10%;
-      width: 72vw;
-      height: 68vh;
-      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.68) 0%, rgba(16, 185, 129, 0.38) 46%, transparent 75%);
-      filter: blur(120px);
-      animation: auroraFloat5 38s ease-in-out infinite alternate;
+    html.sf-page-hidden .aurora-orb,
+    html.sf-page-hidden .hero-wave-bar,
+    html.sf-page-hidden .sf-video-play-orb::before {
+      animation-play-state: paused !important;
     }
-
-    html.dark .aurora-orb-1 { opacity: 0.96; }
-    html.dark .aurora-orb-2 { opacity: 0.94; }
-    html.dark .aurora-orb-3 { opacity: 0.95; }
-    html.dark .aurora-orb-4 { opacity: 0.80; }
-    html.dark .aurora-orb-5 { opacity: 0.92; }
 
     @keyframes auroraFloat1 {
-      0%   { transform: translate3d(-4%, -3%, 0) scale(0.96) rotate(-8deg); opacity: 0.74; }
-      50%  { transform: translate3d(16%, 12%, 0) scale(1.24) rotate(10deg); opacity: 0.96; }
-      100% { transform: translate3d(6%, 22%, 0) scale(1.08) rotate(-4deg); opacity: 0.80; }
+      0%   { transform: translate3d(-4%, -3%, 0) scale3d(0.96, 0.96, 1); }
+      50%  { transform: translate3d(12%, 9%, 0) scale3d(1.12, 1.12, 1); }
+      100% { transform: translate3d(4%, 16%, 0) scale3d(1.04, 1.04, 1); }
     }
 
     @keyframes auroraFloat2 {
-      0%   { transform: translate3d(5%, -4%, 0) scale(1.05) rotate(6deg); opacity: 0.70; }
-      50%  { transform: translate3d(-18%, 14%, 0) scale(1.28) rotate(-12deg); opacity: 0.94; }
-      100% { transform: translate3d(-8%, 24%, 0) scale(1.00) rotate(8deg); opacity: 0.76; }
+      0%   { transform: translate3d(4%, -4%, 0) scale3d(1.03, 1.03, 1); }
+      50%  { transform: translate3d(-12%, 10%, 0) scale3d(1.14, 1.14, 1); }
+      100% { transform: translate3d(-6%, 16%, 0) scale3d(0.98, 0.98, 1); }
     }
 
     @keyframes auroraFloat3 {
-      0%   { transform: translate3d(-8%, 4%, 0) scale(1.02) rotate(0deg); opacity: 0.68; }
-      50%  { transform: translate3d(14%, -18%, 0) scale(1.30) rotate(14deg); opacity: 0.92; }
-      100% { transform: translate3d(24%, -6%, 0) scale(1.10) rotate(-9deg); opacity: 0.74; }
-    }
-
-    @keyframes auroraFloat4 {
-      0%   { transform: translate3d(-12%, -8%, 0) scale(0.94) rotate(-10deg); opacity: 0.56; }
-      50%  { transform: translate3d(18%, 10%, 0) scale(1.24) rotate(12deg); opacity: 0.86; }
-      100% { transform: translate3d(-4%, 18%, 0) scale(1.04) rotate(-5deg); opacity: 0.62; }
-    }
-
-    @keyframes auroraFloat5 {
-      0%   { transform: translate3d(6%, 6%, 0) scale(1.04) rotate(8deg); opacity: 0.66; }
-      50%  { transform: translate3d(-16%, -16%, 0) scale(1.28) rotate(-14deg); opacity: 0.92; }
-      100% { transform: translate3d(-22%, 4%, 0) scale(0.98) rotate(5deg); opacity: 0.70; }
+      0%   { transform: translate3d(-6%, 4%, 0) scale3d(1.00, 1.00, 1); }
+      50%  { transform: translate3d(10%, -12%, 0) scale3d(1.14, 1.14, 1); }
+      100% { transform: translate3d(16%, -4%, 0) scale3d(1.05, 1.05, 1); }
     }
 
     /* ======================================================================
-       TINTED LIQUID GLASS CARDS, PANELS & SPECULAR REFRACTION
+       TINTED LIQUID GLASS CARDS, PANELS & GPU-OPTIMIZED REFRACTION
        ====================================================================== */
     .sf-card,
     .studio-card {
       position: relative;
+      contain: layout style;
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.26) 0%, rgba(56, 189, 248, 0.08) 55%, rgba(124, 58, 237, 0.07) 100%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(56, 189, 248, 0.08) 55%, rgba(124, 58, 237, 0.07) 100%),
         var(--glass-surface);
-      backdrop-filter: blur(24px) saturate(195%) brightness(1.03);
-      -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.03);
+      backdrop-filter: blur(12px) saturate(145%);
+      -webkit-backdrop-filter: blur(12px) saturate(145%);
       border-radius: 20px;
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background 0.35s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, opacity 0.2s ease;
     }
 
-    .sf-card::before,
-    .studio-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(140deg, rgba(255, 255, 255, 0.90) 0%, rgba(56, 189, 248, 0.28) 45%, rgba(16, 185, 129, 0.30) 100%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+    @media (pointer: coarse) {
+      .sf-card,
+      .studio-card {
+        backdrop-filter: blur(8px) saturate(130%);
+        -webkit-backdrop-filter: blur(8px) saturate(130%);
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.44) 0%, rgba(56, 189, 248, 0.08) 55%, rgba(124, 58, 237, 0.06) 100%),
+          rgba(255, 255, 255, 0.72);
+      }
+      html.dark .sf-card,
+      html.dark .studio-card {
+        background:
+          linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(139, 92, 246, 0.11) 50%, rgba(16, 185, 129, 0.09) 100%),
+          rgba(12, 21, 42, 0.78);
+      }
     }
 
     html.dark .sf-card,
@@ -232,11 +229,6 @@
       background:
         linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(139, 92, 246, 0.12) 50%, rgba(16, 185, 129, 0.10) 100%),
         var(--glass-surface);
-    }
-
-    html.dark .sf-card::before,
-    html.dark .studio-card::before {
-      background: linear-gradient(140deg, rgba(255, 255, 255, 0.28) 0%, rgba(56, 189, 248, 0.22) 45%, rgba(16, 185, 129, 0.28) 100%);
     }
 
     /* Chromatic Liquid Glass Tints for Dashboard Game Cards */
@@ -247,7 +239,7 @@
     }
     html.dark .liquid-tint-gold {
       background:
-        linear-gradient(135deg, rgba(245, 158, 11, 0.24) 0%, rgba(14, 24, 48, 0.64) 60%, rgba(251, 191, 36, 0.12) 100%),
+        linear-gradient(135deg, rgba(245, 158, 11, 0.24) 0%, rgba(14, 24, 48, 0.68) 60%, rgba(251, 191, 36, 0.12) 100%),
         var(--glass-surface);
     }
 
@@ -258,7 +250,7 @@
     }
     html.dark .liquid-tint-blue {
       background:
-        linear-gradient(135deg, rgba(37, 99, 235, 0.26) 0%, rgba(14, 24, 48, 0.64) 60%, rgba(56, 189, 248, 0.14) 100%),
+        linear-gradient(135deg, rgba(37, 99, 235, 0.26) 0%, rgba(14, 24, 48, 0.68) 60%, rgba(56, 189, 248, 0.14) 100%),
         var(--glass-surface);
     }
 
@@ -269,7 +261,7 @@
     }
     html.dark .liquid-tint-teal {
       background:
-        linear-gradient(135deg, rgba(5, 150, 105, 0.26) 0%, rgba(14, 24, 48, 0.64) 60%, rgba(16, 185, 129, 0.14) 100%),
+        linear-gradient(135deg, rgba(5, 150, 105, 0.26) 0%, rgba(14, 24, 48, 0.68) 60%, rgba(16, 185, 129, 0.14) 100%),
         var(--glass-surface);
     }
 
@@ -280,21 +272,26 @@
     }
     html.dark .liquid-tint-purple {
       background:
-        linear-gradient(135deg, rgba(124, 58, 237, 0.26) 0%, rgba(14, 24, 48, 0.64) 60%, rgba(168, 85, 247, 0.14) 100%),
+        linear-gradient(135deg, rgba(124, 58, 237, 0.26) 0%, rgba(14, 24, 48, 0.68) 60%, rgba(168, 85, 247, 0.14) 100%),
         var(--glass-surface);
     }
 
+    .sf-card-interactive {
+      will-change: transform;
+    }
     .sf-card-interactive:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--glass-shadow-hover);
+      transform: translate3d(0, -3px, 0);
       border-color: rgba(37, 99, 235, 0.48);
+    }
+    .sf-card-interactive:active {
+      transform: translate3d(0, 0, 0) scale3d(0.99, 0.99, 1);
     }
 
     .sf-card-selected {
       border-color: var(--sf-blue) !important;
       box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.30), var(--glass-shadow-hover) !important;
       background:
-        linear-gradient(135deg, rgba(37, 99, 235, 0.22) 0%, rgba(255, 255, 255, 0.42) 60%, rgba(14, 165, 233, 0.18) 100%),
+        linear-gradient(135deg, rgba(37, 99, 235, 0.22) 0%, rgba(255, 255, 255, 0.46) 60%, rgba(14, 165, 233, 0.18) 100%),
         var(--glass-surface-strong) !important;
     }
 
@@ -302,7 +299,7 @@
       border-color: #38bdf8 !important;
       box-shadow: 0 0 0 2.5px rgba(56, 189, 248, 0.34), var(--glass-shadow-hover) !important;
       background:
-        linear-gradient(135deg, rgba(56, 189, 248, 0.24) 0%, rgba(14, 26, 52, 0.80) 65%, rgba(124, 58, 237, 0.18) 100%),
+        linear-gradient(135deg, rgba(56, 189, 248, 0.24) 0%, rgba(14, 26, 52, 0.84) 65%, rgba(124, 58, 237, 0.18) 100%),
         var(--glass-surface-strong) !important;
     }
 
@@ -311,34 +308,34 @@
        ====================================================================== */
     .sf-glass-header {
       background:
-        linear-gradient(135deg, rgba(8, 14, 28, 0.90) 0%, rgba(15, 26, 48, 0.84) 55%, rgba(10, 18, 34, 0.92) 100%);
-      backdrop-filter: blur(30px) saturate(195%);
-      -webkit-backdrop-filter: blur(30px) saturate(195%);
+        linear-gradient(135deg, rgba(8, 14, 28, 0.92) 0%, rgba(15, 26, 48, 0.88) 55%, rgba(10, 18, 34, 0.94) 100%);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 12px 34px -8px rgba(4, 9, 20, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 28px -8px rgba(4, 9, 20, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       color: #f8fafc;
+      transform: translateZ(0);
     }
 
     .sf-glass-nav {
       background:
-        linear-gradient(180deg, rgba(12, 21, 40, 0.86) 0%, rgba(17, 29, 54, 0.82) 100%);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
+        linear-gradient(180deg, rgba(12, 21, 40, 0.90) 0%, rgba(17, 29, 54, 0.88) 100%);
       border-bottom: 1px solid rgba(148, 197, 255, 0.18);
-      box-shadow: 0 14px 32px -10px rgba(4, 9, 20, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      box-shadow: 0 12px 26px -10px rgba(4, 9, 20, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
     }
 
     .sf-glass-modal {
       background: var(--glass-surface-strong);
-      backdrop-filter: blur(30px) saturate(185%);
-      -webkit-backdrop-filter: blur(30px) saturate(185%);
+      backdrop-filter: blur(16px) saturate(155%);
+      -webkit-backdrop-filter: blur(16px) saturate(155%);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 28px 65px -15px rgba(10, 20, 40, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 56px -15px rgba(10, 20, 40, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+      transform: translateZ(0);
     }
 
     html.dark .sf-glass-modal {
-      box-shadow: 0 28px 65px -15px rgba(0, 0, 0, 0.78), inset 0 1.5px 1px rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 56px -15px rgba(0, 0, 0, 0.78), inset 0 1.5px 1px rgba(255, 255, 255, 0.16);
     }
 
     /* Dark Mode Overrides for Inner Light Surfaces */
@@ -351,10 +348,10 @@
     html.dark .bg-sfBg\/80,
     html.dark .bg-sfBg\/70,
     html.dark .bg-slate-50 {
-      background-color: rgba(11, 20, 38, 0.68) !important;
+      background-color: rgba(11, 20, 38, 0.72) !important;
     }
     html.dark .bg-white {
-      background-color: rgba(16, 28, 52, 0.84) !important;
+      background-color: rgba(16, 28, 52, 0.86) !important;
     }
     html.dark .border-slate-200,
     html.dark .border-slate-200\/90,
@@ -381,28 +378,42 @@
     ::-webkit-scrollbar-thumb { background: rgba(16, 32, 57, 0.25); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(50, 111, 179, 0.5); }
 
-    /* Recording Pulse */
-    @keyframes pulseRec {
-      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65); }
-      70% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    /* GPU Compositor-Only Recording Pulse (transform + opacity, 0 paint cost) */
+    @keyframes pulseRingGPU {
+      0%   { transform: scale3d(1, 1, 1); opacity: 0.72; }
+      75%  { transform: scale3d(1.16, 1.32, 1); opacity: 0; }
+      100% { transform: scale3d(1.16, 1.32, 1); opacity: 0; }
     }
-    .rec-pulse { animation: pulseRec 1.6s infinite; }
+    .rec-pulse {
+      position: relative;
+      overflow: visible !important;
+    }
+    .rec-pulse::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2.5px solid rgba(225, 29, 72, 0.75);
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: pulseRingGPU 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
 
     /* Interactive Pulse Equalizer on Welcome Stage */
     @keyframes heroWaveBar {
-      0%, 100% { transform: scaleY(0.35); }
-      50% { transform: scaleY(1); }
+      0%, 100% { transform: scale3d(1, 0.35, 1); }
+      50% { transform: scale3d(1, 1, 1); }
     }
     .hero-wave-bar {
       transform-origin: bottom;
+      will-change: transform;
       animation: heroWaveBar 1.4s ease-in-out infinite;
     }
 
     /* Smooth Female AI Voice Assistant Speaking Indicator */
     @keyframes voicePulseBar {
-      0%, 100% { transform: scaleY(0.3); }
-      50% { transform: scaleY(1); }
+      0%, 100% { transform: scale3d(1, 0.3, 1); }
+      50% { transform: scale3d(1, 1, 1); }
     }
     .ai-voice-bar {
       width: 2.5px;
@@ -410,9 +421,10 @@
       border-radius: 999px;
       background-color: #34d399;
       transform-origin: bottom;
-      transform: scaleY(0.35);
-      transition: transform 0.2s ease;
+      transform: scale3d(1, 0.35, 1);
+      transition: transform 0.18s ease;
     }
+    .ai-voice-speaking .ai-voice-bar { will-change: transform; }
     .ai-voice-speaking .ai-voice-bar:nth-child(1) { animation: voicePulseBar 0.6s ease-in-out infinite 0.0s; }
     .ai-voice-speaking .ai-voice-bar:nth-child(2) { animation: voicePulseBar 0.6s ease-in-out infinite 0.16s; }
     .ai-voice-speaking .ai-voice-bar:nth-child(3) { animation: voicePulseBar 0.6s ease-in-out infinite 0.32s; }
@@ -424,28 +436,30 @@
       max-width: 295px;
       aspect-ratio: 1 / 1;
       margin: 0 auto;
+      contain: layout style;
     }
     @media (orientation: landscape) and (max-height: 620px) {
       .dual-wheel-box { max-width: 215px; }
     }
 
     /* ======================================================================
-       SMOOTH MOTION & MICRO-INTERACTION SYSTEM
+       120FPS COMPOSITOR-ONLY MOTION & MICRO-INTERACTION SYSTEM
        ====================================================================== */
     @keyframes sfFadeSlideUp {
-      0% { opacity: 0; transform: translateY(16px) scale(0.992); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale3d(0.992, 0.992, 1); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
     .sf-step-enter {
-      animation: sfFadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: sfFadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
     }
 
     @keyframes sfCardReveal {
-      0% { opacity: 0; transform: translateY(14px) scale(0.985); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: translate3d(0, 12px, 0) scale3d(0.985, 0.985, 1); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
     .sf-stagger {
-      animation: sfCardReveal 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: sfCardReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-delay: var(--sf-delay, 0ms);
     }
 
@@ -454,67 +468,67 @@
       to { opacity: 1; }
     }
     @keyframes sfModalPop {
-      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: translate3d(0, 16px, 0) scale3d(0.96, 0.96, 1); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
     .sf-modal-open {
-      animation: sfModalBackdropIn 0.24s ease-out both;
+      animation: sfModalBackdropIn 0.2s ease-out both;
     }
     .sf-modal-open > div {
-      animation: sfModalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: sfModalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes sfToastSlide {
-      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale3d(0.96, 0.96, 1); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
     .sf-toast-enter {
-      animation: sfToastSlide 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: sfToastSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes sfScorePop {
-      0% { opacity: 0; transform: scale(0.86); }
-      65% { transform: scale(1.04); }
-      100% { opacity: 1; transform: scale(1); }
+      0% { opacity: 0; transform: scale3d(0.88, 0.88, 1); }
+      65% { transform: scale3d(1.03, 1.03, 1); }
+      100% { opacity: 1; transform: scale3d(1, 1, 1); }
     }
     .sf-score-pop {
-      animation: sfScorePop 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: sfScorePop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes sfEditionPulse {
-      0% { opacity: 0.72; transform: scale(0.995); }
-      100% { opacity: 1; transform: scale(1); }
+      0% { opacity: 0.78; transform: scale3d(0.995, 0.995, 1); }
+      100% { opacity: 1; transform: scale3d(1, 1, 1); }
     }
     .sf-edition-transition {
-      animation: sfEditionPulse 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: sfEditionPulse 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Tactile Primary Button Shimmer */
     .sf-btn-primary {
       position: relative;
       overflow: hidden;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
     }
     .sf-btn-primary::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.26) 50%, transparent 75%);
-      transform: translateX(-120%);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 75%);
+      transform: translate3d(-120%, 0, 0);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
     .sf-btn-primary:hover::after {
-      transform: translateX(120%);
+      transform: translate3d(120%, 0, 0);
     }
     .sf-btn-primary:hover {
-      transform: translateY(-1.5px);
+      transform: translate3d(0, -1.5px, 0);
     }
     .sf-btn-primary:active {
-      transform: translateY(0) scale(0.975);
+      transform: translate3d(0, 0, 0) scale3d(0.975, 0.975, 1);
     }
 
-    /* Sliding Edition Switcher (University <-> School Easy) */
+    /* Sliding Edition Switcher (University <-> School) */
     .sf-edition-switch {
       position: relative;
       display: inline-grid;
@@ -542,24 +556,26 @@
       width: calc(50% - 3px);
       border-radius: 11px;
       background: linear-gradient(135deg, #2563EB, #0EA5E9);
-      box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.5);
-      transition: transform 0.38s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.45);
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.32s cubic-bezier(0.34, 1.38, 0.64, 1), background 0.28s ease;
       pointer-events: none;
     }
     .sf-edition-switch[data-edition="school"] .sf-edition-thumb {
-      transform: translateX(100%);
+      transform: translate3d(100%, 0, 0);
       background: linear-gradient(135deg, #059669, #10B981);
-      box-shadow: 0 4px 14px -2px rgba(16, 185, 129, 0.5);
+      box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.45);
     }
     .sf-edition-btn {
       position: relative;
       z-index: 1;
-      padding: 5px 11px;
+      padding: 5px 12px;
       font-size: 11px;
       font-weight: 700;
       font-family: 'Poppins', sans-serif;
       border-radius: 10px;
-      transition: color 0.25s ease;
+      transition: color 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -569,8 +585,8 @@
 
     /* Live Recording Wave Bars */
     @keyframes recWaveAnim {
-      0%, 100% { transform: scaleY(0.28); }
-      50% { transform: scaleY(1); }
+      0%, 100% { transform: scale3d(1, 0.28, 1); }
+      50% { transform: scale3d(1, 1, 1); }
     }
     .sf-rec-bar {
       width: 3px;
@@ -578,6 +594,7 @@
       border-radius: 999px;
       background: #e11d48;
       transform-origin: center;
+      will-change: transform;
       animation: recWaveAnim 0.7s ease-in-out infinite;
     }
 
@@ -588,7 +605,8 @@
       overflow: hidden;
       background: #071021;
       border: 1px solid rgba(148, 197, 255, 0.24);
-      box-shadow: 0 24px 55px -16px rgba(6, 14, 34, 0.55);
+      box-shadow: 0 22px 48px -16px rgba(6, 14, 34, 0.52);
+      contain: layout paint;
     }
     .sf-video-stage {
       position: relative;
@@ -599,21 +617,32 @@
       cursor: pointer;
     }
     .sf-video-play-orb {
+      position: relative;
       width: 68px;
       height: 68px;
       border-radius: 9999px;
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.96), rgba(14, 165, 233, 0.96));
-      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55), 0 16px 34px -8px rgba(14, 165, 233, 0.7);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-      animation: sfPlayPulse 2.4s infinite;
+      box-shadow: 0 14px 30px -8px rgba(14, 165, 233, 0.65);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .sf-video-play-orb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid rgba(56, 189, 248, 0.65);
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: sfPlayPulseGPU 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     .sf-video-play-orb:hover {
-      transform: scale(1.09);
+      transform: scale3d(1.08, 1.08, 1);
     }
-    @keyframes sfPlayPulse {
-      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.52), 0 16px 34px -8px rgba(14, 165, 233, 0.7); }
-      70% { box-shadow: 0 0 0 18px rgba(56, 189, 248, 0), 0 16px 34px -8px rgba(14, 165, 233, 0.7); }
-      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), 0 16px 34px -8px rgba(14, 165, 233, 0.7); }
+    @keyframes sfPlayPulseGPU {
+      0%   { transform: scale3d(1, 1, 1); opacity: 0.72; }
+      70%  { transform: scale3d(1.48, 1.48, 1); opacity: 0; }
+      100% { transform: scale3d(1.48, 1.48, 1); opacity: 0; }
     }
     .sf-video-progress-track {
       position: relative;
@@ -621,15 +650,24 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       cursor: pointer;
-      transition: height 0.15s ease;
+      overflow: hidden;
+      transition: transform 0.15s ease;
     }
     .sf-video-progress-track:hover {
-      height: 8px;
+      transform: scaleY(1.35);
+    }
+    .sf-video-progress-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
     }
 
     @media (prefers-reduced-motion: reduce) {
       .sf-step-enter, .sf-stagger, .sf-modal-open, .sf-modal-open > div,
-      .sf-toast-enter, .sf-score-pop, .sf-video-play-orb, .aurora-orb {
+      .sf-toast-enter, .sf-score-pop, .sf-video-play-orb::before, .aurora-orb, .rec-pulse::before {
         animation: none !important;
         transition-duration: 0.01ms !important;
       }
@@ -639,14 +677,12 @@
 <body class="min-h-screen flex flex-col selection:bg-sfBlue selection:text-white">
 
   <!-- ========================================================================
-       SEAMLESS ULTRA-BLURRED AURORA BOREALIS LIGHT LAYER
+       120FPS GPU-COMPOSITED AURORA BOREALIS LIGHT LAYER
        ======================================================================== -->
   <div id="aurora-backdrop" aria-hidden="true">
     <div class="aurora-orb aurora-orb-1"></div>
     <div class="aurora-orb aurora-orb-2"></div>
     <div class="aurora-orb aurora-orb-3"></div>
-    <div class="aurora-orb aurora-orb-4"></div>
-    <div class="aurora-orb aurora-orb-5"></div>
   </div>
 
   <!-- ========================================================================
@@ -664,7 +700,7 @@
           <span class="font-heading font-extrabold text-base sm:text-lg tracking-tight text-white">SpeakFlow AI</span>
         </button>
 
-        <!-- University <-> School (Easy) Edition Switch -->
+        <!-- University <-> School Edition Switch -->
         <div id="header-edition-switch" class="sf-edition-switch" data-edition="university" role="group" aria-label="Switch Edition">
           <div class="sf-edition-thumb"></div>
           <button type="button" id="btn-edition-uni-hdr" onclick="setEdition('university')" class="sf-edition-btn text-white">
@@ -673,7 +709,7 @@
           </button>
           <button type="button" id="btn-edition-school-hdr" onclick="setEdition('school')" class="sf-edition-btn text-slate-300 hover:text-white">
             <i class="fa-solid fa-school text-[11px]"></i>
-            <span>School Easy</span>
+            <span>School</span>
           </button>
         </div>
       </div>
@@ -777,7 +813,7 @@
               </p>
             </div>
 
-            <!-- Edition Selector Card (University vs School Easy) -->
+            <!-- Edition Selector Card (University vs School) -->
             <div class="p-3.5 rounded-2xl bg-sfBg/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-2.5">
                 <span id="welcome-edition-icon" class="w-9 h-9 rounded-xl bg-sfBlue/15 text-sfBlue flex items-center justify-center text-sm shrink-0 transition-colors">
@@ -795,7 +831,7 @@
                   <span>University</span>
                 </button>
                 <button type="button" id="btn-edition-school-hero" onclick="setEdition('school')" class="sf-edition-btn text-slate-600">
-                  <span>School Easy</span>
+                  <span>School</span>
                 </button>
               </div>
             </div>
@@ -842,20 +878,20 @@
 
                 <!-- Live Subtitle Caption Overlay -->
                 <div id="tut-caption-inline" class="absolute bottom-3 left-3 right-3 pointer-events-none flex justify-center">
-                  <span class="px-3.5 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-medium text-white text-center shadow-lg max-w-[92%]">
-                    Watch this 48s interactive guide to master SpeakFlow AI.
+                  <span class="px-3.5 py-1.5 rounded-xl bg-slate-950/80 border border-white/15 text-[11px] sm:text-xs font-medium text-white text-center shadow-lg max-w-[92%]">
+                    Watch this interactive guide to master SpeakFlow AI.
                   </span>
                 </div>
 
                 <!-- Centered Play Poster Overlay (Hidden while playing) -->
-                <div id="tut-overlay-inline" class="absolute inset-0 bg-slate-950/35 backdrop-blur-[1px] flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
+                <div id="tut-overlay-inline" class="absolute inset-0 bg-slate-950/35 flex flex-col items-center justify-center gap-3 transition-opacity duration-200">
                   <button type="button" aria-label="Play Tutorial Video"
                     class="sf-video-play-orb text-white flex items-center justify-center text-2xl pl-1">
                     <i class="fa-solid fa-play"></i>
                   </button>
                   <div class="px-3.5 py-1 rounded-full bg-slate-950/75 border border-white/15 text-white text-xs font-heading font-bold tracking-wide flex items-center gap-2">
                     <i class="fa-solid fa-film text-sky-400"></i>
-                    <span>How to Use SpeakFlow · 0:48</span>
+                    <span>How to Use SpeakFlow</span>
                   </div>
                 </div>
               </div>
@@ -864,7 +900,7 @@
               <div class="px-3.5 py-2.5 bg-slate-950/95 border-t border-white/10 space-y-2 text-white">
                 <!-- Scrubbable Timeline -->
                 <div id="tut-track-inline" onclick="seekTutorialFromClick(event, 'inline')" class="sf-video-progress-track">
-                  <div id="tut-fill-inline" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-sfBlue to-emerald-400 transition-[width] duration-75" style="width: 0%"></div>
+                  <div id="tut-fill-inline" class="sf-video-progress-fill bg-gradient-to-r from-sky-400 via-sfBlue to-emerald-400"></div>
                 </div>
 
                 <div class="flex items-center justify-between gap-2 text-xs">
@@ -1603,13 +1639,24 @@
           <p class="text-[11px] text-slate-500">Uses seamless native sentence streaming with natural breath pacing and female vocal tuning.</p>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-sfBg border border-slate-200 space-y-2">
-          <label class="block font-heading font-bold text-sfNavy">Optional Gemini API Key (For Live AI Follow-Ups &amp; Evaluation)</label>
-          <div class="flex gap-2">
-            <input id="settings-gemini-key" type="password" placeholder="AIzaSy... (Leave empty to use built-in environment or local adaptive engine)"
-              class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 focus:outline-none focus:border-sfBlue" />
-            <button onclick="saveGeminiApiKey()" class="px-4 py-2 rounded-xl bg-sfBlue text-white font-bold">Save</button>
+        <div class="p-3.5 rounded-xl bg-sfBg border border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="block font-heading font-bold text-sfNavy flex items-center gap-1.5">
+              <i class="fa-solid fa-shield-halved text-sfTeal"></i>
+              <span>Protected Server-Side AI Proxy (.env)</span>
+            </label>
+            <button type="button" onclick="checkServerAiHealth(true)"
+              class="px-3 py-1 rounded-lg bg-sfBlue text-white font-semibold text-[11px] flex items-center gap-1 hover:bg-sfNavy transition">
+              <i class="fa-solid fa-rotate"></i> Check Status
+            </button>
           </div>
+          <div id="settings-ai-proxy-status" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
+            <i class="fa-solid fa-circle-notch fa-spin text-sfBlue"></i>
+            <span>Checking secure server AI connection...</span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Your Gemini API key is stored strictly on the server inside <code class="px-1 py-0.5 rounded bg-slate-200/70 dark:bg-white/10 font-mono">.env</code> and proxied via <code class="px-1 py-0.5 rounded bg-slate-200/70 dark:bg-white/10 font-mono">/api/gemini</code>, so it is never exposed in browser code or storage.
+          </p>
         </div>
       </div>
     </div>
@@ -1627,7 +1674,7 @@
           </span>
           <div>
             <h3 class="font-heading font-bold text-base sm:text-lg leading-tight">How to Use SpeakFlow AI</h3>
-            <span class="text-[11px] text-slate-300">48-second guided walkthrough</span>
+            <span class="text-[11px] text-slate-300">Interactive guided walkthrough</span>
           </div>
         </div>
         <button onclick="closeTutorialModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
@@ -1641,22 +1688,22 @@
             <canvas id="tutorial-canvas-modal" width="960" height="540" class="w-full h-full block"></canvas>
 
             <div id="tut-caption-modal" class="absolute bottom-3 left-4 right-4 pointer-events-none flex justify-center">
-              <span class="px-4 py-1.5 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-white text-center shadow-lg max-w-[92%]">
+              <span class="px-4 py-1.5 rounded-xl bg-slate-950/85 border border-white/15 text-xs sm:text-sm font-medium text-white text-center shadow-lg max-w-[92%]">
                 Press play to start the SpeakFlow AI tutorial.
               </span>
             </div>
 
-            <div id="tut-overlay-modal" class="absolute inset-0 bg-slate-950/35 backdrop-blur-[1px] flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
+            <div id="tut-overlay-modal" class="absolute inset-0 bg-slate-950/35 flex flex-col items-center justify-center gap-3 transition-opacity duration-200">
               <button type="button" aria-label="Play Tutorial" class="sf-video-play-orb text-white flex items-center justify-center text-2xl pl-1">
                 <i class="fa-solid fa-play"></i>
               </button>
-              <span class="px-3.5 py-1 rounded-full bg-slate-950/75 border border-white/15 text-white text-xs font-heading font-bold">Play Walkthrough · 0:48</span>
+              <span class="px-3.5 py-1 rounded-full bg-slate-950/75 border border-white/15 text-white text-xs font-heading font-bold">Play Walkthrough</span>
             </div>
           </div>
 
           <div class="px-4 py-3 bg-slate-950 border-t border-white/10 space-y-2.5 text-white">
             <div id="tut-track-modal" onclick="seekTutorialFromClick(event, 'modal')" class="sf-video-progress-track">
-              <div id="tut-fill-modal" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-sfBlue to-emerald-400 transition-[width] duration-75" style="width: 0%"></div>
+              <div id="tut-fill-modal" class="sf-video-progress-fill bg-gradient-to-r from-sky-400 via-sfBlue to-emerald-400"></div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -2842,11 +2889,17 @@
       isRecording: false,
       usedMicrophoneAudio: false,
       transcript: "",
+      committedTranscript: "",
       interimTranscript: "",
       audioChunks: [],
       recordedAudioUrl: null,
+      recordedAudioMime: "",
       mediaRecorder: null,
+      activeMediaStream: null,
       recognition: null,
+      recognitionRestartTimer: null,
+      recognitionMode: "none",
+      usingServerTranscriptionFallback: false,
       customPrepSeconds: 0,
       customSpeakSeconds: 0,
       recordingElapsedSeconds: 0,
@@ -2865,9 +2918,22 @@
       voiceEnabled: true,
       lastSpokenText: "",
       selectedFemaleVoiceURI: localStorage.getItem("speakflow_female_voice_uri") || "",
-      darkMode: localStorage.getItem("speakflow_night_mode") === "true",
-      geminiApiKey: localStorage.getItem("speakflow_gemini_key") || ""
+      darkMode: localStorage.getItem("speakflow_night_mode") === "true"
     };
+
+    // Purge any legacy client-stored API key for security (key now lives strictly in server .env)
+    try { localStorage.removeItem("speakflow_gemini_key"); } catch (e) {}
+
+    // Cross-platform detection for iOS, Android, and Desktop PC speech & audio compatibility
+    const SF_PLATFORM = (() => {
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const isMobile = isIOS || isAndroid || /Mobi|Mobile/i.test(ua);
+      const isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
+      const isChromeDesktop = !isMobile && /Chrome|Edg/i.test(ua);
+      return { isIOS, isAndroid, isMobile, isSafari, isChromeDesktop };
+    })();
 
     function isSchoolEdition() { return appState.edition === "school"; }
     function getActiveLevelsData() { return isSchoolEdition() ? SCHOOL_LEVELS_DATA : LEVELS_DATA; }
@@ -2916,7 +2982,7 @@
 
       if (tagline) {
         tagline.textContent = isSchool
-          ? "Fun, easy English speaking practice for school students."
+          ? "Fun, friendly English speaking practice for school students."
           : "Turn your thoughts into confident spoken English.";
       }
       if (subcopy) {
@@ -2930,8 +2996,8 @@
         }`;
         wIcon.innerHTML = isSchool ? '<i class="fa-solid fa-school"></i>' : '<i class="fa-solid fa-graduation-cap"></i>';
       }
-      if (wTitle) wTitle.textContent = isSchool ? "School Edition (Easy)" : "University & Adult Mode";
-      if (wDesc) wDesc.textContent = isSchool ? "Simpler everyday topics for school students" : "Academic, IELTS & real-world topics";
+      if (wTitle) wTitle.textContent = isSchool ? "School Mode" : "University & Adult Mode";
+      if (wDesc) wDesc.textContent = isSchool ? "Everyday topics for school students" : "Academic, IELTS & real-world topics";
 
       const exTbody = document.getElementById("level-example-tbody");
       if (exTbody) {
@@ -2978,8 +3044,7 @@
       const stage = document.getElementById("sf-main-stage");
       if (stage) {
         stage.classList.remove("sf-edition-transition");
-        void stage.offsetWidth;
-        stage.classList.add("sf-edition-transition");
+        requestAnimationFrame(() => stage.classList.add("sf-edition-transition"));
       }
 
       if (appState.currentStep === 2) renderSessionSetupView();
@@ -2993,8 +3058,8 @@
       if (appState.currentStep === 4) renderAiPerformanceReport();
 
       showToast(newEdition === "school"
-        ? "Switched to School Edition (Easy topics)"
-        : "Switched to University Edition");
+        ? "Switched to School Mode"
+        : "Switched to University Mode");
     }
 
     // ========================================================================
@@ -3014,8 +3079,7 @@
         if (i === stepNum) {
           el.classList.remove("hidden");
           el.classList.remove("sf-step-enter");
-          void el.offsetWidth;
-          el.classList.add("sf-step-enter");
+          requestAnimationFrame(() => el.classList.add("sf-step-enter"));
         } else {
           el.classList.add("hidden");
         }
@@ -3065,7 +3129,7 @@
         const done = appState.currentStep > s.num;
         return `
           <button onclick="goToStep(${s.num})"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 ${
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium transition-transform duration-200 ${
               active
                 ? "bg-sky-400 text-sfNavy font-bold shadow-sm shadow-sky-400/30 scale-[1.02]"
                 : done
@@ -3088,7 +3152,7 @@
       const contexts = getActiveContextsData();
       const ctxObj = contexts.find(c => c.id === appState.context) || contexts[3];
       const lvlLabel = getLevelDisplayLabel(appState.level);
-      const edTag = isSchoolEdition() ? "School Easy" : "University";
+      const edTag = isSchoolEdition() ? "School" : "University";
 
       const lvlEl = document.getElementById("badge-active-level");
       const modeEl = document.getElementById("badge-active-mode");
@@ -3583,7 +3647,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/70">
             <span class="text-xs font-heading font-bold text-sfNavy flex items-center gap-2">
               <span class="px-2 py-0.5 rounded-lg ${isSchoolEdition() ? "bg-sfTeal/15 text-sfTeal" : "bg-sfBlue/15 text-sfBlue"} text-[11px]">
-                ${isSchoolEdition() ? "School Easy" : "University"} · ${escapeHtml(ctxObj.title)}
+                ${isSchoolEdition() ? "School" : "University"} · ${escapeHtml(ctxObj.title)}
               </span>
             </span>
             <div class="flex flex-wrap gap-2">
@@ -3799,9 +3863,9 @@
       return `rgb(${r}, ${g}, ${b})`;
     }
 
-    function renderWheelFrameWithMotion(canvas, offscreenBuffer, angle, angularVelocity, accentHex) {
+    function renderWheelFrameWithMotion(canvas, offscreenBuffer, angle, angularVelocity, accentHex, cachedCtx) {
       if (!canvas || !offscreenBuffer) return;
-      const ctx = canvas.getContext("2d");
+      const ctx = cachedCtx || canvas.getContext("2d");
       const size = canvas.width;
       const cx = size / 2;
       const cy = size / 2;
@@ -3809,8 +3873,8 @@
       ctx.clearRect(0, 0, size, size);
 
       const speed = Math.abs(angularVelocity);
-      if (speed > 0.03) {
-        const ghostSteps = Math.min(4, Math.ceil(speed * 11));
+      if (speed > 0.04) {
+        const ghostSteps = SF_PLATFORM.isMobile ? Math.min(2, Math.ceil(speed * 6)) : Math.min(3, Math.ceil(speed * 9));
         for (let g = ghostSteps; g >= 1; g--) {
           ctx.save();
           ctx.globalAlpha = 0.08 * (ghostSteps - g + 1) / ghostSteps;
@@ -3840,18 +3904,21 @@
       }
     }
 
-    function drawDualWheels() {
-      const topicCanvas = document.getElementById("canvas-wheel-topic");
-      const styleCanvas = document.getElementById("canvas-wheel-style");
+    function drawDualWheels(topicCanvasArg, styleCanvasArg, topicCtxArg, styleCtxArg) {
+      const topicCanvas = topicCanvasArg || document.getElementById("canvas-wheel-topic");
+      const styleCanvas = styleCanvasArg || document.getElementById("canvas-wheel-style");
       if (!wheelOffscreenCache.topic || !wheelOffscreenCache.style) {
         buildWheelOffscreenBuffers();
       }
-      renderWheelFrameWithMotion(topicCanvas, wheelOffscreenCache.topic, appState.g1TopicAngle, appState.g1TopicVelocity, "#FBBF24");
-      renderWheelFrameWithMotion(styleCanvas, wheelOffscreenCache.style, appState.g1StyleAngle, appState.g1StyleVelocity, "#38BDF8");
+      renderWheelFrameWithMotion(topicCanvas, wheelOffscreenCache.topic, appState.g1TopicAngle, appState.g1TopicVelocity, "#FBBF24", topicCtxArg);
+      renderWheelFrameWithMotion(styleCanvas, wheelOffscreenCache.style, appState.g1StyleAngle, appState.g1StyleVelocity, "#38BDF8", styleCtxArg);
     }
 
     function spinGame1Wheels(which) {
       if (appState.g1IsSpinning) return;
+      // Synchronously unlock iOS/mobile audio & speech synthesis inside this direct user gesture
+      if (typeof unlockMobileAudioAndSpeech === "function") unlockMobileAudioAndSpeech();
+
       appState.g1IsSpinning = true;
       appState.g1LastEvaluation = null;
 
@@ -3862,6 +3929,7 @@
 
       const duration = 2900;
       const startTime = performance.now();
+      let prevNow = startTime;
       const startTopic = appState.g1TopicAngle;
       const startStyle = appState.g1StyleAngle;
       const deltaTopic = spinTopic ? (6.5 + Math.random() * 4.5) * 2 * Math.PI : 0;
@@ -3871,15 +3939,29 @@
       const styleSliceArc = (2 * Math.PI) / styles.length;
       let lastTopicIdx = -1;
       let lastStyleIdx = -1;
+      let ptr1Angle = 0;
+      let ptr2Angle = 0;
 
+      const topicCanvas = document.getElementById("canvas-wheel-topic");
+      const styleCanvas = document.getElementById("canvas-wheel-style");
+      const topicCtx = topicCanvas ? topicCanvas.getContext("2d") : null;
+      const styleCtx = styleCanvas ? styleCanvas.getContext("2d") : null;
       const ptr1 = document.getElementById("wheel1-pointer");
       const ptr2 = document.getElementById("wheel2-pointer");
+      if (ptr1) ptr1.style.willChange = "transform";
+      if (ptr2) ptr2.style.willChange = "transform";
 
       function step(now) {
+        const dtMs = Math.min(34, Math.max(1, now - prevNow));
+        prevNow = now;
         const elapsed = now - startTime;
         const t = Math.min(elapsed / duration, 1);
         const ease = 1 - Math.pow(1 - t, 3.8);
         const instantSpeed = 3.8 * Math.pow(1 - t, 2.8);
+        // Frame-rate-independent pointer spring return (smooth at 60Hz, 90Hz, 120Hz, 144Hz)
+        const decay = Math.exp(-dtMs / 42);
+        ptr1Angle *= decay;
+        ptr2Angle *= decay;
 
         if (spinTopic) {
           appState.g1TopicAngle = startTopic + deltaTopic * ease;
@@ -3889,10 +3971,7 @@
           if (idxT !== lastTopicIdx && t < 0.985) {
             lastTopicIdx = idxT;
             playWheelTick(480 + (1 - t) * 260, instantSpeed);
-            if (ptr1) {
-              ptr1.style.transform = `translateX(-50%) rotate(${Math.min(24, 8 + instantSpeed * 12)}deg)`;
-              setTimeout(() => { if (ptr1) ptr1.style.transform = "translateX(-50%) rotate(0deg)"; }, 55);
-            }
+            ptr1Angle = Math.min(24, 8 + instantSpeed * 12);
           }
         } else {
           appState.g1TopicVelocity = 0;
@@ -3906,16 +3985,16 @@
           if (idxS !== lastStyleIdx && t < 0.985) {
             lastStyleIdx = idxS;
             if (!spinTopic) playWheelTick(560 + (1 - t) * 260, instantSpeed);
-            if (ptr2) {
-              ptr2.style.transform = `translateX(-50%) rotate(${Math.min(24, 8 + instantSpeed * 12)}deg)`;
-              setTimeout(() => { if (ptr2) ptr2.style.transform = "translateX(-50%) rotate(0deg)"; }, 55);
-            }
+            ptr2Angle = Math.min(24, 8 + instantSpeed * 12);
           }
         } else {
           appState.g1StyleVelocity = 0;
         }
 
-        drawDualWheels();
+        if (ptr1) ptr1.style.transform = `translate3d(-50%, 0, 0) rotate(${ptr1Angle.toFixed(2)}deg)`;
+        if (ptr2) ptr2.style.transform = `translate3d(-50%, 0, 0) rotate(${ptr2Angle.toFixed(2)}deg)`;
+
+        drawDualWheels(topicCanvas, styleCanvas, topicCtx, styleCtx);
 
         if (t < 1) {
           requestAnimationFrame(step);
@@ -3923,7 +4002,9 @@
           appState.g1IsSpinning = false;
           appState.g1TopicVelocity = 0;
           appState.g1StyleVelocity = 0;
-          drawDualWheels();
+          if (ptr1) { ptr1.style.transform = "translate3d(-50%, 0, 0) rotate(0deg)"; ptr1.style.willChange = "auto"; }
+          if (ptr2) { ptr2.style.transform = "translate3d(-50%, 0, 0) rotate(0deg)"; ptr2.style.willChange = "auto"; }
+          drawDualWheels(topicCanvas, styleCanvas, topicCtx, styleCtx);
           playWheelWinChime();
 
           if (spinTopic) {
@@ -4635,19 +4716,370 @@
       return `${m}:${s}`;
     }
 
-    async function toggleAudioRecording() {
-      if (appState.isRecording) {
-        stopAudioRecording();
+    function getSupportedAudioMimeType() {
+      if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+        return "";
+      }
+      const candidates = SF_PLATFORM.isIOS
+        ? ["audio/mp4", "audio/mp4;codecs=mp4a.40.2", "audio/aac", "audio/webm"]
+        : ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"];
+      for (const mime of candidates) {
+        try {
+          if (MediaRecorder.isTypeSupported(mime)) return mime;
+        } catch (e) {}
+      }
+      return "";
+    }
+
+    function mergeTranscriptSegments(baseText, additionText) {
+      const base = String(baseText || "").trim();
+      const add = String(additionText || "").trim();
+      if (!add) return base;
+      if (!base) return add;
+
+      const baseLower = base.toLowerCase();
+      const addLower = add.toLowerCase();
+      if (baseLower.endsWith(addLower)) return base;
+      if (addLower.startsWith(baseLower)) return add;
+
+      // Deduplicate overlapping word boundaries that Android Chrome sometimes emits across restarts
+      const baseWords = base.split(/\s+/);
+      const addWords = add.split(/\s+/);
+      const maxOverlap = Math.min(8, baseWords.length, addWords.length);
+      for (let k = maxOverlap; k >= 1; k--) {
+        const tail = baseWords.slice(-k).join(" ").toLowerCase();
+        const head = addWords.slice(0, k).join(" ").toLowerCase();
+        if (tail === head) {
+          const remainder = addWords.slice(k).join(" ");
+          return remainder ? `${base} ${remainder}` : base;
+        }
+      }
+      return `${base} ${add}`;
+    }
+
+    function setInterimStatusUI(message) {
+      const interimEl = document.getElementById("game-interim-line");
+      if (!interimEl) return;
+      if (message) {
+        interimEl.textContent = message;
+        interimEl.classList.remove("hidden");
       } else {
-        await startAudioRecording();
+        interimEl.textContent = "";
+        interimEl.classList.add("hidden");
       }
     }
 
-    async function startAudioRecording() {
+    function syncTranscriptTextarea() {
+      const ta = document.getElementById("game-transcript-textarea");
+      if (ta) ta.value = appState.transcript;
+    }
+
+    function releaseActiveMediaStream() {
+      if (appState.mediaRecorder && appState.mediaRecorder.state !== "inactive") {
+        try { appState.mediaRecorder.stop(); } catch (e) {}
+      }
+      if (appState.activeMediaStream) {
+        try {
+          appState.activeMediaStream.getTracks().forEach(t => t.stop());
+        } catch (e) {}
+        appState.activeMediaStream = null;
+      }
+    }
+
+    function blobToBase64Payload(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const result = String(reader.result || "");
+          const commaIdx = result.indexOf(",");
+          resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+        };
+        reader.onerror = () => reject(new Error("Failed to read audio blob"));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function transcribeRecordedBlobViaServer(blob, mimeType) {
+      if (!blob || blob.size < 400) return;
+      if (!(window.location && /^https?:$/i.test(window.location.protocol))) return;
+
+      setInterimStatusUI("Transcribing your recorded speech...");
+      try {
+        const audioBase64 = await blobToBase64Payload(blob);
+        const res = await fetch("/api/gemini", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: "transcribe",
+            audioBase64,
+            mimeType: mimeType || blob.type || "audio/webm"
+          })
+        });
+        if (!res.ok) throw new Error(`Transcribe HTTP ${res.status}`);
+        const data = await res.json();
+        const text = (data?.transcript || "").trim();
+        if (text) {
+          appState.committedTranscript = mergeTranscriptSegments(appState.committedTranscript, text);
+          appState.transcript = appState.committedTranscript;
+          syncTranscriptTextarea();
+          setInterimStatusUI("");
+          showToast("Speech transcribed successfully!");
+        } else {
+          setInterimStatusUI("");
+          showToast("No speech detected in recording — try speaking closer to the mic.", "warn");
+        }
+      } catch (err) {
+        setInterimStatusUI("");
+        if (!appState.transcript) {
+          showToast("Audio recorded! Live STT isn't available in this browser — type your response or configure GEMINI_API_KEY in .env for auto-transcription.");
+        }
+      }
+    }
+
+    async function startMediaRecorderCapture(transcribeOnStop = false) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (transcribeOnStop) {
+          showToast("Microphone unavailable in this browser — you can type your response below.");
+        }
+        return false;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+        });
+
+        if (!appState.isRecording) {
+          stream.getTracks().forEach(t => t.stop());
+          return false;
+        }
+
+        appState.activeMediaStream = stream;
+        appState.usedMicrophoneAudio = true;
+
+        if (typeof MediaRecorder !== "undefined") {
+          const mimeType = getSupportedAudioMimeType();
+          appState.recordedAudioMime = mimeType;
+          const options = mimeType ? { mimeType } : undefined;
+          const recorder = options ? new MediaRecorder(stream, options) : new MediaRecorder(stream);
+          appState.mediaRecorder = recorder;
+          appState.usingServerTranscriptionFallback = transcribeOnStop;
+
+          recorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) appState.audioChunks.push(e.data);
+          };
+
+          recorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            if (appState.activeMediaStream === stream) appState.activeMediaStream = null;
+            if (appState.audioChunks.length > 0) {
+              const actualMime = recorder.mimeType || mimeType || (SF_PLATFORM.isIOS ? "audio/mp4" : "audio/webm");
+              const blob = new Blob(appState.audioChunks, { type: actualMime });
+              if (appState.recordedAudioUrl) {
+                try { URL.revokeObjectURL(appState.recordedAudioUrl); } catch (e) {}
+              }
+              appState.recordedAudioUrl = URL.createObjectURL(blob);
+              const row = document.getElementById("audio-playback-row");
+              const player = document.getElementById("game-audio-player");
+              if (row && player) {
+                player.src = appState.recordedAudioUrl;
+                row.classList.remove("hidden");
+                row.classList.add("flex");
+              }
+              if (transcribeOnStop && !appState.transcript.trim()) {
+                transcribeRecordedBlobViaServer(blob, actualMime);
+              }
+            }
+          };
+
+          recorder.start(SF_PLATFORM.isMobile ? 1000 : 250);
+          if (transcribeOnStop) {
+            setInterimStatusUI("Recording voice — tap Stop Recording to transcribe...");
+          }
+          return true;
+        }
+      } catch (err) {
+        if (transcribeOnStop) {
+          showToast("Microphone permission denied or unavailable — you can still type your response below.", "warn");
+        }
+      }
+      return false;
+    }
+
+    function launchSpeechRecognitionSession(attemptCount = 0) {
+      const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognitionCtor || !appState.isRecording) return false;
+
+      if (appState.recognitionRestartTimer) {
+        clearTimeout(appState.recognitionRestartTimer);
+        appState.recognitionRestartTimer = null;
+      }
+
+      const rec = new SpeechRecognitionCtor();
+      appState.recognition = rec;
+      appState.recognitionMode = "webspeech";
+
+      // Android Chrome drops or duplicates text when continuous=true; single-utterance mode with clean restart is rock-solid
+      rec.continuous = SF_PLATFORM.isAndroid ? false : true;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      rec.lang = "en-US";
+
+      let sessionFinalText = "";
+      let sessionInterimText = "";
+      let fatalError = false;
+      let receivedAnySpeech = false;
+
+      rec.onstart = () => {
+        if (!appState.isRecording) return;
+        appState.usedMicrophoneAudio = true;
+        if (!appState.transcript && !sessionInterimText) {
+          setInterimStatusUI("Listening... speak naturally into your microphone");
+        }
+      };
+
+      rec.onresult = (event) => {
+        if (!appState.isRecording) return;
+        appState.usedMicrophoneAudio = true;
+        receivedAnySpeech = true;
+
+        let rebuiltFinal = "";
+        let rebuiltInterim = "";
+
+        for (let i = 0; i < event.results.length; i++) {
+          const res = event.results[i];
+          const piece = (res && res[0] && res[0].transcript) ? res[0].transcript.trim() : "";
+          if (!piece) continue;
+          if (res.isFinal) {
+            // Guard against Android Chrome re-emitting cumulative prefix inside later final results
+            if (rebuiltFinal && piece.toLowerCase().startsWith(rebuiltFinal.toLowerCase())) {
+              rebuiltFinal = piece;
+            } else {
+              rebuiltFinal = mergeTranscriptSegments(rebuiltFinal, piece);
+            }
+          } else {
+            rebuiltInterim = rebuiltInterim ? `${rebuiltInterim} ${piece}` : piece;
+          }
+        }
+
+        sessionFinalText = rebuiltFinal;
+        sessionInterimText = rebuiltInterim;
+        appState.interimTranscript = rebuiltInterim;
+
+        const combined = mergeTranscriptSegments(appState.committedTranscript, sessionFinalText);
+        appState.transcript = combined;
+        syncTranscriptTextarea();
+
+        if (rebuiltInterim) {
+          setInterimStatusUI(`Listening: ${rebuiltInterim}...`);
+        } else if (appState.isRecording) {
+          setInterimStatusUI("Listening...");
+        }
+      };
+
+      rec.onerror = (event) => {
+        const errCode = event && event.error ? event.error : "unknown";
+
+        if (errCode === "no-speech" || errCode === "aborted") {
+          // Normal pause on mobile/desktop — let onend restart smoothly
+          return;
+        }
+
+        if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+          fatalError = true;
+          if (!receivedAnySpeech && !appState.mediaRecorder) {
+            // Some iOS WebViews / browsers block WebSpeech while still allowing MediaRecorder
+            if (SF_PLATFORM.isMobile && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+              startMediaRecorderCapture(true);
+            } else {
+              showToast("Microphone permission denied — allow mic access in browser settings or type below.", "warn");
+              stopAudioRecording();
+            }
+          }
+          return;
+        }
+
+        if (errCode === "audio-capture" || errCode === "network") {
+          // If desktop MediaRecorder locked the mic exclusively, release it and retry WebSpeech once
+          if (!SF_PLATFORM.isMobile && appState.activeMediaStream && attemptCount < 1) {
+            releaseActiveMediaStream();
+            return;
+          }
+          // Otherwise fall back seamlessly to MediaRecorder + server AI transcription
+          if (!receivedAnySpeech && !appState.mediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            fatalError = true;
+            startMediaRecorderCapture(true);
+          }
+        }
+      };
+
+      rec.onend = () => {
+        if (appState.recognition === rec) {
+          appState.recognition = null;
+        }
+
+        // Commit finalized segment (or pending interim text if Android closed the session before marking final)
+        const pendingPiece = sessionFinalText || sessionInterimText;
+        if (pendingPiece) {
+          appState.committedTranscript = mergeTranscriptSegments(appState.committedTranscript, pendingPiece);
+          appState.transcript = appState.committedTranscript;
+          appState.interimTranscript = "";
+          syncTranscriptTextarea();
+        }
+        sessionFinalText = "";
+        sessionInterimText = "";
+
+        if (!appState.isRecording || fatalError) return;
+
+        // Restart cleanly after a short backoff (prevents Android InvalidStateError and supports continuous speech)
+        const restartDelay = SF_PLATFORM.isAndroid ? 180 : 140;
+        appState.recognitionRestartTimer = setTimeout(() => {
+          if (!appState.isRecording) return;
+          launchSpeechRecognitionSession(attemptCount + 1);
+        }, restartDelay);
+      };
+
+      try {
+        rec.start();
+        return true;
+      } catch (e) {
+        appState.recognition = null;
+        return false;
+      }
+    }
+
+    function toggleAudioRecording() {
+      if (appState.isRecording) {
+        stopAudioRecording();
+      } else {
+        startAudioRecording();
+      }
+    }
+
+    function startAudioRecording() {
       stopSpeaking();
       stopActiveGameTimer();
+
+      // Switch iOS 17+ Safari AudioSession cleanly to play-and-record while mic is active
+      try {
+        if (SF_PLATFORM.isIOS && navigator.audioSession) {
+          navigator.audioSession.type = "play-and-record";
+        }
+      } catch (e) {}
+
+      // Preserve any existing text in the textarea so Record Again appends smoothly
+      const existingTa = document.getElementById("game-transcript-textarea");
+      const existingText = existingTa ? existingTa.value.trim() : (appState.transcript || "").trim();
+      appState.committedTranscript = existingText;
+      appState.transcript = existingText;
+      appState.interimTranscript = "";
       appState.isRecording = true;
       appState.audioChunks = [];
+      appState.usingServerTranscriptionFallback = false;
       appState.recordingElapsedSeconds = 0;
 
       const btn = document.getElementById("btn-mic-toggle");
@@ -4681,88 +5113,64 @@
         }
       }, 1000);
 
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        appState.usedMicrophoneAudio = true;
+      const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-        if (window.MediaRecorder) {
-          appState.mediaRecorder = new MediaRecorder(stream);
-          appState.mediaRecorder.ondataavailable = (e) => {
-            if (e.data && e.data.size > 0) appState.audioChunks.push(e.data);
-          };
-          appState.mediaRecorder.onstop = () => {
-            stream.getTracks().forEach(t => t.stop());
-            if (appState.audioChunks.length > 0) {
-              const blob = new Blob(appState.audioChunks, { type: "audio/webm" });
-              appState.recordedAudioUrl = URL.createObjectURL(blob);
-              const row = document.getElementById("audio-playback-row");
-              const player = document.getElementById("game-audio-player");
-              if (row && player) {
-                player.src = appState.recordedAudioUrl;
-                row.classList.remove("hidden");
-                row.classList.add("flex");
-              }
-            }
-          };
-          appState.mediaRecorder.start();
+      if (SpeechRecognitionCtor) {
+        // Start SpeechRecognition SYNCHRONOUSLY inside user gesture (critical for Android & iOS!)
+        const started = launchSpeechRecognitionSession(0);
+
+        if (started) {
+          // On Desktop PC, we can also capture audio playback via MediaRecorder alongside WebSpeech.
+          // On Android & iOS, NEVER lock the mic with getUserMedia while SpeechRecognition is active!
+          if (!SF_PLATFORM.isMobile) {
+            startMediaRecorderCapture(false);
+          }
+          return;
         }
-      } catch (err) {
-        showToast("Microphone unavailable — you can still type your response below.");
       }
 
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SpeechRecognition) {
-        appState.recognition = new SpeechRecognition();
-        appState.recognition.continuous = true;
-        appState.recognition.interimResults = true;
-        appState.recognition.lang = "en-US";
-
-        appState.recognition.onresult = (event) => {
-          let interim = "";
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            const res = event.results[i];
-            if (res.isFinal) {
-              appState.transcript = (appState.transcript + " " + res[0].transcript).trim();
-            } else {
-              interim += res[0].transcript;
-            }
-          }
-          appState.interimTranscript = interim;
-          const ta = document.getElementById("game-transcript-textarea");
-          const interimEl = document.getElementById("game-interim-line");
-          if (ta) ta.value = appState.transcript;
-          if (interimEl) {
-            interimEl.textContent = interim ? `Listening: ${interim}...` : "";
-            interimEl.classList.toggle("hidden", !interim);
-          }
-        };
-        appState.recognition.onerror = () => {};
-        appState.recognition.onend = () => {
-          if (appState.isRecording && appState.recognition) {
-            try { appState.recognition.start(); } catch (e) {}
-          }
-        };
-        try { appState.recognition.start(); } catch (e) {}
-      }
+      // Fallback for browsers without Web Speech API (e.g., Chrome/Firefox on iOS, Firefox on Android/PC)
+      startMediaRecorderCapture(true);
     }
 
     function stopAudioRecording() {
       appState.isRecording = false;
+
+      if (appState.recognitionRestartTimer) {
+        clearTimeout(appState.recognitionRestartTimer);
+        appState.recognitionRestartTimer = null;
+      }
       if (appState.recordingElapsedInterval) {
         clearInterval(appState.recordingElapsedInterval);
         appState.recordingElapsedInterval = null;
       }
       if (appState.recognition) {
-        try { appState.recognition.stop(); } catch (e) {}
+        const activeRec = appState.recognition;
         appState.recognition = null;
+        try { activeRec.stop(); } catch (e) {}
+      }
+      if (appState.interimTranscript) {
+        appState.committedTranscript = mergeTranscriptSegments(appState.committedTranscript, appState.interimTranscript);
+        appState.transcript = appState.committedTranscript;
+        appState.interimTranscript = "";
+        syncTranscriptTextarea();
       }
       if (appState.mediaRecorder && appState.mediaRecorder.state !== "inactive") {
         try { appState.mediaRecorder.stop(); } catch (e) {}
+      } else if (appState.activeMediaStream) {
+        releaseActiveMediaStream();
       }
-      if (appState.interimTranscript) {
-        appState.transcript = (appState.transcript + " " + appState.interimTranscript).trim();
-        appState.interimTranscript = "";
+
+      if (!appState.usingServerTranscriptionFallback) {
+        setInterimStatusUI("");
       }
+
+      // Restore iOS 17+ Safari AudioSession back to loud speaker playback for Aria's AI voice
+      try {
+        if (SF_PLATFORM.isIOS && navigator.audioSession) {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (e) {}
 
       const btn = document.getElementById("btn-mic-toggle");
       const label = document.getElementById("label-mic-toggle");
@@ -4812,6 +5220,7 @@
     }
 
     function resetRecorderState() {
+      if (appState.isRecording) stopAudioRecording();
       stopActiveGameTimer();
       if (appState.recordingElapsedInterval) {
         clearInterval(appState.recordingElapsedInterval);
@@ -4819,11 +5228,17 @@
       }
       appState.recordingElapsedSeconds = 0;
       appState.transcript = "";
+      appState.committedTranscript = "";
       appState.interimTranscript = "";
       appState.usedMicrophoneAudio = false;
+      appState.usingServerTranscriptionFallback = false;
+      if (appState.recordedAudioUrl) {
+        try { URL.revokeObjectURL(appState.recordedAudioUrl); } catch (e) {}
+      }
       appState.recordedAudioUrl = null;
       const ta = document.getElementById("game-transcript-textarea");
       if (ta) ta.value = "";
+      setInterimStatusUI("");
       const row = document.getElementById("audio-playback-row");
       if (row) row.classList.add("hidden");
       const stopwatchBox = document.getElementById("live-recording-stopwatch");
@@ -5221,23 +5636,10 @@
     }
 
     /**
-     * Calls Gemini via the user's custom key (if entered in Settings) OR via
-     * the secure Vercel serverless proxy (/api/gemini) when deployed online.
+     * Calls Gemini exclusively via the secure server-side proxy (/api/gemini),
+     * where GEMINI_API_KEY is hidden in .env and never exposed to client browsers.
      */
     async function callSpeakFlowGeminiEndpoint(payload) {
-      const userKey = (appState.geminiApiKey || "").trim();
-
-      if (userKey) {
-        const directUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userKey)}`;
-        const directRes = await fetch(directUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!directRes.ok) throw new Error(`Direct Gemini HTTP ${directRes.status}`);
-        return await directRes.json();
-      }
-
       if (window.location && /^https?:$/i.test(window.location.protocol)) {
         const proxyRes = await fetch("/api/gemini", {
           method: "POST",
@@ -5248,7 +5650,42 @@
         return await proxyRes.json();
       }
 
-      throw new Error("No API endpoint available — falling back to built-in engine.");
+      throw new Error("Server proxy unavailable in file:// mode — using built-in local adaptive engine.");
+    }
+
+    async function checkServerAiHealth(notify = false) {
+      const box = document.getElementById("settings-ai-proxy-status");
+      if (!(window.location && /^https?:$/i.test(window.location.protocol))) {
+        if (box) {
+          box.innerHTML = '<i class="fa-solid fa-shield-halved text-amber-500"></i><span>Opened as local file — run <code class="font-mono">npm start</code> or deploy to Vercel to activate secure <code class="font-mono">.env</code> AI proxy.</span>';
+        }
+        return;
+      }
+
+      if (box) {
+        box.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-sfBlue"></i><span>Checking secure server AI connection...</span>';
+      }
+
+      try {
+        const res = await fetch("/api/gemini", { method: "GET", cache: "no-store" });
+        const data = await res.json();
+        if (res.ok && data && data.aiConfigured) {
+          if (box) {
+            box.innerHTML = `<i class="fa-solid fa-circle-check text-sfTeal"></i><span><strong class="text-sfTeal">Protected &amp; Connected</strong> — Server <code class="font-mono">.env</code> key active (${escapeHtml(data.model || "gemini-2.5-flash")}).</span>`;
+          }
+          if (notify) showToast("Server AI proxy is connected & protected!");
+        } else {
+          if (box) {
+            box.innerHTML = '<i class="fa-solid fa-key text-amber-500"></i><span>Server running safely — add <code class="font-mono">GEMINI_API_KEY</code> in <code class="font-mono">.env</code> to enable live Gemini AI (built-in engine active now).</span>';
+          }
+          if (notify) showToast("Add GEMINI_API_KEY in server .env to enable live Gemini AI.");
+        }
+      } catch (e) {
+        if (box) {
+          box.innerHTML = '<i class="fa-solid fa-circle-info text-slate-400"></i><span>Built-in local adaptive engine active (server proxy unreachable).</span>';
+        }
+        if (notify) showToast("Server proxy unreachable — using built-in engine.");
+      }
     }
 
     async function analyzeTurnAndGenerateFollowUp(previousQ, learnerAnswer, level, context, turnIndex, priorHistory, gameId = 2) {
@@ -6135,7 +6572,7 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
     }
 
     // ========================================================================
-    // 15. SMOOTH & SEAMLESS FEMALE AI VOICE ASSISTANT ("ARIA")
+    // 15. CROSS-PLATFORM FEMALE AI VOICE ASSISTANT ("ARIA") — PC, iOS & ANDROID
     // ========================================================================
     const PREFERRED_FEMALE_VOICE_PATTERNS = [
       /microsoft aria online/i,
@@ -6143,31 +6580,102 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       /microsoft aria/i,
       /microsoft jenny/i,
       /google uk english female/i,
-      /samantha/i,
-      /ava/i,
-      /allison/i,
-      /serena/i,
-      /victoria/i,
-      /karen/i,
-      /moira/i,
-      /tessa/i,
-      /fiona/i,
-      /hazel/i,
-      /susan/i,
+      /^samantha/i,
+      /\bsamantha\b/i,
+      /\bava\b/i,
+      /\bnicky\b/i,
+      /\ballison\b/i,
+      /\bmartha\b/i,
+      /\bserena\b/i,
+      /\bkaren\b/i,
+      /\bmoira\b/i,
+      /\btessa\b/i,
+      /\bfiona\b/i,
+      /\bvictoria\b/i,
+      /\bhazel\b/i,
+      /\bsusan\b/i,
       /microsoft zira/i,
       /google us english/i,
       /female/i,
       /woman/i
     ];
 
+    const NOVELTY_OR_UNNATURAL_VOICE_PATTERN = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+
     let speechStartTimer = null;
+    let speechWatchdogTimer = null;
+    let chromeKeepaliveInterval = null;
     let activeSpeechSessionId = 0;
+    let activeUtteranceRef = null;
+    let iosSpeechUnlocked = false;
+    let mobileAudioUnlocked = false;
+
+    function unlockMobileAudioAndSpeech(skipSilentUtterance = false) {
+      // 1. Unlock Web AudioContext synchronously on first touch/click
+      if (!mobileAudioUnlocked) {
+        try {
+          const ctx = getSharedAudioContext();
+          if (ctx) {
+            if (ctx.state === "suspended") ctx.resume().catch(() => {});
+            const silentBuf = ctx.createBuffer(1, 1, 22050);
+            const src = ctx.createBufferSource();
+            src.buffer = silentBuf;
+            src.connect(ctx.destination);
+            src.start(0);
+          }
+          mobileAudioUnlocked = true;
+        } catch (e) {}
+      }
+
+      // 2. Ensure iOS 17+ Safari AudioSession uses loud speaker playback when not recording
+      try {
+        if (SF_PLATFORM.isIOS && navigator.audioSession && !appState.isRecording) {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (e) {}
+
+      // 3. Unlock iOS WebKit speechSynthesis on first user gesture so async AI responses speak reliably
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.getVoices(); } catch (e) {}
+        if (!iosSpeechUnlocked && SF_PLATFORM.isIOS && !skipSilentUtterance) {
+          try {
+            if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+              const primer = new SpeechSynthesisUtterance(" ");
+              primer.volume = 0;
+              primer.rate = 10;
+              primer.lang = "en-US";
+              primer.onend = () => { iosSpeechUnlocked = true; };
+              primer.onerror = () => { iosSpeechUnlocked = true; };
+              window.speechSynthesis.speak(primer);
+              iosSpeechUnlocked = true;
+            }
+          } catch (e) {}
+        }
+      }
+    }
+
+    // Attach lightweight one-time global unlocker for iOS Safari / iOS Chrome / Android
+    (function setupFirstGestureUnlock() {
+      const onFirstGesture = () => {
+        unlockMobileAudioAndSpeech(false);
+        if (mobileAudioUnlocked && (!SF_PLATFORM.isIOS || iosSpeechUnlocked)) {
+          document.removeEventListener("touchstart", onFirstGesture, true);
+          document.removeEventListener("pointerdown", onFirstGesture, true);
+          document.removeEventListener("click", onFirstGesture, true);
+        }
+      };
+      document.addEventListener("touchstart", onFirstGesture, { capture: true, passive: true });
+      document.addEventListener("pointerdown", onFirstGesture, { capture: true, passive: true });
+      document.addEventListener("click", onFirstGesture, { capture: true, passive: true });
+    })();
 
     function getAvailableEnglishVoices() {
       if (!("speechSynthesis" in window)) return [];
       const voices = window.speechSynthesis.getVoices() || [];
       const en = voices.filter(v => /^en(-|_)/i.test(v.lang));
-      return en.length > 0 ? en : voices;
+      const pool = en.length > 0 ? en : voices;
+      const natural = pool.filter(v => !NOVELTY_OR_UNNATURAL_VOICE_PATTERN.test(v.name || ""));
+      return natural.length > 0 ? natural : pool;
     }
 
     function getBestFemaleVoice() {
@@ -6179,12 +6687,20 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         if (userPicked) return userPicked;
       }
 
-      for (const pattern of PREFERRED_FEMALE_VOICE_PATTERNS) {
-        const match = voices.find(v => pattern.test(v.name));
-        if (match) return match;
+      // On iOS, prefer localService voices first so Safari never stalls waiting on an undownloaded cloud voice
+      const localVoices = voices.filter(v => v.localService);
+      const searchPools = SF_PLATFORM.isIOS && localVoices.length > 0 ? [localVoices, voices] : [voices];
+
+      for (const pool of searchPools) {
+        for (const pattern of PREFERRED_FEMALE_VOICE_PATTERNS) {
+          const match = pool.find(v => pattern.test(v.name));
+          if (match) return match;
+        }
       }
 
-      const nonMale = voices.find(v => !/\b(male|david|mark|daniel|george|james|richard|alex|fred|tom|guy|christopher|eric|ryan)\b/i.test(v.name));
+      const nonMale = (SF_PLATFORM.isIOS && localVoices.length > 0 ? localVoices : voices).find(
+        v => !/\b(male|david|mark|daniel|george|james|richard|alex|fred|tom|guy|christopher|eric|ryan|aaron|arthur|oliver|rishi)\b/i.test(v.name)
+      );
       return nonMale || voices[0];
     }
 
@@ -6215,14 +6731,31 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       }
     }
 
-    function stopSpeaking() {
-      activeSpeechSessionId++;
+    function clearSpeechTimers() {
       if (speechStartTimer) {
         clearTimeout(speechStartTimer);
         speechStartTimer = null;
       }
+      if (speechWatchdogTimer) {
+        clearTimeout(speechWatchdogTimer);
+        speechWatchdogTimer = null;
+      }
+      if (chromeKeepaliveInterval) {
+        clearInterval(chromeKeepaliveInterval);
+        chromeKeepaliveInterval = null;
+      }
+    }
+
+    function stopSpeaking() {
+      activeSpeechSessionId++;
+      activeUtteranceRef = null;
+      clearSpeechTimers();
       if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
       }
       setAiVoiceVisualState(false);
     }
@@ -6245,13 +6778,14 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
 
     function splitIntoFlowingClauses(cleanText) {
       const rawSentences = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+      const maxLen = SF_PLATFORM.isMobile ? 165 : 210;
       const grouped = [];
       let buffer = "";
 
       for (const s of rawSentences) {
         const trimmed = s.trim();
         if (!trimmed) continue;
-        if (buffer && (buffer.length + trimmed.length > 220)) {
+        if (buffer && (buffer.length + trimmed.length > maxLen)) {
           grouped.push(buffer);
           buffer = trimmed;
         } else {
@@ -6268,53 +6802,135 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       if (!appState.voiceEnabled && !force) return;
       if (!("speechSynthesis" in window)) return;
 
+      // Ensure iOS 17+ Safari AudioSession is set to playback so Aria speaks loudly on speaker
+      try {
+        if (SF_PLATFORM.isIOS && navigator.audioSession && !appState.isRecording) {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (e) {}
+
+      const wasActive = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
       stopSpeaking();
+      iosSpeechUnlocked = true;
+
       const sessionId = ++activeSpeechSessionId;
       const smoothText = formatTextForSmoothSpeech(text);
       const clauses = splitIntoFlowingClauses(smoothText);
       if (clauses.length === 0) return;
 
-      speechStartTimer = setTimeout(() => {
+      const speakClauseAtIndex = (index, useSystemDefaultVoice = false) => {
         if (sessionId !== activeSpeechSessionId) return;
-        const femaleVoice = getBestFemaleVoice();
-        const isConfirmedFemale = femaleVoice && /female|aria|jenny|samantha|ava|serena|victoria|zira|hazel|susan|karen|moira|tessa|fiona/i.test(femaleVoice.name);
+        if (index >= clauses.length) {
+          activeUtteranceRef = null;
+          clearSpeechTimers();
+          setAiVoiceVisualState(false);
+          return;
+        }
 
-        clauses.forEach((clause, idx) => {
-          const utter = new SpeechSynthesisUtterance(clause);
-          if (femaleVoice) {
-            utter.voice = femaleVoice;
-            utter.lang = femaleVoice.lang || "en-US";
-          } else {
-            utter.lang = "en-US";
-          }
-          utter.rate = 0.96;
-          utter.pitch = isConfirmedFemale ? 1.05 : 1.15;
-          utter.volume = 1.0;
+        const clause = clauses[index];
+        const femaleVoice = useSystemDefaultVoice ? null : getBestFemaleVoice();
+        const isConfirmedFemale = femaleVoice && /female|aria|jenny|samantha|ava|nicky|martha|serena|victoria|zira|hazel|susan|karen|moira|tessa|fiona/i.test(femaleVoice.name);
 
-          if (idx === 0) {
-            utter.onstart = () => {
-              if (sessionId === activeSpeechSessionId) setAiVoiceVisualState(true);
-            };
-          }
-          if (idx === clauses.length - 1) {
-            utter.onend = () => {
-              if (sessionId === activeSpeechSessionId) setAiVoiceVisualState(false);
-            };
-          }
-          utter.onerror = () => {
-            if (sessionId === activeSpeechSessionId) setAiVoiceVisualState(false);
-          };
+        const utter = new SpeechSynthesisUtterance(clause);
+        activeUtteranceRef = utter; // Retain strong reference so Safari/Chrome never GC before onend
 
-          try {
-            window.speechSynthesis.speak(utter);
-          } catch (e) {
+        if (femaleVoice) {
+          utter.voice = femaleVoice;
+          utter.lang = femaleVoice.lang || "en-US";
+        } else {
+          utter.lang = "en-US";
+        }
+
+        // iOS native voices sound clearest near pitch 1.0-1.04 and rate ~0.97
+        utter.rate = SF_PLATFORM.isIOS ? 0.97 : 0.96;
+        utter.pitch = SF_PLATFORM.isIOS ? 1.02 : (isConfirmedFemale ? 1.05 : 1.12);
+        utter.volume = 1.0;
+
+        // Safety watchdog in case a mobile browser fails to emit onend
+        if (speechWatchdogTimer) clearTimeout(speechWatchdogTimer);
+        const estDurationMs = Math.max(4500, clause.split(/\s+/).length * 680 + 3500);
+        speechWatchdogTimer = setTimeout(() => {
+          if (sessionId !== activeSpeechSessionId) return;
+          if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+            speakClauseAtIndex(index + 1, useSystemDefaultVoice);
+          }
+        }, estDurationMs);
+
+        utter.onstart = () => {
+          if (sessionId !== activeSpeechSessionId) return;
+          setAiVoiceVisualState(true);
+        };
+
+        utter.onend = () => {
+          if (sessionId !== activeSpeechSessionId) return;
+          if (speechWatchdogTimer) {
+            clearTimeout(speechWatchdogTimer);
+            speechWatchdogTimer = null;
+          }
+          speakClauseAtIndex(index + 1, useSystemDefaultVoice);
+        };
+
+        utter.onerror = (ev) => {
+          if (sessionId !== activeSpeechSessionId) return;
+          if (speechWatchdogTimer) {
+            clearTimeout(speechWatchdogTimer);
+            speechWatchdogTimer = null;
+          }
+          const errType = ev && ev.error ? ev.error : "";
+          if (errType === "canceled" || errType === "interrupted") {
             setAiVoiceVisualState(false);
+            return;
           }
-        });
-      }, 40);
+          // If an explicit voice object failed on iOS/Android, retry once with clean system default voice
+          if (femaleVoice && !useSystemDefaultVoice) {
+            speakClauseAtIndex(index, true);
+            return;
+          }
+          setAiVoiceVisualState(false);
+        };
+
+        try {
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+          window.speechSynthesis.speak(utter);
+          setAiVoiceVisualState(true);
+        } catch (e) {
+          setAiVoiceVisualState(false);
+        }
+      };
+
+      const startPlayback = () => {
+        if (sessionId !== activeSpeechSessionId) return;
+        speakClauseAtIndex(0, false);
+
+        // Desktop Chrome-only keepalive to prevent its 15-second long-utterance freeze (NEVER run on iOS/Android)
+        if (SF_PLATFORM.isChromeDesktop) {
+          chromeKeepaliveInterval = setInterval(() => {
+            if (sessionId !== activeSpeechSessionId || !window.speechSynthesis.speaking) {
+              clearInterval(chromeKeepaliveInterval);
+              chromeKeepaliveInterval = null;
+              return;
+            }
+            try {
+              window.speechSynthesis.pause();
+              window.speechSynthesis.resume();
+            } catch (e) {}
+          }, 10000);
+        }
+      };
+
+      // CRITICAL iOS FIX: Never defer speechSynthesis.speak() inside setTimeout on iOS/Safari,
+      // because setTimeout drops the synchronous user gesture activation token!
+      if (SF_PLATFORM.isIOS || SF_PLATFORM.isSafari || !wasActive) {
+        startPlayback();
+      } else {
+        speechStartTimer = setTimeout(startPlayback, 30);
+      }
     }
 
     function replayLastSpoken() {
+      unlockMobileAudioAndSpeech(true);
       if (appState.lastSpokenText) {
         speakText(appState.lastSpokenText, true);
       } else {
@@ -6323,17 +6939,30 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
     }
 
     function speakWelcomeGreeting() {
+      unlockMobileAudioAndSpeech(true);
       speakText("Welcome to SpeakFlow AI! I am Aria, your personal speaking coach. Spin the impromptu wheels whenever you are ready, and I will guide your practice and evaluate your speech.", true);
     }
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.onvoiceschanged = populateFemaleVoiceDropdown;
+      // iOS Safari often loads voices asynchronously without firing onvoiceschanged reliably
+      let voicePollAttempts = 0;
+      const voicePollTimer = setInterval(() => {
+        voicePollAttempts++;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (voices.length > 0 || voicePollAttempts >= 10) {
+          populateFemaleVoiceDropdown();
+          clearInterval(voicePollTimer);
+        }
+      }, 250);
     }
 
     function toggleVoiceFeedback() {
       appState.voiceEnabled = !appState.voiceEnabled;
       if (!appState.voiceEnabled) {
         stopSpeaking();
+      } else {
+        unlockMobileAudioAndSpeech(false);
       }
       const btn = document.getElementById("btn-global-voice");
       const icon = document.getElementById("icon-global-voice");
@@ -6404,16 +7033,10 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
     }
 
     function speakHeroSpark() {
+      unlockMobileAudioAndSpeech(true);
       const sparks = getActiveHeroSparks();
       const spark = sparks[appState.heroPreviewIndex % sparks.length];
       speakText(spark.quote, true);
-    }
-
-    function saveGeminiApiKey() {
-      appState.geminiApiKey = document.getElementById("settings-gemini-key").value.trim();
-      localStorage.setItem("speakflow_gemini_key", appState.geminiApiKey);
-      closeModal("modal-tech-blueprint");
-      showToast("AI configuration saved");
     }
 
     function openModal(id) {
@@ -6421,8 +7044,7 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       if (el) {
         el.classList.remove("hidden");
         el.classList.remove("sf-modal-open");
-        void el.offsetWidth;
-        el.classList.add("sf-modal-open");
+        requestAnimationFrame(() => el.classList.add("sf-modal-open"));
       }
       if (id === "modal-toolkit-pdf") {
         const searchEl = document.getElementById("toolkit-search-input");
@@ -6432,7 +7054,7 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       if (id === "modal-band-descriptors") renderBandDescriptorsModal();
       if (id === "modal-tech-blueprint") {
         populateFemaleVoiceDropdown();
-        document.getElementById("settings-gemini-key").value = appState.geminiApiKey;
+        checkServerAiHealth(false);
       }
     }
 
@@ -6585,22 +7207,21 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
           : "fa-solid fa-circle-check text-emerald-400";
       }
       banner.classList.remove("hidden", "sf-toast-enter");
-      void banner.offsetWidth;
-      banner.classList.add("sf-toast-enter");
+      requestAnimationFrame(() => banner.classList.add("sf-toast-enter"));
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => banner.classList.add("hidden"), 3000);
     }
 
     // ========================================================================
-    // 16. BUILT-IN 60FPS ANIMATED INTERACTIVE TUTORIAL VIDEO ENGINE (0:48)
+    // 16. BUILT-IN 60/120FPS ANIMATED INTERACTIVE TUTORIAL VIDEO ENGINE
     // ========================================================================
     const TUTORIAL_TOTAL_DURATION = 48;
     const TUTORIAL_CHAPTERS = [
       {
         start: 0, end: 9,
         title: "1. Choose Your Edition",
-        caption: "Switch between University Mode and School Easy Mode anytime from the top bar.",
-        narration: "Welcome to SpeakFlow AI! First, pick University Mode for academic topics, or switch to School Easy Mode for simpler everyday topics."
+        caption: "Switch between University Mode and School Mode anytime from the top bar.",
+        narration: "Welcome to SpeakFlow AI! First, pick University Mode for academic topics, or switch to School Mode for everyday school topics."
       },
       {
         start: 9, end: 18,
@@ -6635,7 +7256,9 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       voiceover: true,
       lastFrameTs: 0,
       activeChapter: -1,
-      rafId: null
+      lastRenderedSecond: -1,
+      rafId: null,
+      ctxCache: { inline: null, modal: null }
     };
 
     function formatTutorialClock(sec) {
@@ -6660,9 +7283,9 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       ctx.closePath();
     }
 
-    function drawTutorialSceneOnCanvas(canvas, t) {
+    function drawTutorialSceneOnCanvas(canvas, t, cachedCtx) {
       if (!canvas) return;
-      const ctx = canvas.getContext("2d");
+      const ctx = cachedCtx || canvas.getContext("2d");
       const W = canvas.width;
       const H = canvas.height;
       const chapIdx = getTutorialChapterIndex(t);
@@ -6713,10 +7336,9 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       ctx.textAlign = "center";
       ctx.fillText(ch.title, W / 2, 104);
 
-      // SCENE 0: Edition Switcher (University <-> School Easy)
+      // SCENE 0: Edition Switcher (University <-> School)
       if (chapIdx === 0) {
         const switchProg = easeOut((p - 0.25) / 0.3);
-        // Toggle pill container
         ctx.fillStyle = "rgba(255,255,255,0.10)";
         ctx.strokeStyle = "rgba(148,197,255,0.35)";
         ctx.lineWidth = 2;
@@ -6724,7 +7346,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         ctx.fill();
         ctx.stroke();
 
-        // Sliding thumb
         const thumbX = 268 + switchProg * 214;
         const thumbGrad = ctx.createLinearGradient(thumbX, 148, thumbX + 210, 200);
         if (switchProg > 0.5) {
@@ -6743,9 +7364,8 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         ctx.fillStyle = switchProg < 0.5 ? "#ffffff" : "#94a3b8";
         ctx.fillText("🎓 University", 373, 180);
         ctx.fillStyle = switchProg >= 0.5 ? "#ffffff" : "#94a3b8";
-        ctx.fillText("🎒 School Easy", 587, 180);
+        ctx.fillText("🎒 School", 587, 180);
 
-        // Preview cards side-by-side
         const drawModeCard = (x, title, topic, active, accent) => {
           ctx.save();
           ctx.globalAlpha = active ? 1 : 0.45;
@@ -6773,7 +7393,7 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         };
 
         drawModeCard(80, "UNIVERSITY & ADULT", ["\"Evaluate how AI tools", "transform future careers.\"", "IELTS Band 0–9 · Academic depth"], switchProg < 0.5, "#38bdf8");
-        drawModeCard(500, "SCHOOL EDITION (EASY)", ["\"Talk about your favourite", "subject at school & why!\"", "Simpler everyday topics for students"], switchProg >= 0.5, "#34d399");
+        drawModeCard(500, "SCHOOL MODE", ["\"Talk about your favourite", "subject at school & why!\"", "Everyday topics for school students"], switchProg >= 0.5, "#34d399");
       }
 
       // SCENE 1: Quick Session Setup
@@ -6825,7 +7445,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
           ctx.restore();
         });
 
-        // Bottom CTA preview
         const ctaAp = easeOut((p - 0.72) / 0.22);
         ctx.save();
         ctx.globalAlpha = ctaAp;
@@ -6874,7 +7493,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
           ctx.stroke();
           ctx.restore();
 
-          // Top pointer
           ctx.fillStyle = "#fbbf24";
           ctx.beginPath();
           ctx.moveTo(cx, cy - r + 10);
@@ -6892,7 +7510,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         drawMiniWheel(195, 255, 92, angle1, "Topic Wheel", ["#0284c7","#059669","#2563eb","#7c3aed","#d97706","#0ea5e9"]);
         drawMiniWheel(405, 255, 92, angle2, "Style Wheel", ["#7c3aed","#059669","#2563eb","#f59e0b","#0ea5e9","#ec4899"]);
 
-        // Right side: Live Mic & Transcript box
         ctx.fillStyle = "rgba(255,255,255,0.10)";
         ctx.strokeStyle = "rgba(148,197,255,0.3)";
         ctx.lineWidth = 2;
@@ -6900,7 +7517,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         ctx.fill();
         ctx.stroke();
 
-        // Recording button + pulse
         const isRec = p > 0.35;
         ctx.fillStyle = isRec ? "#e11d48" : "#334155";
         rrPath(ctx, 565, 178, 175, 42, 13);
@@ -6910,7 +7526,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         ctx.textAlign = "left";
         ctx.fillText(isRec ? "● REC  00:14" : "🎤 Start Mic", 584, 204);
 
-        // Live audio wave bars
         for (let b = 0; b < 14; b++) {
           const bh = isRec ? 8 + Math.abs(Math.sin(t * 7 + b * 0.7)) * 26 : 6;
           ctx.fillStyle = isRec ? "#fb7185" : "rgba(255,255,255,0.2)";
@@ -6918,7 +7533,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
           ctx.fill();
         }
 
-        // Typed live speech-to-text preview
         ctx.fillStyle = "rgba(7,16,33,0.85)";
         rrPath(ctx, 565, 240, 310, 168, 14);
         ctx.fill();
@@ -6951,7 +7565,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         const leftAp = easeOut(p / 0.38);
         const rightAp = easeOut((p - 0.32) / 0.38);
 
-        // Prompt banner at top
         ctx.fillStyle = "rgba(56,189,248,0.16)";
         ctx.strokeStyle = "rgba(56,189,248,0.45)";
         ctx.lineWidth = 1.5;
@@ -6963,7 +7576,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         ctx.textAlign = "center";
         ctx.fillText("Topic: \"Why should we protect rivers & reduce plastic waste?\"", W / 2, 159);
 
-        // Left: ON-TOPIC PASS CARD
         ctx.save();
         ctx.globalAlpha = Math.max(0.1, leftAp);
         ctx.fillStyle = "rgba(16,185,129,0.14)";
@@ -6993,7 +7605,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         ctx.fillText("Band 7.0 / 9.0", 98, 396);
         ctx.restore();
 
-        // Right: OFF-TOPIC BLOCKED CARD
         ctx.save();
         ctx.globalAlpha = Math.max(0.1, rightAp);
         ctx.fillStyle = "rgba(225,29,72,0.16)";
@@ -7027,7 +7638,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       // SCENE 4: Band 0–9 Report + Smart Hints
       else {
         const repAp = easeOut(p / 0.45);
-        // Main score card
         ctx.fillStyle = "rgba(255,255,255,0.10)";
         ctx.strokeStyle = "rgba(251,191,36,0.5)";
         ctx.lineWidth = 2;
@@ -7045,7 +7655,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         ctx.font = "700 14px 'Poppins', sans-serif";
         ctx.fillText("✓ Topic Verified · Good Speaker", 470, 192);
 
-        // 0-9 Scale Bar inside video
         for (let b = 0; b <= 9; b++) {
           const bx = 125 + b * 72;
           const active = b === Math.round(repAp * 7);
@@ -7058,7 +7667,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
           ctx.fillText(String(b), bx + 31, 252);
         }
 
-        // 4 Criteria pills below
         const crits = [
           { name: "Fluency", val: "Band 7", col: "#38bdf8" },
           { name: "Vocabulary", val: "Band 7", col: "#34d399" },
@@ -7090,15 +7698,46 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       }
     }
 
+    // Ultra-lightweight per-frame updater (zero innerHTML / className churn -> locked 60/120fps)
+    function renderTutorialFrameOnly() {
+      const ratio = Math.max(0, Math.min(1, tutorialState.time / TUTORIAL_TOTAL_DURATION));
+      const wholeSec = Math.floor(tutorialState.time);
+      const modalEl = document.getElementById("modal-tutorial-video");
+      const modalVisible = Boolean(modalEl && !modalEl.classList.contains("hidden"));
+
+      const fillInline = document.getElementById("tut-fill-inline");
+      const fillModal = document.getElementById("tut-fill-modal");
+      if (fillInline) fillInline.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      if (modalVisible && fillModal) fillModal.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+      if (wholeSec !== tutorialState.lastRenderedSecond) {
+        tutorialState.lastRenderedSecond = wholeSec;
+        const timeStr = `${formatTutorialClock(tutorialState.time)} / 0:${TUTORIAL_TOTAL_DURATION}`;
+        const tInline = document.getElementById("tut-time-inline");
+        const tModal = document.getElementById("tut-time-modal");
+        if (tInline) tInline.textContent = timeStr;
+        if (tModal) tModal.textContent = timeStr;
+      }
+
+      // Only paint the visible canvas (never waste GPU painting an occluded canvas)
+      if (modalVisible) {
+        const mc = document.getElementById("tutorial-canvas-modal");
+        if (mc && !tutorialState.ctxCache.modal) tutorialState.ctxCache.modal = mc.getContext("2d");
+        drawTutorialSceneOnCanvas(mc, tutorialState.time, tutorialState.ctxCache.modal);
+      } else if (appState.currentStep === 1) {
+        const ic = document.getElementById("tutorial-canvas-inline");
+        if (ic && !tutorialState.ctxCache.inline) tutorialState.ctxCache.inline = ic.getContext("2d");
+        drawTutorialSceneOnCanvas(ic, tutorialState.time, tutorialState.ctxCache.inline);
+      }
+    }
+
+    // Called ONLY on discrete state changes (play/pause/chapter/speed/voiceover/seek)
     function syncTutorialControlsUI() {
-      const pct = (tutorialState.time / TUTORIAL_TOTAL_DURATION) * 100;
       const chapIdx = getTutorialChapterIndex(tutorialState.time);
       const ch = TUTORIAL_CHAPTERS[chapIdx];
-      const timeStr = `${formatTutorialClock(tutorialState.time)} / 0:${TUTORIAL_TOTAL_DURATION}`;
+      tutorialState.lastRenderedSecond = -1;
 
       ["inline", "modal"].forEach(suf => {
-        const fill = document.getElementById(`tut-fill-${suf}`);
-        const timeEl = document.getElementById(`tut-time-${suf}`);
         const playIcon = document.getElementById(`tut-playicon-${suf}`);
         const overlay = document.getElementById(`tut-overlay-${suf}`);
         const cap = document.getElementById(`tut-caption-${suf}`);
@@ -7106,8 +7745,6 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         const voiceBtn = document.getElementById(`tut-voicebtn-${suf}`);
         const chapsWrap = document.getElementById(`tut-chapters-${suf}`);
 
-        if (fill) fill.style.width = `${pct}%`;
-        if (timeEl) timeEl.textContent = timeStr;
         if (playIcon) playIcon.className = tutorialState.playing ? "fa-solid fa-pause text-[11px]" : "fa-solid fa-play text-[11px]";
         if (overlay) {
           overlay.style.opacity = tutorialState.playing ? "0" : "1";
@@ -7143,11 +7780,7 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
         }
       });
 
-      drawTutorialSceneOnCanvas(document.getElementById("tutorial-canvas-inline"), tutorialState.time);
-      const modalEl = document.getElementById("modal-tutorial-video");
-      if (modalEl && !modalEl.classList.contains("hidden")) {
-        drawTutorialSceneOnCanvas(document.getElementById("tutorial-canvas-modal"), tutorialState.time);
-      }
+      renderTutorialFrameOnly();
     }
 
     function speakTutorialChapterIfNeeded(chapIdx) {
@@ -7160,6 +7793,11 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
 
     function tutorialTick(ts) {
       if (!tutorialState.playing) return;
+      if (document.hidden) {
+        tutorialState.lastFrameTs = 0;
+        tutorialState.rafId = requestAnimationFrame(tutorialTick);
+        return;
+      }
       if (!tutorialState.lastFrameTs) tutorialState.lastFrameTs = ts;
       const dt = Math.min(0.1, (ts - tutorialState.lastFrameTs) / 1000) * tutorialState.speed;
       tutorialState.lastFrameTs = ts;
@@ -7177,13 +7815,16 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       if (chapIdx !== tutorialState.activeChapter) {
         tutorialState.activeChapter = chapIdx;
         speakTutorialChapterIfNeeded(chapIdx);
+        syncTutorialControlsUI();
+      } else {
+        renderTutorialFrameOnly();
       }
 
-      syncTutorialControlsUI();
       tutorialState.rafId = requestAnimationFrame(tutorialTick);
     }
 
     function playTutorialVideo() {
+      unlockMobileAudioAndSpeech(true);
       if (tutorialState.time >= TUTORIAL_TOTAL_DURATION - 0.2) {
         tutorialState.time = 0;
         tutorialState.activeChapter = -1;
@@ -7242,6 +7883,7 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       if (!tutorialState.voiceover) {
         stopSpeaking();
       } else if (tutorialState.playing) {
+        unlockMobileAudioAndSpeech(true);
         speakTutorialChapterIfNeeded(getTutorialChapterIndex(tutorialState.time));
       }
       syncTutorialControlsUI();
@@ -7264,6 +7906,11 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       pauseTutorialVideo();
       closeModal("modal-tutorial-video");
     }
+
+    // Pause background CSS animations when tab is hidden to preserve GPU/battery & 120Hz smoothness
+    document.addEventListener("visibilitychange", () => {
+      document.documentElement.classList.toggle("sf-page-hidden", document.hidden);
+    });
 
     window.onload = function () {
       applyNightModeClass();
