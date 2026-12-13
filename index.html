@@ -433,13 +433,13 @@
     .dual-wheel-box {
       position: relative;
       width: 100%;
-      max-width: 295px;
+      max-width: 335px;
       aspect-ratio: 1 / 1;
       margin: 0 auto;
       contain: layout style;
     }
     @media (orientation: landscape) and (max-height: 620px) {
-      .dual-wheel-box { max-width: 215px; }
+      .dual-wheel-box { max-width: 225px; }
     }
 
     /* ======================================================================
@@ -528,11 +528,11 @@
       transform: translate3d(0, 0, 0) scale3d(0.975, 0.975, 1);
     }
 
-    /* Sliding Edition Switcher (University <-> School) */
+    /* Sliding Edition Switcher (University <-> School <-> Gen-Z) */
     .sf-edition-switch {
       position: relative;
       display: inline-grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       align-items: center;
       padding: 3px;
       border-radius: 14px;
@@ -553,13 +553,13 @@
       top: 3px;
       bottom: 3px;
       left: 3px;
-      width: calc(50% - 3px);
+      width: calc(33.3333% - 2px);
       border-radius: 11px;
       background: linear-gradient(135deg, #2563EB, #0EA5E9);
       box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.45);
       will-change: transform;
       transform: translate3d(0, 0, 0);
-      transition: transform 0.32s cubic-bezier(0.34, 1.38, 0.64, 1), background 0.28s ease;
+      transition: transform 0.32s cubic-bezier(0.34, 1.38, 0.64, 1), background 0.28s ease, box-shadow 0.28s ease;
       pointer-events: none;
     }
     .sf-edition-switch[data-edition="school"] .sf-edition-thumb {
@@ -567,10 +567,15 @@
       background: linear-gradient(135deg, #059669, #10B981);
       box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.45);
     }
+    .sf-edition-switch[data-edition="genz"] .sf-edition-thumb {
+      transform: translate3d(200%, 0, 0);
+      background: linear-gradient(135deg, #F97316, #EC4899);
+      box-shadow: 0 4px 14px -2px rgba(249, 115, 22, 0.5);
+    }
     .sf-edition-btn {
       position: relative;
       z-index: 1;
-      padding: 5px 12px;
+      padding: 5px 10px;
       font-size: 11px;
       font-weight: 700;
       font-family: 'Poppins', sans-serif;
@@ -703,8 +708,8 @@
           </span>
         </button>
 
-        <!-- University <-> School Edition Switch -->
-        <div id="header-edition-switch" class="sf-edition-switch" data-edition="university" role="group" aria-label="Switch Edition">
+        <!-- University <-> School <-> Gen-Z Edition Switch -->
+        <div id="header-edition-switch" class="sf-edition-switch" data-edition="university" role="group" aria-label="Switch Segment">
           <div class="sf-edition-thumb"></div>
           <button type="button" id="btn-edition-uni-hdr" onclick="setEdition('university')" class="sf-edition-btn text-white">
             <i class="fa-solid fa-graduation-cap text-[11px]"></i>
@@ -713,6 +718,10 @@
           <button type="button" id="btn-edition-school-hdr" onclick="setEdition('school')" class="sf-edition-btn text-slate-300 hover:text-white">
             <i class="fa-solid fa-school text-[11px]"></i>
             <span>School</span>
+          </button>
+          <button type="button" id="btn-edition-genz-hdr" onclick="setEdition('genz')" class="sf-edition-btn text-slate-300 hover:text-white">
+            <i class="fa-solid fa-fire text-[11px]"></i>
+            <span>Gen-Z</span>
           </button>
         </div>
       </div>
@@ -816,7 +825,7 @@
               </p>
             </div>
 
-            <!-- Edition Selector Card (University vs School) -->
+            <!-- Edition Selector Card (University vs School vs Gen-Z) -->
             <div class="p-3.5 rounded-2xl bg-sfBg/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-2.5">
                 <span id="welcome-edition-icon" class="w-9 h-9 rounded-xl bg-sfBlue/15 text-sfBlue flex items-center justify-center text-sm shrink-0 transition-colors">
@@ -835,6 +844,9 @@
                 </button>
                 <button type="button" id="btn-edition-school-hero" onclick="setEdition('school')" class="sf-edition-btn text-slate-600">
                   <span>School</span>
+                </button>
+                <button type="button" id="btn-edition-genz-hero" onclick="setEdition('genz')" class="sf-edition-btn text-slate-600">
+                  <span>Gen-Z</span>
                 </button>
               </div>
             </div>
@@ -861,7 +873,7 @@
                 class="px-3 py-1.5 rounded-xl bg-sfBlue/10 hover:bg-sfBlue hover:text-white text-sfBlue text-xs font-semibold transition active:scale-95">
                 <i class="fa-solid fa-user mr-1"></i>Solo
               </button>
-              <button onclick="applyQuickPreset('Intermediate', 'Pair', appState.edition === 'school' ? 'School' : 'University')"
+              <button onclick="applyQuickPreset('Intermediate', 'Pair', appState.edition === 'school' ? 'School' : (appState.edition === 'genz' ? 'GenZ' : 'University'))"
                 class="px-3 py-1.5 rounded-xl bg-sfPurple/10 hover:bg-sfPurple hover:text-white text-sfPurple text-xs font-semibold transition active:scale-95">
                 <i class="fa-solid fa-user-group mr-1"></i>Pair
               </button>
@@ -1144,7 +1156,7 @@
       </div>
 
       <!-- ACTIVE CHALLENGE WORKSPACE -->
-      <div id="active-game-workspace" class="space-y-4">
+      <div id="active-game-workspace" class="space-y-4 scroll-mt-32">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-sfNavy text-white px-4 py-2.5 rounded-2xl shadow-md">
           <div class="flex items-center gap-2.5">
             <span id="workspace-mode-pill" class="px-2.5 py-0.5 rounded-lg bg-sfGold text-sfNavy font-heading font-extrabold text-[10px] uppercase tracking-wider">
@@ -1970,28 +1982,28 @@
     // Quick Fire Questions Pool (Part 1-Inspired — Tailored by Level & Context)
     const QUICK_FIRE_BANK = {
       Elementary: [
-        { ctx: "University", q: "What is your favourite class or place on your campus?", follow1: "Why do you like spending time there?", follow2: "Do your friends go there with you?" },
-        { ctx: "University", q: "How do you usually travel to your university or school?", follow1: "How long does your journey usually take?", follow2: "What do you like to do while travelling?" },
-        { ctx: "Bangladesh", q: "What kind of traditional food or snack do you like best?", follow1: "When do you usually eat it?", follow2: "Can you cook any simple dishes yourself?" },
-        { ctx: "Bangladesh", q: "Which season in Bangladesh do you enjoy the most?", follow1: "What activities do you like doing in that season?", follow2: "How does the weather change in your hometown?" },
-        { ctx: "Global", q: "What is your favourite way to relax after a busy day?", follow1: "Do you prefer staying indoors or going outside?", follow2: "Who do you like spending your free time with?" },
-        { ctx: "Global", q: "Do you enjoy listening to music or watching videos in the evening?", follow1: "What kind of music or videos do you choose?", follow2: "When do you usually listen to them?" }
+        { ctx: "University", q: "What is your favourite class or place on your campus?", follow1: "Why do you like spending time there?", follow2: "Do your friends go there with you?", follow3: "How would you improve that place if you could?" },
+        { ctx: "University", q: "How do you usually travel to your university or school?", follow1: "How long does your journey usually take?", follow2: "What do you like to do while travelling?", follow3: "Would you change anything about your daily commute?" },
+        { ctx: "Bangladesh", q: "What kind of traditional food or snack do you like best?", follow1: "When do you usually eat it?", follow2: "Can you cook any simple dishes yourself?", follow3: "Why do you think traditional snacks stay so popular?" },
+        { ctx: "Bangladesh", q: "Which season in Bangladesh do you enjoy the most?", follow1: "What activities do you like doing in that season?", follow2: "How does the weather change in your hometown?", follow3: "How does that season affect people's mood and daily life?" },
+        { ctx: "Global", q: "What is your favourite way to relax after a busy day?", follow1: "Do you prefer staying indoors or going outside?", follow2: "Who do you like spending your free time with?", follow3: "Why is taking regular breaks important for students?" },
+        { ctx: "Global", q: "Do you enjoy listening to music or watching videos in the evening?", follow1: "What kind of music or videos do you choose?", follow2: "When do you usually listen to them?", follow3: "How do music or videos help you unwind after studying?" }
       ],
       Intermediate: [
-        { ctx: "University", q: "How do you usually prepare for an important presentation or exam?", follow1: "Do you prefer studying alone or in a small group?", follow2: "How has your study routine changed at university?" },
-        { ctx: "University", q: "What campus club or extracurricular activity interests you most?", follow1: "What practical skills can students gain from joining clubs?", follow2: "How do you balance club activities with coursework?" },
-        { ctx: "Bangladesh", q: "What makes your hometown or neighbourhood special to you?", follow1: "How has your local area changed over the last few years?", follow2: "What community facility would you add if you could?" },
-        { ctx: "Bangladesh", q: "How do cultural festivals like Pohela Boishakh or Eid bring people together?", follow1: "What traditions does your family always follow?", follow2: "How have festival celebrations changed for younger generations?" },
-        { ctx: "Global", q: "Do you enjoy reading books or watching online videos in your free time?", follow1: "What topics catch your interest most?", follow2: "Do you think young people read fewer printed books nowadays?" },
-        { ctx: "Global", q: "How has smartphone technology changed the way friends stay in touch?", follow1: "Do you think online messaging is as meaningful as meeting in person?", follow2: "When do you like taking a break from screens?" }
+        { ctx: "University", q: "How do you usually prepare for an important presentation or exam?", follow1: "Do you prefer studying alone or in a small group?", follow2: "How has your study routine changed at university?", follow3: "What advice would you give a new student who feels nervous before exams?" },
+        { ctx: "University", q: "What campus club or extracurricular activity interests you most?", follow1: "What practical skills can students gain from joining clubs?", follow2: "How do you balance club activities with coursework?", follow3: "Do you think employers notice club leadership when hiring graduates?" },
+        { ctx: "Bangladesh", q: "What makes your hometown or neighbourhood special to you?", follow1: "How has your local area changed over the last few years?", follow2: "What community facility would you add if you could?", follow3: "Do you think young people will stay in or move away from your area in the future?" },
+        { ctx: "Bangladesh", q: "How do cultural festivals like Pohela Boishakh or Eid bring people together?", follow1: "What traditions does your family always follow?", follow2: "How have festival celebrations changed for younger generations?", follow3: "Why is it important to keep cultural traditions alive in a modern world?" },
+        { ctx: "Global", q: "Do you enjoy reading books or watching online videos in your free time?", follow1: "What topics catch your interest most?", follow2: "Do you think young people read fewer printed books nowadays?", follow3: "How does learning from a book differ from learning through short videos?" },
+        { ctx: "Global", q: "How has smartphone technology changed the way friends stay in touch?", follow1: "Do you think online messaging is as meaningful as meeting in person?", follow2: "When do you like taking a break from screens?", follow3: "How might friendship communication evolve even further over the next decade?" }
       ],
       Advanced: [
-        { ctx: "University", q: "How has digital collaboration transformed modern university learning?", follow1: "What drawbacks arise when academic interaction becomes primarily virtual?", follow2: "How should universities balance flexibility with in-person mentorship?" },
-        { ctx: "University", q: "Should university assessments focus more on applied projects than written exams?", follow1: "How can group projects be evaluated fairly for individual contributors?", follow2: "What skills do employers value most in recent graduates?" },
-        { ctx: "Bangladesh", q: "What challenges do rapidly growing cities like Dhaka face in balancing modernity and heritage?", follow1: "How does public transport infrastructure like metro rail influence daily life?", follow2: "What role should young citizens play in urban sustainability?" },
-        { ctx: "Bangladesh", q: "How can eco-tourism protect natural sites like the Sundarbans while supporting local livelihoods?", follow1: "What risks arise when visitor numbers grow too quickly?", follow2: "How can young travellers promote responsible tourism?" },
-        { ctx: "Global", q: "How does exposure to global media shape local cultural identity?", follow1: "Can traditional festivals thrive alongside modern digital lifestyles?", follow2: "Why is cross-cultural communication essential for graduates today?" },
-        { ctx: "Global", q: "To what extent do AI writing and study tools help or hinder independent thinking?", follow1: "How can learners use AI ethically without losing their own voice?", follow2: "Which human communication skills will remain irreplaceable?" }
+        { ctx: "University", q: "How has digital collaboration transformed modern university learning?", follow1: "What drawbacks arise when academic interaction becomes primarily virtual?", follow2: "How should universities balance flexibility with in-person mentorship?", follow3: "Will physical university campuses still hold the same value twenty years from now?" },
+        { ctx: "University", q: "Should university assessments focus more on applied projects than written exams?", follow1: "How can group projects be evaluated fairly for individual contributors?", follow2: "What skills do employers value most in recent graduates?", follow3: "How might AI tools reshape the way universities verify genuine student mastery?" },
+        { ctx: "Bangladesh", q: "What challenges do rapidly growing cities like Dhaka face in balancing modernity and heritage?", follow1: "How does public transport infrastructure like metro rail influence daily life?", follow2: "What role should young citizens play in urban sustainability?", follow3: "Which urban reform should policymakers prioritise first over the next ten years?" },
+        { ctx: "Bangladesh", q: "How can eco-tourism protect natural sites like the Sundarbans while supporting local livelihoods?", follow1: "What risks arise when visitor numbers grow too quickly?", follow2: "How can young travellers promote responsible tourism?", follow3: "Should strict visitor caps be enforced even if they reduce short-term tourism revenue?" },
+        { ctx: "Global", q: "How does exposure to global media shape local cultural identity?", follow1: "Can traditional festivals thrive alongside modern digital lifestyles?", follow2: "Why is cross-cultural communication essential for graduates today?", follow3: "Where should societies draw the line between cultural exchange and cultural homogenisation?" },
+        { ctx: "Global", q: "To what extent do AI writing and study tools help or hinder independent thinking?", follow1: "How can learners use AI ethically without losing their own voice?", follow2: "Which human communication skills will remain irreplaceable?", follow3: "How should education systems adapt curricula to prepare students for an AI-augmented workplace?" }
       ]
     };
 
@@ -2687,28 +2699,28 @@
 
     const SCHOOL_QUICK_FIRE_BANK = {
       Elementary: [
-        { ctx: "School", q: "What is your favourite subject at school?", follow1: "Why do you like that subject?", follow2: "Who is your favourite teacher?" },
-        { ctx: "School", q: "What do you like doing during school break time?", follow1: "Who do you play or chat with?", follow2: "What snack do you bring to school?" },
-        { ctx: "Bangladesh", q: "What is your favourite fruit or sweet snack?", follow1: "When do you usually eat it?", follow2: "Do you like sharing snacks with friends?" },
-        { ctx: "Bangladesh", q: "Do you like rainy days or sunny days more?", follow1: "What do you do when it rains?", follow2: "What is your favourite season of the year?" },
-        { ctx: "Global", q: "What is your favourite animal?", follow1: "Why do you think that animal is cool?", follow2: "Would you like to have a pet at home?" },
-        { ctx: "Global", q: "What cartoon or game do you like most?", follow1: "When do you watch or play it?", follow2: "Do your friends like it too?" }
+        { ctx: "School", q: "What is your favourite subject at school?", follow1: "Why do you like that subject?", follow2: "Who is your favourite teacher?", follow3: "What fun activity would make that class even better?" },
+        { ctx: "School", q: "What do you like doing during school break time?", follow1: "Who do you play or chat with?", follow2: "What snack do you bring to school?", follow3: "Why is break time important during a school day?" },
+        { ctx: "Bangladesh", q: "What is your favourite fruit or sweet snack?", follow1: "When do you usually eat it?", follow2: "Do you like sharing snacks with friends?", follow3: "Would you like to learn how to make a favourite snack at home?" },
+        { ctx: "Bangladesh", q: "Do you like rainy days or sunny days more?", follow1: "What do you do when it rains?", follow2: "What is your favourite season of the year?", follow3: "How does the weather change what games you play?" },
+        { ctx: "Global", q: "What is your favourite animal?", follow1: "Why do you think that animal is cool?", follow2: "Would you like to have a pet at home?", follow3: "How can kids help take care of animals and nature?" },
+        { ctx: "Global", q: "What cartoon or game do you like most?", follow1: "When do you watch or play it?", follow2: "Do your friends like it too?", follow3: "What makes a cartoon character fun to watch?" }
       ],
       Intermediate: [
-        { ctx: "School", q: "What makes a school day really fun for you?", follow1: "Do you prefer working alone or with a friend in class?", follow2: "What fun club would you like at your school?" },
-        { ctx: "School", q: "How do you get ready for a school test or presentation?", follow1: "Who helps you when a question is tricky?", follow2: "How do you feel after finishing a big test?" },
-        { ctx: "Bangladesh", q: "What do you love most about celebrating Eid or Pohela Boishakh?", follow1: "What special food or clothes do you enjoy?", follow2: "Who do you love visiting during holidays?" },
-        { ctx: "Bangladesh", q: "What is your favourite place to visit near your home?", follow1: "How often do you go there?", follow2: "What would make your neighbourhood even more fun?" },
-        { ctx: "Global", q: "Do you prefer reading storybooks or watching animated movies?", follow1: "What kind of stories do you enjoy most?", follow2: "Who is your favourite hero or character?" },
-        { ctx: "Global", q: "What hobby would you love to try this weekend?", follow1: "Is it easy or tricky to learn?", follow2: "Would you try it with your friends or family?" }
+        { ctx: "School", q: "What makes a school day really fun for you?", follow1: "Do you prefer working alone or with a friend in class?", follow2: "What fun club would you like at your school?", follow3: "If you were principal for one day, what rule would you add?" },
+        { ctx: "School", q: "How do you get ready for a school test or presentation?", follow1: "Who helps you when a question is tricky?", follow2: "How do you feel after finishing a big test?", follow3: "What study tip would you share with a younger student?" },
+        { ctx: "Bangladesh", q: "What do you love most about celebrating Eid or Pohela Boishakh?", follow1: "What special food or clothes do you enjoy?", follow2: "Who do you love visiting during holidays?", follow3: "Why do family traditions make festivals feel extra special?" },
+        { ctx: "Bangladesh", q: "What is your favourite place to visit near your home?", follow1: "How often do you go there?", follow2: "What would make your neighbourhood even more fun?", follow3: "Why do safe parks and playgrounds matter for children?" },
+        { ctx: "Global", q: "Do you prefer reading storybooks or watching animated movies?", follow1: "What kind of stories do you enjoy most?", follow2: "Who is your favourite hero or character?", follow3: "How does reading a book feel different from watching a movie?" },
+        { ctx: "Global", q: "What hobby would you love to try this weekend?", follow1: "Is it easy or tricky to learn?", follow2: "Would you try it with your friends or family?", follow3: "How can hobbies help students feel happier after school?" }
       ],
       Advanced: [
-        { ctx: "School", q: "Should schools give students more time for sports, art, and music?", follow1: "How do creative classes help students learn better?", follow2: "How can students balance fun activities with homework?" },
-        { ctx: "School", q: "Are tablets and learning apps better than paper textbooks at school?", follow1: "What problem happens if students stare at screens too long?", follow2: "What is the smartest way to use technology for homework?" },
-        { ctx: "Bangladesh", q: "How can kids help keep their school and parks clean and green?", follow1: "Why is plastic waste harmful to animals and rivers?", follow2: "What green project could your class start together?" },
-        { ctx: "Bangladesh", q: "Why is it fun to visit both busy cities and peaceful villages?", follow1: "What can city kids learn from village life?", follow2: "Which place would you choose for a school holiday?" },
-        { ctx: "Global", q: "Is playing outdoor sports better than playing video games?", follow1: "Can video games ever teach useful skills?", follow2: "How much screen time is healthy for students each day?" },
-        { ctx: "Global", q: "What makes someone a great friend and team player?", follow1: "How should friends solve a disagreement kindly?", follow2: "Why is teamwork helpful in school and life?" }
+        { ctx: "School", q: "Should schools give students more time for sports, art, and music?", follow1: "How do creative classes help students learn better?", follow2: "How can students balance fun activities with homework?", follow3: "Do you think creative skills are just as important as maths and science?" },
+        { ctx: "School", q: "Are tablets and learning apps better than paper textbooks at school?", follow1: "What problem happens if students stare at screens too long?", follow2: "What is the smartest way to use technology for homework?", follow3: "What might classrooms look like ten years from now?" },
+        { ctx: "Bangladesh", q: "How can kids help keep their school and parks clean and green?", follow1: "Why is plastic waste harmful to animals and rivers?", follow2: "What green project could your class start together?", follow3: "How can students inspire adults to care more about the environment?" },
+        { ctx: "Bangladesh", q: "Why is it fun to visit both busy cities and peaceful villages?", follow1: "What can city kids learn from village life?", follow2: "Which place would you choose for a school holiday?", follow3: "How can towns and cities stay green while growing bigger?" },
+        { ctx: "Global", q: "Is playing outdoor sports better than playing video games?", follow1: "Can video games ever teach useful skills?", follow2: "How much screen time is healthy for students each day?", follow3: "How can friends stay active together even on rainy days?" },
+        { ctx: "Global", q: "What makes someone a great friend and team player?", follow1: "How should friends solve a disagreement kindly?", follow2: "Why is teamwork helpful in school and life?", follow3: "Can someone be a good leader without being the loudest person in the room?" }
       ]
     };
 
@@ -2828,12 +2840,465 @@
     ];
 
     // ========================================================================
+    // 1C. GEN-Z SEGMENT (FUNNY BANGLADESH & GLOBAL VIRAL SPEAKING TOPICS)
+    // ========================================================================
+    const GENZ_LEVELS_DATA = [
+      {
+        id: "Elementary",
+        displayName: "Chill Vibe (Easy)",
+        subtitle: "Funny & simple",
+        desc: "Hilarious quick stories, relatable campus jokes, and easy everyday English.",
+        badgeBg: "bg-orange-50 text-orange-600",
+        icon: "fa-face-laugh-beam"
+      },
+      {
+        id: "Intermediate",
+        displayName: "Main Character (Medium)",
+        subtitle: "Story & roast",
+        desc: "Deliver funny narratives, punchy reasons, and unforgettable Gen-Z examples.",
+        badgeBg: "bg-pink-50 text-pink-600",
+        icon: "fa-fire"
+      },
+      {
+        id: "Advanced",
+        displayName: "Unfiltered Pro (Plus)",
+        subtitle: "Witty & sharp",
+        desc: "Mix comedy with smart commentary on viral fame, memes, and modern youth culture.",
+        badgeBg: "bg-amber-50 text-amber-700",
+        icon: "fa-bolt"
+      }
+    ];
+
+    const GENZ_CONTEXTS_DATA = [
+      {
+        id: "GenZ",
+        title: "Campus & Viral Chaos",
+        icon: "fa-fire",
+        colorClass: "text-orange-600 bg-orange-500/10",
+        desc: "DIU moments, crushes, exes in class, fake experts & overnight fame."
+      },
+      {
+        id: "Bangladesh",
+        title: "Bangladesh Memes & Desi",
+        icon: "fa-face-grin-tears",
+        colorClass: "text-pink-600 bg-pink-500/10",
+        desc: "Opu Bhai, Petu Kappal, Laila & Mamun, Dhaka traffic, tong adda & BD humor."
+      },
+      {
+        id: "Global",
+        title: "Global Gen-Z & Internet",
+        icon: "fa-earth-asia",
+        colorClass: "text-amber-600 bg-amber-500/10",
+        desc: "Viral TikToks, ghosting, AI love letters, meme culture & influencer trends."
+      },
+      {
+        id: "Mixed",
+        title: "Full Gen-Z Chaos",
+        icon: "fa-bolt",
+        colorClass: "text-rose-600 bg-rose-500/10",
+        desc: "All hilarious Bangladesh & global Gen-Z topics combined in one arena."
+      }
+    ];
+
+    const GENZ_TOPIC_CLUSTERS = [
+      { no: 1, title: "Opu Bhai Cinematic Universe", examples: "First day at DIU, viral TikToks, campus celebrity" },
+      { no: 2, title: "Petu Kappal Chronicles", examples: "Dream wedding, America trip, luxury lifestyle, singing" },
+      { no: 3, title: "Laila & Mamun Drama", examples: "Secret crush, unexpected proposal, breakup & secret meeting" },
+      { no: 4, title: "Crush & Ex Disasters", examples: "Seen-zone pain, ex joining class, accidental 2019 like" },
+      { no: 5, title: "Viral Fame & TikTok Life", examples: "Overnight celebrity, cringe reels, algorithm obsession" },
+      { no: 6, title: "Dhaka & Campus Survival", examples: "Traffic dates, 8:30 AM class sprint, canteen politics" },
+      { no: 7, title: "Tong Adda & Desi Gossip", examples: "Tea stall debates, fake relationship experts, strict uncles" },
+      { no: 8, title: "AI & Lazy Student Hacks", examples: "ChatGPT love letters, online viva blunders, group freeloaders" },
+      { no: 9, title: "Broke Billionaire Energy", examples: "Living rich on 200 Taka, Eid shopping panic, EMI flexing" },
+      { no: 10, title: "Family Meets Social Media", examples: "Mom joins Instagram, aunties on Facebook, meme translations" },
+      { no: 11, title: "Global Situationships", examples: "Ghosting after one date, red flags, delulu expectations" },
+      { no: 12, title: "Influencer & Podcast Craze", examples: "Everyone starting a podcast, street interviews, prank videos" }
+    ];
+
+    function makeGenZWheelTopic(category, elem, inter, adv) {
+      const set = { Elementary: elem, Intermediate: inter, Advanced: adv };
+      return {
+        category,
+        prompt: { GenZ: set, Bangladesh: set, Global: set, Mixed: set }
+      };
+    }
+
+    const GENZ_SPIN_WHEEL_TOPICS = [
+      makeGenZWheelTopic(
+        "Opu Bhai's First Day at DIU!",
+        "Imagine Opu Bhai walks into DIU on his first day of university. Describe what funny things happen!",
+        "Tell the hilarious story of Opu Bhai's first day at DIU — from finding his classroom to taking selfies with everyone.",
+        "Narrate Opu Bhai's chaotic first day at DIU and humorously analyse how campus celebrity culture turns ordinary lectures into viral events."
+      ),
+      makeGenZWheelTopic(
+        "Opu Bhai Becomes a Celebrity!",
+        "Opu Bhai suddenly becomes a huge celebrity! Talk about how his daily life changes.",
+        "Describe what happens the week Opu Bhai becomes a nationwide celebrity — bodyguards, fans, and wild interviews.",
+        "Tell the comedic rise of Opu Bhai becoming a celebrity and comment on how internet fame transforms everyday people into pop-culture icons."
+      ),
+      makeGenZWheelTopic(
+        "Opu Bhai's Love Story!",
+        "Make up a funny and cute love story for Opu Bhai. Who does he meet and how?",
+        "Tell Opu Bhai's dramatic love story — complete with a funny first meeting, awkward texts, and a movie-style twist.",
+        "Craft a satirical rom-com version of Opu Bhai's love story and reflect on why Gen-Z audiences adore dramatic online romance tales."
+      ),
+      makeGenZWheelTopic(
+        "Petu Kappal's Dream Wedding!",
+        "Describe Petu Kappal's giant, funny dream wedding! What food, music, and drama happen there?",
+        "Imagine Petu Kappal's over-the-top dream wedding — unlimited kacchi biryani, dramatic dance entrances, and unexpected guests.",
+        "Present a hilarious scene-by-scene account of Petu Kappal's dream wedding while playfully poking fun at extravagant social-media wedding trends."
+      ),
+      makeGenZWheelTopic(
+        "Petu Kappal Goes to America!",
+        "Petu Kappal flies to America for the first time! Talk about the funniest things he does there.",
+        "Tell the comedy adventure of Petu Kappal landing in America — from airport confusion to searching for spicy desi food in New York.",
+        "Narrate Petu Kappal's culture-shock adventure in America and contrast Bangladeshi street charm with fast-paced American lifestyle."
+      ),
+      makeGenZWheelTopic(
+        "Petu Kappal's First Date!",
+        "Petu Kappal goes on his very first date and gets super nervous. Describe what goes hilariously wrong!",
+        "Describe Petu Kappal's unforgettable first date — ordering way too much food, awkward jokes, and trying to act cool.",
+        "Tell the chaotic story of Petu Kappal's first date and humorously unpack the pressure young people feel to make a flawless first impression."
+      ),
+      makeGenZWheelTopic(
+        "Laila's Secret Crush!",
+        "Laila has a huge secret crush, but everyone already guesses it! Tell the funny story.",
+        "Describe how Laila tries to hide her secret crush while her friends keep teasing her and dropping obvious clues.",
+        "Narrate the comedy of Laila's secret crush and reflect on how friend groups and social-media stalking make keeping a secret nearly impossible."
+      ),
+      makeGenZWheelTopic(
+        "Mamun's Unexpected Proposal!",
+        "Mamun surprises everyone with a sudden, dramatic proposal! Describe how it happens.",
+        "Tell the story of Mamun's totally unexpected proposal — the awkward setup, dramatic speech, and everyone's shocked reaction.",
+        "Recount Mamun's spontaneous public proposal and debate whether grand romantic surprises are charming or secretly stressful in the TikTok era."
+      ),
+      makeGenZWheelTopic(
+        "Laila and Mamun's Breakup!",
+        "Laila and Mamun break up over something super silly! Explain what caused it and how their friends react.",
+        "Tell the dramatic, funny story of Laila and Mamun's breakup — sad status updates, mutual friends picking sides, and gossip everywhere.",
+        "Break down Laila and Mamun's high-drama breakup and humorously analyse why modern breakups play out like public soap operas online."
+      ),
+      makeGenZWheelTopic(
+        "Opu Bhai's Viral TikTok!",
+        "Opu Bhai films a 15-second TikTok that gets 10 million views overnight! Describe the video.",
+        "Explain what Opu Bhai did in his viral TikTok, why every teenager copied the trend, and what happened in the comments.",
+        "Deconstruct Opu Bhai's mega-viral TikTok and discuss why unpredictable, funny content beats big-budget media in today's algorithm."
+      ),
+      makeGenZWheelTopic(
+        "Petu Kappal's Luxury Lifestyle!",
+        "Petu Kappal decides to live like a billionaire for a day! Talk about the funny luxury things he buys.",
+        "Describe Petu Kappal's hilarious luxury lifestyle — VIP rickshaws, designer sunglasses, and five-star food vlogs.",
+        "Satirise Petu Kappal's flashy luxury lifestyle and discuss how online flexing culture influences Gen-Z ideas of success."
+      ),
+      makeGenZWheelTopic(
+        "Laila and Mamun's Secret Meeting!",
+        "Laila and Mamun try to meet secretly at a café, but someone spots them! Tell what happens next.",
+        "Narrate Laila and Mamun's undercover secret meeting — sunglasses, whispers, and the exact moment a nosy classmate walks in.",
+        "Dramatise Laila and Mamun's failed secret meeting like a spy comedy and examine why privacy feels almost extinct in hyper-connected cities."
+      ),
+      makeGenZWheelTopic(
+        "Opu Bhai's University Life!",
+        "What is a normal week of Opu Bhai's university life like? Talk about his classes, canteen hangouts, and exams.",
+        "Describe Opu Bhai's hilarious university life — late-night exam panic, canteen legends, and trying to keep attendance above 70 percent.",
+        "Paint a witty portrait of Opu Bhai's university life and connect it to the universal joys and absurdities of modern student culture."
+      ),
+      makeGenZWheelTopic(
+        "Petu Kappal Becomes a Singer!",
+        "Petu Kappal drops his first music video even though he cannot sing! Describe the song and fan reactions.",
+        "Tell the story of Petu Kappal launching his singing career — auto-tune magic, dramatic music video poses, and hilarious meme remixes.",
+        "Chronicle Petu Kappal's unlikely rise as a viral singer and evaluate how internet humor blurs the line between genuine talent and meme fame."
+      ),
+      makeGenZWheelTopic(
+        "Mamun's Jealous Girlfriend!",
+        "Mamun's girlfriend gets jealous over a funny misunderstanding! Tell the story of how Mamun tries to explain.",
+        "Describe the hilarious courtroom-style interrogation when Mamun's jealous girlfriend sees a random comment on his photo.",
+        "Narrate the comedy of Mamun's jealous girlfriend and thoughtfully contrast playful possessiveness with healthy trust in digital relationships."
+      ),
+      makeGenZWheelTopic(
+        "When Your Crush Ignores You!",
+        "You send your crush a message and get left on 'Seen'! Talk about how you react in a funny way.",
+        "Describe the hilarious five stages of grief when your crush ignores your text while posting ten Instagram stories.",
+        "Turn the relatable pain of being ignored by your crush into stand-up comedy and discuss how read receipts amplify Gen-Z overthinking."
+      ),
+      makeGenZWheelTopic(
+        "Your First Viral TikTok Video!",
+        "You wake up and your silly video has 5 million views! Talk about what was in the video and what you do first.",
+        "Describe your first viral TikTok video — the unexpected moment that went viral, funny comments, and friends suddenly calling you famous.",
+        "Narrate the whirlwind of your first viral TikTok and weigh the comedic thrill of overnight clout against the pressure to stay relevant."
+      ),
+      makeGenZWheelTopic(
+        "A Fake Relationship Expert!",
+        "Your single friend acts like a top relationship expert giving wild advice! Describe their funniest advice.",
+        "Describe a hilarious fake relationship expert who has never dated anyone yet lectures everyone with dramatic confidence.",
+        "Roast the phenomenon of self-proclaimed internet relationship experts and analyse why millions still follow unqualified advice online."
+      ),
+      makeGenZWheelTopic(
+        "Your Ex Joins Your Class!",
+        "You walk into class on Monday and your ex is sitting right next to you! Tell what happens next.",
+        "Describe the painfully funny semester when your ex joins your class and the teacher pairs you together for a group project.",
+        "Narrate the awkward comedy of your ex joining your class and discuss how humour and maturity help people survive uncomfortable social moments."
+      ),
+      makeGenZWheelTopic(
+        "Becoming Famous Overnight!",
+        "You accidentally become famous overnight because of a funny meme! Describe your crazy first 24 hours.",
+        "Tell what happens when you become famous overnight — brand deals, paparazzi neighbours, and relatives who never texted you before.",
+        "Imagine becoming famous overnight from a five-second clip and critically explore both the comedy and pitfalls of instant internet fame."
+      ),
+      makeGenZWheelTopic(
+        "Surviving Dhaka Traffic for a Date!",
+        "You are stuck in Dhaka traffic for two hours on the way to a date! Describe your funny struggle.",
+        "Tell the epic adventure of surviving Dhaka traffic for a date — checking Google Maps every minute and arriving with a wild excuse.",
+        "Turn surviving Dhaka traffic for a special date into a comedic masterpiece and reflect on how urban chaos shapes everyday Bangladeshi patience."
+      ),
+      makeGenZWheelTopic(
+        "Accidentally Liking a 2019 Photo!",
+        "You are scrolling your crush's profile at 2 AM and accidentally like a photo from 2019! What do you do?",
+        "Describe the pure panic of accidentally liking your crush's 2019 photo — unliking instantly, considering moving countries, and blaming your cat.",
+        "Narrate the universal Gen-Z horror of accidentally liking an old photo and examine how digital footprints turn harmless curiosity into comedy."
+      ),
+      makeGenZWheelTopic(
+        "When Your Mom Joins Instagram!",
+        "Your mom creates an Instagram account and comments on all your cool photos! Tell the funny story.",
+        "Describe the hilarious chaos when your mom joins Instagram, shares your baby photos, and replies 'Looking smart beta!' under every post.",
+        "Tell the heartwarming yet hilarious story of parents joining Gen-Z social apps and discuss how generational humour collides online."
+      ),
+      makeGenZWheelTopic(
+        "Group Project Where Nobody Works!",
+        "You have a group project due tomorrow and nobody in your team replies! Describe each lazy teammate.",
+        "Roast the classic university group project where one person does everything while teammates magically reappear right before the presentation.",
+        "Satirise the dreaded group project where nobody contributes and discuss what it actually teaches students about leadership and accountability."
+      ),
+      makeGenZWheelTopic(
+        "Caught Copying in an Online Viva!",
+        "Someone tries to read secret notes during an online viva and forgets to mute their mic! Tell what happens.",
+        "Describe a hilariously disastrous online viva — fake Wi-Fi freezing, whispered answers from a friend, and a teacher who sees everything.",
+        "Recount a legendary online viva blunder and reflect on how remote education created a whole new genre of student comedy and ethics debates."
+      ),
+      makeGenZWheelTopic(
+        "Tong Tea Shop Gossip Championship!",
+        "At a local Bangladeshi tong tea stall, friends solve world politics over 10-taka tea! Describe the scene.",
+        "Narrate the legendary tong tea shop gossip session where friends debate cricket, campus drama, and billionaire business plans over cha.",
+        "Celebrate the iconic Bangladeshi tong adda as the original Gen-Z podcast and compare face-to-face tea-stall banter with online chatrooms."
+      ),
+      makeGenZWheelTopic(
+        "Getting Ghosted After One Great Date!",
+        "The date was amazing, you both laughed for hours, and then they vanished like a ghost! Tell the funny reaction.",
+        "Describe the mystery of getting ghosted after a seemingly perfect date and how your friend group launches a full FBI investigation.",
+        "Use witty storytelling to unpack modern ghosting culture and evaluate why digital convenience makes honest communication harder for Gen-Z."
+      ),
+      makeGenZWheelTopic(
+        "ChatGPT Writes Your Love Letter!",
+        "Someone uses ChatGPT to write a romantic message and forgets to delete 'Sure, here is a heartfelt letter'! Tell what happens.",
+        "Narrate the hilarious disaster when ChatGPT writes your love letter with robotic words like 'furthermore' and 'in conclusion, I adore you'.",
+        "Tell a comedic tale about outsourcing romance to AI and debate whether artificial intelligence helps shy communicators or strips away authenticity."
+      ),
+      makeGenZWheelTopic(
+        "Last-Minute Eid Shopping Disaster!",
+        "It is Chand Raat and you still have no Eid outfit! Describe the crazy shopping rush.",
+        "Tell the chaotic comedy of last-minute Eid shopping — crowded markets, heroic bargaining skills, and buying shoes one size too tight.",
+        "Capture the vibrant madness of last-minute Eid shopping in Bangladesh and reflect on why festive chaos becomes our fondest memory."
+      ),
+      makeGenZWheelTopic(
+        "Waking Up 5 Minutes Before 8:30 AM Class!",
+        "Your alarm fails and your 8:30 AM class starts in 5 minutes! Describe your superhero morning sprint.",
+        "Narrate the Olympic-level chaos of waking up 5 minutes before an 8:30 AM lecture — mismatched socks, flying rickshaw, and sneaking in the back door.",
+        "Dramatise the classic five-minute morning sprint to class and humorously examine why Gen-Z night owls struggle with early academic schedules."
+      ),
+      makeGenZWheelTopic(
+        "Explaining Memes to Your Strict Uncle!",
+        "Your strict uncle asks you to explain a weird Gen-Z meme at family dinner! Describe the awkward conversation.",
+        "Act out the hilarious struggle of translating Gen-Z slang and internet memes to a serious uncle who turns every joke into a life lecture.",
+        "Narrate the comedy of explaining modern memes across generations and analyse how internet language creates both insider humour and generation gaps."
+      ),
+      makeGenZWheelTopic(
+        "Living Like a Billionaire on 200 Taka!",
+        "You only have 200 Taka left until the end of the month, yet you act like a millionaire! Show your funny plan.",
+        "Explain your genius student survival guide to living like royalty on 200 Taka — street fuchka feasts, free campus Wi-Fi, and big confidence.",
+        "Present a satirical financial masterclass on living like a billionaire on a tiny student budget and highlight the resilience and humour of youth life."
+      )
+    ];
+
+    const GENZ_SPEAKING_STYLES = [
+      { name: "Speak Like a TikToker", shortLabel: "TikToker", cue: "Start with a wild hook like 'POV:' or 'Wait till the end!', high energy, fast-paced viral vibes!" },
+      { name: "Speak Like a News Reporter", shortLabel: "News Reporter", cue: "Go live from the scene with 'Breaking News!', crisp headlines, and dead-serious reporting on funny chaos!" },
+      { name: "Speak Like a Teacher", shortLabel: "Teacher", cue: "Explain the funny situation like a strict-but-caring classroom lesson with 'Pay attention, class!' and pop-quiz energy." },
+      { name: "Speak Like a YouTuber", shortLabel: "YouTuber", cue: "Open with 'What is up guys, welcome back!', drop dramatic reactions, and remind everyone to smash like & subscribe!" },
+      { name: "Speak Like a Movie Hero", shortLabel: "Movie Hero", cue: "Deliver epic, slow-motion cinema dialogue with fearless confidence and heroic one-liners!" },
+      { name: "Speak Like a Villain", shortLabel: "Villain", cue: "Use dramatic pauses, an evil mastermind tone, and wickedly funny grand schemes!" },
+      { name: "Speak Like a Comedian", shortLabel: "Comedian", cue: "Deliver it like a stand-up comedy set with relatable observations, timing, and punchlines!" },
+      { name: "Speak Like a Motivational Speaker", shortLabel: "Motivational Speaker", cue: "Turn even the silliest disaster into an epic life lesson — 'Rise up! Believe in yourself!'" },
+      { name: "Speak Like a Romantic Person", shortLabel: "Romantic Person", cue: "Speak dreamily and poetically as if every tiny moment is straight out of a heartfelt love movie!" },
+      { name: "Speak Like an Angry Person", shortLabel: "Angry Person", cue: "Use hilarious theatrical outrage — 'Are you kidding me right now?!' (keep it fun and clean!)." },
+      { name: "Speak Like a Sad Person", shortLabel: "Sad Person", cue: "Use over-the-top tragic sighs and dramatic heartbreak energy over tiny everyday problems!" },
+      { name: "Speak Like a Rich Person", shortLabel: "Rich Person", cue: "Sound effortlessly posh and casually billionaire — 'Oh darling, I simply bought the whole café!'" },
+      { name: "Speak Like a Tourist", shortLabel: "Tourist", cue: "Sound wide-eyed, amazed, and hilariously confused by every local detail while snapping imaginary photos!" },
+      { name: "Speak Like a Detective", shortLabel: "Detective", cue: "Investigate every clue in a mysterious noir voice — 'Something doesn't add up here...'" },
+      { name: "Speak Like a Storyteller", shortLabel: "Storyteller", cue: "Build suspense with vivid details, plot twists, and a classic 'And you won't believe what happened next...'" },
+      { name: "Speak Like a Podcast Host", shortLabel: "Podcast Host", cue: "Sound chill, deep-voiced, and curious — 'Let's unpack that for a second, because honestly that's wild.'" },
+      { name: "Speak Like a Vlogger", shortLabel: "Vlogger", cue: "Talk like you are holding a selfie camera on the move — 'Come with me today guys, crazy update!'" },
+      { name: "Speak Like a Gossip Lover", shortLabel: "Gossip Lover", cue: "Lean in and spill the tea with gasps — 'Okay, promise you won't tell anyone, because you NEED to hear this!'" },
+      { name: "Speak Like a Drama Queen", shortLabel: "Drama Queen", cue: "Exaggerate everything by 1000% with theatrical gasps, gaslighting plots, and Oscar-worthy reactions!" },
+      { name: "Speak Like a School Principal", shortLabel: "School Principal", cue: "Use formal assembly-hall authority to announce funny Gen-Z chaos with total seriousness!" }
+    ];
+
+    const GENZ_QUICK_FIRE_BANK = {
+      Elementary: [
+        { ctx: "GenZ", q: "If you became famous overnight on TikTok, what would be the first funny thing you do?", follow1: "Who would you call first to share the crazy news?", follow2: "What kind of videos would you keep making for your new fans?", follow3: "Do you think overnight fame would make your school or campus life easier or funnier?" },
+        { ctx: "GenZ", q: "What is the funniest excuse you have ever used for being late to class?", follow1: "Did your teacher actually believe your excuse?", follow2: "What happened right after you walked into the room?", follow3: "If you had to invent the ultimate creative excuse today, what would it be?" },
+        { ctx: "Bangladesh", q: "If Opu Bhai came to your university or school for one day, where would you take him first?", follow1: "What local snack or canteen food would you let him try?", follow2: "How do you think your classmates would react to seeing him?", follow3: "What funny video would you film together before he leaves?" },
+        { ctx: "Bangladesh", q: "What is the funniest thing that usually happens at a Bangladeshi tong tea shop with friends?", follow1: "What topics do your friends love debating over tea?", follow2: "Who in your friend group always talks the loudest during adda?", follow3: "Why do simple street tea hangouts feel more fun than fancy cafés?" },
+        { ctx: "Global", q: "What would you do if your crush left your best text message on 'Seen' for three days?", follow1: "Would you send another message or pretend you don't care?", follow2: "How would your best friends react if you showed them the screenshot?", follow3: "Why do people take read receipts so seriously nowadays?" },
+        { ctx: "Global", q: "If your mom or dad suddenly became a viral Instagram influencer, how would you feel?", follow1: "What kind of funny videos do you think they would post?", follow2: "Would you appear in their reels or hide from the camera?", follow3: "What could parents actually teach Gen-Z about having fun online?" }
+      ],
+      Intermediate: [
+        { ctx: "GenZ", q: "What makes someone a 'fake relationship expert' in a friend group, and why do people still listen to them?", follow1: "What is the funniest bad piece of advice you have heard from a friend?", follow2: "Why is it always easier to give advice to others than follow it yourself?", follow3: "How can young people tell the difference between helpful advice and pure drama?" },
+        { ctx: "GenZ", q: "How would you survive an entire semester if your ex suddenly joined your class?", follow1: "What would you do if the teacher assigned both of you to the same group project?", follow2: "How would your close friends behave whenever your ex walked by?", follow3: "Do you think awkward situations like that actually help people become more mature?" },
+        { ctx: "Bangladesh", q: "Why do characters and viral personalities like Opu Bhai or Petu Kappal become instant meme legends in Bangladesh?", follow1: "What makes Bangladeshi meme humour different from international memes?", follow2: "How quickly do viral trends spread across campuses and friend groups?", follow3: "Where should internet users draw the line between harmless comedy and making fun of someone unfairly?" },
+        { ctx: "Bangladesh", q: "If you had to plan Petu Kappal's dream wedding in Dhaka on a student budget, what would it look like?", follow1: "Which food item would be absolutely mandatory so guests don't complain?", follow2: "What hilarious drama usually happens at big desi weddings?", follow3: "Why do modern weddings often feel designed more for Instagram reels than for the couple?" },
+        { ctx: "Global", q: "Why has 'ghosting' become such a common habit among Gen-Z friends and dates?", follow1: "How do people usually react when someone suddenly stops replying without explanation?", follow2: "Is sending an honest polite message really harder than disappearing?", follow3: "How might digital communication habits change how our generation builds trust?" },
+        { ctx: "Global", q: "Would you ever let ChatGPT write a birthday message or love letter for someone special?", follow1: "How would you feel if you found out someone sent you an AI-generated apology?", follow2: "Where is using AI genuinely helpful versus hilariously awkward?", follow3: "Will people value authentic, imperfect human messages even more in an AI world?" }
+      ],
+      Advanced: [
+        { ctx: "GenZ", q: "To what extent does chasing viral fame on TikTok and Reels change how Gen-Z expresses authenticity?", follow1: "Can someone stay genuinely themselves once millions of strangers start judging every clip?", follow2: "How does algorithm-driven humour reward exaggeration over meaningful storytelling?", follow3: "What long-term impact could overnight micro-celebrity culture have on youth career ambitions?" },
+        { ctx: "GenZ", q: "Why do Gen-Z audiences obsess over public relationship drama like Laila and Mamun's breakup or celebrity gossip?", follow1: "What psychological pull makes online drama feel more addictive than scripted TV?", follow2: "How does turning private emotions into public content affect the real people involved?", follow3: "Should social platforms encourage healthier digital boundaries, or is it up to viewers?" },
+        { ctx: "Bangladesh", q: "How does Bangladeshi Gen-Z meme culture blend local campus life with global internet trends?", follow1: "Can humorous reels and satirical skits actually highlight real social issues in Bangladesh?", follow2: "Why do older generations sometimes misunderstand Gen-Z irony and slang?", follow3: "How might bilingual Banglish humour influence creative media and advertising in Bangladesh?" },
+        { ctx: "Bangladesh", q: "From surviving Dhaka traffic to stretching 200 Taka at the end of the month, why does Bangladeshi youth humour thrive on everyday struggles?", follow1: "How does laughing at daily frustration help students cope with urban stress?", follow2: "Do you think relatable comedy brings people together more effectively than luxury influencer content?", follow3: "How can young Bangladeshi creators turn relatable local storytelling into global creative careers?" },
+        { ctx: "Global", q: "Has the rise of 'luxury lifestyle' flexing online distorted what Gen-Z considers real financial success?", follow1: "Why do staged luxury videos still attract huge audiences even when viewers suspect they are fake?", follow2: "How does constant comparison on social media affect students' self-confidence?", follow3: "What realistic habits can help young adults celebrate genuine progress instead of curated illusions?" },
+        { ctx: "Global", q: "Are 15-second viral videos making Gen-Z sharper visual communicators or eroding deep conversation skills?", follow1: "What storytelling tricks do great short-form creators use to hook attention instantly?", follow2: "Where do short-form habits fall short in academic or professional speaking?", follow3: "How can Gen-Z combine snappy modern charisma with thoughtful, structured communication?" }
+      ]
+    };
+
+    const GENZ_CUE_CARDS_LIBRARY = [
+      {
+        id: 1, type: "viral story", ctx: "Bangladesh",
+        title: {
+          Elementary: "Describe a funny viral video or meme from Bangladesh (like Opu Bhai's Viral TikTok!).",
+          Intermediate: "Describe a hilarious Bangladeshi viral trend or character (like Opu Bhai at DIU or Petu Kappal) that made everyone laugh.",
+          Advanced: "Describe a Bangladeshi viral internet phenomenon and analyse why it captured Gen-Z imagination so rapidly."
+        },
+        bullets: ["What the viral video, meme, or moment was", "Where you first saw it and who shared it", "Why it was so funny or unforgettable", "And explain how your friends reacted or joked about it"]
+      },
+      {
+        id: 2, type: "awkward comedy", ctx: "GenZ",
+        title: {
+          Elementary: "Describe a funny awkward moment with a crush, friend, or classmate.",
+          Intermediate: "Describe a hilariously awkward social moment (like being left on Seen, liking an old photo, or meeting your ex in class).",
+          Advanced: "Describe a cringe-worthy modern social blunder and evaluate how humour helps people recover from embarrassment."
+        },
+        bullets: ["When and where the awkward moment happened", "Who was involved", "What went hilariously wrong in the moment", "And explain how you handled it or laugh about it now"]
+      },
+      {
+        id: 3, type: "celebration", ctx: "Bangladesh",
+        title: {
+          Elementary: "Describe the funniest or craziest wedding or party you can imagine (like Petu Kappal's Dream Wedding!).",
+          Intermediate: "Describe an unforgettable desi wedding or campus festival filled with food, music, and funny drama.",
+          Advanced: "Describe an extravagant celebration — real or imagined like Petu Kappal's Dream Wedding — and discuss modern social-media party culture."
+        },
+        bullets: ["Whose celebration it was and where it took place", "What the food, outfits, and entertainment were like", "The funniest unexpected moment during the event", "And explain why everyone still talks about it"]
+      },
+      {
+        id: 4, type: "character", ctx: "GenZ",
+        title: {
+          Elementary: "Describe a funny friend who acts like a celebrity or fake relationship expert.",
+          Intermediate: "Describe someone in your circle (or a fictional character like Mamun or a Fake Relationship Expert) who always brings comic drama.",
+          Advanced: "Describe a larger-than-life personality from campus or online culture and discuss what makes their charisma entertaining."
+        },
+        bullets: ["Who this person or character is", "What funny habits or dramatic catchphrases they have", "A hilarious story involving them", "And explain why life would be boring without them"]
+      },
+      {
+        id: 5, type: "campus survival", ctx: "Bangladesh",
+        title: {
+          Elementary: "Describe a crazy morning rushing to class or surviving Dhaka traffic.",
+          Intermediate: "Describe an epic campus survival moment — like waking up 5 minutes before an 8:30 AM class or battling Dhaka traffic for a big event.",
+          Advanced: "Describe a chaotic urban or campus survival episode and reflect on what it reveals about student resilience and humour."
+        },
+        bullets: ["What important event or class you had to reach", "What obstacles slowed you down", "The creative or funny way you solved the problem", "And explain what lesson you learned for next time"]
+      },
+      {
+        id: 6, type: "global internet", ctx: "Global",
+        title: {
+          Elementary: "Describe a funny trend, prank, or challenge you saw on TikTok or YouTube.",
+          Intermediate: "Describe a global internet trend or overnight fame story that surprised you.",
+          Advanced: "Describe a global viral trend that swept across borders and evaluate both its entertainment value and cultural impact."
+        },
+        bullets: ["What the trend or viral challenge was", "How creators around the world put their own twist on it", "What made it spread so fast", "And explain whether you would ever try it yourself"]
+      },
+      {
+        id: 7, type: "tech comedy", ctx: "Global",
+        title: {
+          Elementary: "Describe a funny mistake someone made with a phone, social media, or AI like ChatGPT.",
+          Intermediate: "Describe a hilarious technology blunder — such as an unmuted online class mic, accidental message, or ChatGPT writing a dramatic text.",
+          Advanced: "Describe a comedic digital mishap in the age of smartphones and AI, and discuss what it teaches us about modern communication."
+        },
+        bullets: ["What device, app, or AI tool was involved", "What hilarious mistake happened", "How people around them reacted", "And explain how the situation was finally fixed"]
+      },
+      {
+        id: 8, type: "dream adventure", ctx: "Bangladesh",
+        title: {
+          Elementary: "Describe a funny dream trip abroad (like Petu Kappal Goes to America!).",
+          Intermediate: "Describe the hilarious culture shock a Bangladeshi Gen-Z student would experience on a first trip abroad like Petu Kappal Goes to America!",
+          Advanced: "Describe an imagined cross-cultural adventure abroad and discuss how travel humorously challenges our everyday assumptions."
+        },
+        bullets: ["Where the trip takes place", "The funniest surprises or misunderstandings upon arrival", "What local Bangladeshi habits they would miss most", "And explain how the trip would change their perspective"]
+      }
+    ];
+
+    const GENZ_THINK_TANK_STATEMENTS = [
+      {
+        category: "Viral Fame & Talent", ctx: "GenZ",
+        Elementary: "Is becoming famous overnight on TikTok mostly fun, or can it cause funny problems too?",
+        Intermediate: "Overnight viral fame on TikTok and Reels rewards luck and drama more than real talent. Do you agree?",
+        Advanced: "To what extent has algorithmic overnight fame democratised opportunity versus devalued long-term artistic mastery?"
+      },
+      {
+        category: "Modern Relationships", ctx: "GenZ",
+        Elementary: "Does social media make crushes and friendships more fun or more dramatic?",
+        Intermediate: "Social media — from 'Seen' receipts to public breakups like Laila and Mamun's — creates unnecessary drama in Gen-Z relationships. Discuss.",
+        Advanced: "How has constant digital visibility reshaped emotional intimacy, jealousy, and conflict resolution among Generation Z?"
+      },
+      {
+        category: "BD Meme & Creator Culture", ctx: "Bangladesh",
+        Elementary: "Are funny Bangladeshi memes and viral creators good for bringing young people together?",
+        Intermediate: "Bangladeshi Gen-Z meme culture and viral creators like Opu Bhai or Petu Kappal reflect real youth creativity. Do you agree?",
+        Advanced: "How does satirical youth meme culture in Bangladesh shape social commentary, language evolution, and creative entrepreneurship?"
+      },
+      {
+        category: "Luxury Flexing vs Reality", ctx: "Bangladesh",
+        Elementary: "Why do people online love showing off fake luxury lifestyles instead of real everyday life?",
+        Intermediate: "Influencer luxury flexing puts unfair pressure on students who are just trying to survive on a normal budget. What do you think?",
+        Advanced: "Evaluate how performative wealth on social media distorts financial aspirations and mental wellbeing among university students."
+      },
+      {
+        category: "AI in Everyday Life", ctx: "Global",
+        Elementary: "Is it funny or risky when students use AI like ChatGPT for everything, even texting friends?",
+        Intermediate: "Using AI tools for assignments and personal messages makes life easier, yet risks losing our real voice. Discuss both sides.",
+        Advanced: "Where should Gen-Z draw the ethical and creative boundary between AI assistance and authentic human expression?"
+      },
+      {
+        category: "Short Reels & Focus", ctx: "Global",
+        Elementary: "Do short 15-second TikTok and YouTube videos make it harder to focus on studying?",
+        Intermediate: "Short-form video culture has made Gen-Z faster thinkers and funnier storytellers, even if it hurts attention spans. Do you agree?",
+        Advanced: "Assess whether short-form digital ecosystems are fundamentally rewiring deep critical thinking or simply evolving how knowledge is shared."
+      }
+    ];
+
+    const GENZ_HERO_SPARKS = [
+      { domain: "Gen-Z · Bangladesh", style: "Speak Like a TikToker", quote: "Opu Bhai's First Day at DIU — narrate the campus chaos and Speak Like a TikToker!" },
+      { domain: "Gen-Z · Comedy", style: "Speak Like a Drama Queen", quote: "Laila and Mamun's Breakup — spill every twist and Speak Like a Drama Queen!" },
+      { domain: "Gen-Z · Luxury", style: "Speak Like a News Reporter", quote: "Petu Kappal's Dream Wedding — go live from the biryani table and Speak Like a News Reporter!" },
+      { domain: "Gen-Z · Global", style: "Speak Like a Detective", quote: "When Your Crush Ignores You — investigate the 'Seen' receipt and Speak Like a Detective!" },
+      { domain: "Gen-Z · Campus", style: "Speak Like a Comedian", quote: "Your Ex Joins Your Class — survive the group project and Speak Like a Comedian!" },
+      { domain: "Gen-Z · Viral", style: "Speak Like a Gossip Lover", quote: "Becoming Famous Overnight — spill the tea on your 10M-view video and Speak Like a Gossip Lover!" }
+    ];
+
+    // ========================================================================
     // 2. APPLICATION STATE & EDITION HELPERS
     // ========================================================================
-    const savedEdition = localStorage.getItem("speakflow_edition") === "school" ? "school" : "university";
+    const rawSavedEdition = localStorage.getItem("speakflow_edition");
+    const savedEdition = (rawSavedEdition === "school" || rawSavedEdition === "genz") ? rawSavedEdition : "university";
 
     let appState = {
-      edition: savedEdition, // 'university' | 'school'
+      edition: savedEdition, // 'university' | 'school' | 'genz'
       currentStep: 1,
       level: "Intermediate",
       mode: "Individual",
@@ -2844,8 +3309,8 @@
       heroPreviewIndex: 0,
 
       // Game 1 State
-      g1SelectedTopic: savedEdition === "school" ? SCHOOL_SPIN_WHEEL_TOPICS[0] : SPIN_WHEEL_TOPICS[0],
-      g1SelectedStyle: savedEdition === "school" ? SCHOOL_SPEAKING_STYLES[0] : SPEAKING_STYLES[0],
+      g1SelectedTopic: savedEdition === "genz" ? GENZ_SPIN_WHEEL_TOPICS[0] : (savedEdition === "school" ? SCHOOL_SPIN_WHEEL_TOPICS[0] : SPIN_WHEEL_TOPICS[0]),
+      g1SelectedStyle: savedEdition === "genz" ? GENZ_SPEAKING_STYLES[0] : (savedEdition === "school" ? SCHOOL_SPEAKING_STYLES[0] : SPEAKING_STYLES[0]),
       g1TopicAngle: 0,
       g1StyleAngle: 0,
       g1TopicVelocity: 0,
@@ -2866,7 +3331,7 @@
 
       // Game 3 State (Arcade 02: The Spotlight)
       g3PoolIndex: 0,
-      g3CurrentCard: savedEdition === "school" ? SCHOOL_CUE_CARDS_LIBRARY[0] : CUE_CARDS_LIBRARY[0],
+      g3CurrentCard: savedEdition === "genz" ? GENZ_CUE_CARDS_LIBRARY[0] : (savedEdition === "school" ? SCHOOL_CUE_CARDS_LIBRARY[0] : CUE_CARDS_LIBRARY[0]),
       g3PlanNotes: { intro: "", bg: "", details: "", feelings: "", reflection: "" },
       g3TurnIndex: 0,
       g3History: [],
@@ -2877,7 +3342,7 @@
 
       // Game 4 State (Arcade 03: Think Tank)
       g4PoolIndex: 0,
-      g4CurrentStatement: savedEdition === "school" ? SCHOOL_THINK_TANK_STATEMENTS[0] : THINK_TANK_STATEMENTS[0],
+      g4CurrentStatement: savedEdition === "genz" ? GENZ_THINK_TANK_STATEMENTS[0] : (savedEdition === "school" ? SCHOOL_THINK_TANK_STATEMENTS[0] : THINK_TANK_STATEMENTS[0]),
       groupRoleRotationOffset: 0,
       g4TurnIndex: 0,
       g4History: [],
@@ -2939,15 +3404,22 @@
     })();
 
     function isSchoolEdition() { return appState.edition === "school"; }
-    function getActiveLevelsData() { return isSchoolEdition() ? SCHOOL_LEVELS_DATA : LEVELS_DATA; }
-    function getActiveContextsData() { return isSchoolEdition() ? SCHOOL_CONTEXTS_DATA : CONTEXTS_DATA; }
-    function getActiveTopicClusters() { return isSchoolEdition() ? SCHOOL_TOPIC_CLUSTERS : TOPIC_CLUSTERS; }
-    function getActiveSpinTopics() { return isSchoolEdition() ? SCHOOL_SPIN_WHEEL_TOPICS : SPIN_WHEEL_TOPICS; }
-    function getActiveSpeakingStyles() { return isSchoolEdition() ? SCHOOL_SPEAKING_STYLES : SPEAKING_STYLES; }
-    function getActiveQuickFireBank() { return isSchoolEdition() ? SCHOOL_QUICK_FIRE_BANK : QUICK_FIRE_BANK; }
-    function getActiveCueCards() { return isSchoolEdition() ? SCHOOL_CUE_CARDS_LIBRARY : CUE_CARDS_LIBRARY; }
-    function getActiveThinkTankStatements() { return isSchoolEdition() ? SCHOOL_THINK_TANK_STATEMENTS : THINK_TANK_STATEMENTS; }
-    function getActiveHeroSparks() { return isSchoolEdition() ? SCHOOL_HERO_SPARKS : HERO_SPARKS; }
+    function isGenZEdition() { return appState.edition === "genz"; }
+    function getEditionDisplayTag() { return isGenZEdition() ? "Gen-Z" : (isSchoolEdition() ? "School" : "University"); }
+    function getActiveLevelsData() { return isGenZEdition() ? GENZ_LEVELS_DATA : (isSchoolEdition() ? SCHOOL_LEVELS_DATA : LEVELS_DATA); }
+    function getActiveContextsData() { return isGenZEdition() ? GENZ_CONTEXTS_DATA : (isSchoolEdition() ? SCHOOL_CONTEXTS_DATA : CONTEXTS_DATA); }
+    function getActiveTopicClusters() { return isGenZEdition() ? GENZ_TOPIC_CLUSTERS : (isSchoolEdition() ? SCHOOL_TOPIC_CLUSTERS : TOPIC_CLUSTERS); }
+    function getActiveSpinTopics() { return isGenZEdition() ? GENZ_SPIN_WHEEL_TOPICS : (isSchoolEdition() ? SCHOOL_SPIN_WHEEL_TOPICS : SPIN_WHEEL_TOPICS); }
+    function getActiveSpeakingStyles() { return isGenZEdition() ? GENZ_SPEAKING_STYLES : (isSchoolEdition() ? SCHOOL_SPEAKING_STYLES : SPEAKING_STYLES); }
+    function getActiveQuickFireBank() { return isGenZEdition() ? GENZ_QUICK_FIRE_BANK : (isSchoolEdition() ? SCHOOL_QUICK_FIRE_BANK : QUICK_FIRE_BANK); }
+    function getActiveCueCards() { return isGenZEdition() ? GENZ_CUE_CARDS_LIBRARY : (isSchoolEdition() ? SCHOOL_CUE_CARDS_LIBRARY : CUE_CARDS_LIBRARY); }
+    function getActiveThinkTankStatements() { return isGenZEdition() ? GENZ_THINK_TANK_STATEMENTS : (isSchoolEdition() ? SCHOOL_THINK_TANK_STATEMENTS : THINK_TANK_STATEMENTS); }
+    function getActiveHeroSparks() { return isGenZEdition() ? GENZ_HERO_SPARKS : (isSchoolEdition() ? SCHOOL_HERO_SPARKS : HERO_SPARKS); }
+
+    function formatStyleDirective(styleName) {
+      const clean = String(styleName || "").trim();
+      return /^speak like\b/i.test(clean) ? clean : `Speak as a ${clean}`;
+    }
 
     function getLevelDisplayLabel(levelId) {
       const found = getActiveLevelsData().find(l => l.id === levelId);
@@ -2957,6 +3429,8 @@
     function syncEditionUI() {
       const ed = appState.edition;
       const isSchool = ed === "school";
+      const isGenZ = ed === "genz";
+      const isUni = !isSchool && !isGenZ;
 
       ["header-edition-switch", "welcome-edition-switch"].forEach(id => {
         const sw = document.getElementById(id);
@@ -2965,16 +3439,20 @@
 
       const hdrUni = document.getElementById("btn-edition-uni-hdr");
       const hdrSch = document.getElementById("btn-edition-school-hdr");
-      if (hdrUni && hdrSch) {
-        hdrUni.className = `sf-edition-btn ${!isSchool ? "text-white" : "text-slate-300 hover:text-white"}`;
+      const hdrGz = document.getElementById("btn-edition-genz-hdr");
+      if (hdrUni && hdrSch && hdrGz) {
+        hdrUni.className = `sf-edition-btn ${isUni ? "text-white" : "text-slate-300 hover:text-white"}`;
         hdrSch.className = `sf-edition-btn ${isSchool ? "text-white" : "text-slate-300 hover:text-white"}`;
+        hdrGz.className = `sf-edition-btn ${isGenZ ? "text-white" : "text-slate-300 hover:text-white"}`;
       }
 
       const heroUni = document.getElementById("btn-edition-uni-hero");
       const heroSch = document.getElementById("btn-edition-school-hero");
-      if (heroUni && heroSch) {
-        heroUni.className = `sf-edition-btn ${!isSchool ? "text-white" : "text-slate-600 dark:text-slate-300"}`;
+      const heroGz = document.getElementById("btn-edition-genz-hero");
+      if (heroUni && heroSch && heroGz) {
+        heroUni.className = `sf-edition-btn ${isUni ? "text-white" : "text-slate-600 dark:text-slate-300"}`;
         heroSch.className = `sf-edition-btn ${isSchool ? "text-white" : "text-slate-600 dark:text-slate-300"}`;
+        heroGz.className = `sf-edition-btn ${isGenZ ? "text-white" : "text-slate-600 dark:text-slate-300"}`;
       }
 
       const tagline = document.getElementById("hero-edition-tagline");
@@ -2984,27 +3462,55 @@
       const wDesc = document.getElementById("welcome-edition-desc");
 
       if (tagline) {
-        tagline.textContent = isSchool
-          ? "Fun, friendly English speaking practice for school students."
-          : "Turn your thoughts into confident spoken English.";
+        tagline.textContent = isGenZ
+          ? "Hilarious Bangladesh & global Gen-Z topics — speak wildly, score smartly."
+          : isSchool
+            ? "Fun, friendly English speaking practice for school students."
+            : "Turn your thoughts into confident spoken English.";
       }
       if (subcopy) {
-        subcopy.textContent = isSchool
-          ? "Enjoy simpler everyday topics, playful speaking roles, and friendly topic-checked AI feedback."
-          : "Spin impromptu challenges, speak naturally with Aria, and get strict topic-verified IELTS-style Band 0–9 feedback.";
+        subcopy.textContent = isGenZ
+          ? "Spin 32 viral Gen-Z comedy topics & 20 dramatic speaking styles, battle Aria's 3+ follow-ups, and earn IELTS-style Band 0–9 feedback."
+          : isSchool
+            ? "Enjoy simpler everyday topics, playful speaking roles, and friendly topic-checked AI feedback."
+            : "Spin impromptu challenges, speak naturally with Aria, and get strict topic-verified IELTS-style Band 0–9 feedback.";
       }
       if (wIcon) {
         wIcon.className = `w-9 h-9 rounded-xl flex items-center justify-center text-sm shrink-0 transition-colors ${
-          isSchool ? "bg-sfTeal/15 text-sfTeal" : "bg-sfBlue/15 text-sfBlue"
+          isGenZ
+            ? "bg-orange-500/15 text-orange-600"
+            : isSchool
+              ? "bg-sfTeal/15 text-sfTeal"
+              : "bg-sfBlue/15 text-sfBlue"
         }`;
-        wIcon.innerHTML = isSchool ? '<i class="fa-solid fa-school"></i>' : '<i class="fa-solid fa-graduation-cap"></i>';
+        wIcon.innerHTML = isGenZ
+          ? '<i class="fa-solid fa-fire"></i>'
+          : isSchool
+            ? '<i class="fa-solid fa-school"></i>'
+            : '<i class="fa-solid fa-graduation-cap"></i>';
       }
-      if (wTitle) wTitle.textContent = isSchool ? "School Mode" : "University & Adult Mode";
-      if (wDesc) wDesc.textContent = isSchool ? "Everyday topics for school students" : "Academic, IELTS & real-world topics";
+      if (wTitle) {
+        wTitle.textContent = isGenZ
+          ? "Gen-Z Segment"
+          : isSchool
+            ? "School Mode"
+            : "University & Adult Mode";
+      }
+      if (wDesc) {
+        wDesc.textContent = isGenZ
+          ? "Funny Bangladesh & global viral topics + 20 speaking styles"
+          : isSchool
+            ? "Everyday topics for school students"
+            : "Academic, IELTS & real-world topics";
+      }
 
       const exTbody = document.getElementById("level-example-tbody");
       if (exTbody) {
-        exTbody.innerHTML = isSchool ? `
+        exTbody.innerHTML = isGenZ ? `
+          <tr><td class="py-1.5 px-2 font-bold text-orange-600">Chill Vibe</td><td class="py-1.5 px-2">"Imagine Opu Bhai walks into DIU on his first day of university — what funny things happen?"</td></tr>
+          <tr><td class="py-1.5 px-2 font-bold text-pink-600">Main Character</td><td class="py-1.5 px-2">"Describe the five stages of grief when your crush ignores your text while posting ten stories."</td></tr>
+          <tr><td class="py-1.5 px-2 font-bold text-amber-700">Unfiltered Pro</td><td class="py-1.5 px-2">"To what extent does chasing overnight TikTok fame change how Gen-Z expresses authenticity?"</td></tr>
+        ` : isSchool ? `
           <tr><td class="py-1.5 px-2 font-bold text-sfTeal">Starter</td><td class="py-1.5 px-2">"What is your favourite subject at school?"</td></tr>
           <tr><td class="py-1.5 px-2 font-bold text-sfBlue">Growing</td><td class="py-1.5 px-2">"Explain why playing sports with friends is fun and healthy."</td></tr>
           <tr><td class="py-1.5 px-2 font-bold text-sfPurple">Confident</td><td class="py-1.5 px-2">"Should schools give less homework and more creative project time?"</td></tr>
@@ -3017,15 +3523,17 @@
     }
 
     function setEdition(newEdition) {
-      if (newEdition !== "university" && newEdition !== "school") return;
+      if (newEdition !== "university" && newEdition !== "school" && newEdition !== "genz") return;
       if (appState.edition === newEdition) return;
 
       appState.edition = newEdition;
       localStorage.setItem("speakflow_edition", newEdition);
 
-      // Map University <-> School context seamlessly
-      if (newEdition === "school" && appState.context === "University") appState.context = "School";
-      if (newEdition === "university" && appState.context === "School") appState.context = "University";
+      // Map University <-> School <-> GenZ primary context seamlessly
+      const primaryContexts = new Set(["University", "School", "GenZ"]);
+      if (primaryContexts.has(appState.context)) {
+        appState.context = newEdition === "school" ? "School" : (newEdition === "genz" ? "GenZ" : "University");
+      }
 
       // Reset wheels & active game pools to the new edition's content
       const topics = getActiveSpinTopics();
@@ -3060,9 +3568,11 @@
       }
       if (appState.currentStep === 4) renderAiPerformanceReport();
 
-      showToast(newEdition === "school"
-        ? "Switched to School Mode"
-        : "Switched to University Mode");
+      showToast(newEdition === "genz"
+        ? "Switched to Gen-Z Segment 🔥"
+        : newEdition === "school"
+          ? "Switched to School Mode"
+          : "Switched to University Mode");
     }
 
     // ========================================================================
@@ -3155,7 +3665,7 @@
       const contexts = getActiveContextsData();
       const ctxObj = contexts.find(c => c.id === appState.context) || contexts[3];
       const lvlLabel = getLevelDisplayLabel(appState.level);
-      const edTag = isSchoolEdition() ? "School" : "University";
+      const edTag = getEditionDisplayTag();
 
       const lvlEl = document.getElementById("badge-active-level");
       const modeEl = document.getElementById("badge-active-mode");
@@ -3334,10 +3844,10 @@
         num: "Arcade 01",
         tag: "Optional · Part 1-Inspired",
         title: "Quick Fire – AI Question Master",
-        desc: "Answer rapid personal questions and respond to adaptive AI follow-ups.",
+        desc: "Answer rapid personal questions and tackle 3+ interactive examiner follow-ups before evaluation.",
         skills: "Natural responses · Fluency · Vocabulary",
         ielts: "Speaking Part 1",
-        time: "2–3 minutes",
+        time: "3–4 minutes",
         tintClass: "liquid-tint-blue",
         accentText: "text-sfBlue",
         btnClass: "bg-sfBlue text-white hover:bg-sfNavy",
@@ -3348,10 +3858,10 @@
         num: "Arcade 02",
         tag: "Optional · Part 2-Inspired",
         title: "The Spotlight – AI Cue Card Challenge",
-        desc: "Organise ideas from a cue card, deliver a structured turn, and answer AI follow-ups.",
+        desc: "Deliver a structured cue-card response, then answer 3+ deeper examiner follow-ups.",
         skills: "Idea organisation · Coherence · Fluency",
         ielts: "Speaking Part 2",
-        time: "3–4 minutes",
+        time: "4–5 minutes",
         tintClass: "liquid-tint-teal",
         accentText: "text-sfTeal",
         btnClass: "bg-sfTeal text-white hover:bg-sfNavy",
@@ -3362,10 +3872,10 @@
         num: "Arcade 03",
         tag: "Optional · Part 3-Inspired",
         title: "Think Tank – AI Discussion Arena",
-        desc: "Debate broader issues, justify opinions and respond to Socratic AI follow-ups.",
+        desc: "Debate broader issues, defend viewpoints, and navigate 3+ critical-thinking follow-ups.",
         skills: "Critical thinking · Reasoning · Argument development",
         ielts: "Speaking Part 3",
-        time: "3–4 minutes",
+        time: "4–5 minutes",
         tintClass: "liquid-tint-purple",
         accentText: "text-sfPurple",
         btnClass: "bg-sfPurple text-white hover:bg-sfNavy",
@@ -3639,18 +4149,50 @@
       `;
     }
 
+    function selectGame1TopicByIndex(idx) {
+      const topics = getActiveSpinTopics();
+      if (!topics[idx]) return;
+      appState.g1SelectedTopic = topics[idx];
+      const sliceArc = (2 * Math.PI) / topics.length;
+      appState.g1TopicAngle = (1.5 * Math.PI - (idx + 0.5) * sliceArc + 2 * Math.PI) % (2 * Math.PI);
+      appState.g1LastEvaluation = null;
+      renderGame1SpinAndSpeak();
+      showToast(`Topic: ${topics[idx].category}`);
+    }
+
+    function selectGame1StyleByIndex(idx) {
+      const styles = getActiveSpeakingStyles();
+      if (!styles[idx]) return;
+      appState.g1SelectedStyle = styles[idx];
+      const sliceArc = (2 * Math.PI) / styles.length;
+      appState.g1StyleAngle = (1.5 * Math.PI - (idx + 0.5) * sliceArc + 2 * Math.PI) % (2 * Math.PI);
+      appState.g1LastEvaluation = null;
+      renderGame1SpinAndSpeak();
+      showToast(`Style: ${styles[idx].name}`);
+    }
+
     function renderGame1SpinAndSpeak() {
       const col = document.getElementById("game-arena-main-col");
       const promptText = getGame1ContextualPrompt();
       const contexts = getActiveContextsData();
       const ctxObj = contexts.find(c => c.id === appState.context) || contexts[3];
+      const topics = getActiveSpinTopics();
+      const styles = getActiveSpeakingStyles();
+      const styleDirective = formatStyleDirective(appState.g1SelectedStyle.name);
+      const edBadgeClass = isGenZEdition()
+        ? "bg-orange-500/15 text-orange-600"
+        : isSchoolEdition()
+          ? "bg-sfTeal/15 text-sfTeal"
+          : "bg-sfBlue/15 text-sfBlue";
+      const topicWheelTitle = isGenZEdition() ? `GEN Z – Topic Wheel (${topics.length})` : `Topic (${topics.length})`;
+      const styleWheelTitle = isGenZEdition() ? `GEN Z – Speaking Style Wheel (${styles.length})` : `Speaking Style (${styles.length})`;
 
       col.innerHTML = `
         <div class="sf-card p-4 sm:p-6 space-y-5 sf-step-enter">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/70">
             <span class="text-xs font-heading font-bold text-sfNavy flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-lg ${isSchoolEdition() ? "bg-sfTeal/15 text-sfTeal" : "bg-sfBlue/15 text-sfBlue"} text-[11px]">
-                ${isSchoolEdition() ? "School" : "University"} · ${escapeHtml(ctxObj.title)}
+              <span class="px-2.5 py-0.5 rounded-lg ${edBadgeClass} text-[11px]">
+                ${getEditionDisplayTag()} · ${escapeHtml(ctxObj.title)}
               </span>
             </span>
             <div class="flex flex-wrap gap-2">
@@ -3669,7 +4211,7 @@
           <!-- Dual Digital Wheels -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
             <div class="text-center space-y-2">
-              <span class="inline-block px-3 py-0.5 rounded-full bg-sfBlue/10 text-sfBlue font-heading font-bold text-xs">Topic</span>
+              <span class="inline-block px-3 py-0.5 rounded-full ${isGenZEdition() ? "bg-orange-500/15 text-orange-600" : "bg-sfBlue/10 text-sfBlue"} font-heading font-bold text-xs">${escapeHtml(topicWheelTitle)}</span>
               <div class="dual-wheel-box flex items-center justify-center">
                 <div id="wheel1-pointer" class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none origin-top transition-transform duration-75 drop-shadow-md">
                   <svg width="32" height="32" viewBox="0 0 32 32">
@@ -3684,7 +4226,7 @@
                     <circle cx="16" cy="10" r="3" fill="#ffffff"/>
                   </svg>
                 </div>
-                <canvas id="canvas-wheel-topic" width="620" height="620" onclick="spinGame1Wheels('topic')" class="w-full h-full rounded-full cursor-pointer shadow-xl"></canvas>
+                <canvas id="canvas-wheel-topic" width="720" height="720" onclick="spinGame1Wheels('topic')" class="w-full h-full rounded-full cursor-pointer shadow-xl"></canvas>
                 <button onclick="spinGame1Wheels('topic')" aria-label="Spin Topic Wheel"
                   class="absolute w-14 h-14 rounded-full bg-gradient-to-br from-sfNavy to-slate-900 text-white border-2 border-amber-300/80 font-heading font-extrabold text-[10px] tracking-wider shadow-lg hover:scale-105 active:scale-95 transition">
                   SPIN
@@ -3693,7 +4235,7 @@
             </div>
 
             <div class="text-center space-y-2">
-              <span class="inline-block px-3 py-0.5 rounded-full bg-sfPurple/10 text-sfPurple font-heading font-bold text-xs">Speaking Style</span>
+              <span class="inline-block px-3 py-0.5 rounded-full ${isGenZEdition() ? "bg-pink-500/15 text-pink-600" : "bg-sfPurple/10 text-sfPurple"} font-heading font-bold text-xs">${escapeHtml(styleWheelTitle)}</span>
               <div class="dual-wheel-box flex items-center justify-center">
                 <div id="wheel2-pointer" class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none origin-top transition-transform duration-75 drop-shadow-md">
                   <svg width="32" height="32" viewBox="0 0 32 32">
@@ -3708,7 +4250,7 @@
                     <circle cx="16" cy="10" r="3" fill="#ffffff"/>
                   </svg>
                 </div>
-                <canvas id="canvas-wheel-style" width="620" height="620" onclick="spinGame1Wheels('style')" class="w-full h-full rounded-full cursor-pointer shadow-xl"></canvas>
+                <canvas id="canvas-wheel-style" width="720" height="720" onclick="spinGame1Wheels('style')" class="w-full h-full rounded-full cursor-pointer shadow-xl"></canvas>
                 <button onclick="spinGame1Wheels('style')" aria-label="Spin Style Wheel"
                   class="absolute w-14 h-14 rounded-full bg-gradient-to-br from-sfPurple to-sfNavy text-white border-2 border-amber-300/80 font-heading font-extrabold text-[10px] tracking-wider shadow-lg hover:scale-105 active:scale-95 transition">
                   SPIN
@@ -3721,18 +4263,50 @@
           <div class="p-4 rounded-2xl bg-sfBg/85 border border-slate-200/90 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-lg bg-sfBlue text-white text-[11px] font-bold">${escapeHtml(appState.g1SelectedTopic.category)}</span>
-                <span class="px-2.5 py-0.5 rounded-lg bg-sfPurple text-white text-[11px] font-bold">${escapeHtml(appState.g1SelectedStyle.name)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg ${isGenZEdition() ? "bg-orange-600" : "bg-sfBlue"} text-white text-[11px] font-bold">${escapeHtml(appState.g1SelectedTopic.category)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg ${isGenZEdition() ? "bg-pink-600" : "bg-sfPurple"} text-white text-[11px] font-bold">${escapeHtml(appState.g1SelectedStyle.name)}</span>
               </div>
               <button onclick="speakCurrentSpinChallenge()" class="text-xs text-sfBlue hover:underline font-semibold flex items-center gap-1">
                 <i class="fa-solid fa-volume-high"></i> Read Prompt
               </button>
             </div>
             <h4 id="g1-combined-prompt" class="font-heading font-bold text-base sm:text-lg text-sfNavy leading-snug">
-              ${escapeHtml(promptText)} — Speak as a ${escapeHtml(appState.g1SelectedStyle.name)}.
+              ${escapeHtml(promptText)} — ${escapeHtml(styleDirective)}.
             </h4>
             <p class="text-xs text-slate-600"><i class="fa-solid fa-masks-theater text-sfGold mr-1"></i>${escapeHtml(appState.g1SelectedStyle.cue)}</p>
           </div>
+
+          <!-- Optional Wheel Topic & Style Browser -->
+          <details class="p-3 rounded-2xl bg-sfBg/70 border border-slate-200/80">
+            <summary class="cursor-pointer font-heading font-bold text-xs text-sfNavy flex items-center justify-between">
+              <span><i class="fa-solid fa-list-ul text-sfBlue mr-1.5"></i>Browse All ${topics.length} Topics &amp; ${styles.length} Speaking Styles</span>
+              <span class="text-[11px] font-normal text-sfBlue">Pick or Spin</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200/70 grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+              <div class="space-y-1.5">
+                <div class="font-heading font-bold text-sfNavy uppercase tracking-wider text-[10px]">Topics (${topics.length})</div>
+                <div class="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto pr-1">
+                  ${topics.map((t, idx) => `
+                    <button type="button" onclick="selectGame1TopicByIndex(${idx})"
+                      class="px-2 py-1 rounded-lg border text-left transition ${t.category === appState.g1SelectedTopic.category ? "bg-sfNavy text-white border-sfNavy font-bold" : "bg-white/90 border-slate-200 text-slate-700 hover:border-sfBlue"}">
+                      ${escapeHtml(t.category)}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="font-heading font-bold text-sfNavy uppercase tracking-wider text-[10px]">Speaking Styles (${styles.length})</div>
+                <div class="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto pr-1">
+                  ${styles.map((s, idx) => `
+                    <button type="button" onclick="selectGame1StyleByIndex(${idx})"
+                      class="px-2 py-1 rounded-lg border text-left transition ${s.name === appState.g1SelectedStyle.name ? "bg-sfPurple text-white border-sfPurple font-bold" : "bg-white/90 border-slate-200 text-slate-700 hover:border-sfPurple"}">
+                      ${escapeHtml(s.name)}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </details>
 
           <!-- Instant Result Card (Shows Band Score or Off-Topic Alert) -->
           ${renderGame1InstantFeedbackHTML()}
@@ -3748,24 +4322,27 @@
 
     function speakCurrentSpinChallenge() {
       const promptText = getGame1ContextualPrompt();
-      speakText(`Your challenge is: ${promptText} Speak in the style of a ${appState.g1SelectedStyle.name}.`, true);
+      const styleDirective = formatStyleDirective(appState.g1SelectedStyle.name);
+      speakText(`Your challenge is: ${promptText} ${styleDirective}.`, true);
     }
 
     function buildWheelOffscreenBuffers() {
       const topics = getActiveSpinTopics();
       const styles = getActiveSpeakingStyles();
+      const topicRim = isGenZEdition() ? "#FB923C" : "#D5A04B";
+      const styleRim = isGenZEdition() ? "#F472B6" : "#38BDF8";
       wheelOffscreenCache.topic = createPrerenderedWheelCanvas(
         topics.map(t => t.category),
-        "#D5A04B"
+        topicRim
       );
       wheelOffscreenCache.style = createPrerenderedWheelCanvas(
-        styles.map(s => s.name),
-        "#38BDF8"
+        styles.map(s => s.shortLabel || s.name),
+        styleRim
       );
     }
 
     function createPrerenderedWheelCanvas(labels, rimAccentColor) {
-      const size = 620;
+      const size = 720;
       const off = document.createElement("canvas");
       off.width = size;
       off.height = size;
@@ -3773,9 +4350,11 @@
       const cx = size / 2;
       const cy = size / 2;
       const outerRadius = cx - 10;
-      const wheelRadius = outerRadius - 14;
+      const wheelRadius = outerRadius - 15;
       const count = labels.length;
       const arc = (2 * Math.PI) / count;
+      const genzPalette = ["#ea580c", "#db2777", "#0284c7", "#059669", "#d97706", "#e11d48", "#0d9488", "#2563eb", "#ca8a04", "#0891b2"];
+      const palette = isGenZEdition() ? genzPalette : WHEEL_COLORS;
 
       const bezelGrad = ctx.createLinearGradient(0, 0, size, size);
       bezelGrad.addColorStop(0, "#1e293b");
@@ -3786,15 +4365,19 @@
       ctx.fillStyle = bezelGrad;
       ctx.fill();
 
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 4.5;
       ctx.strokeStyle = rimAccentColor;
       ctx.stroke();
+
+      const fontSize = count > 24 ? 12.5 : (count > 14 ? 15.5 : 20);
+      const maxChars = count > 24 ? 26 : (count > 14 ? 22 : 22);
+      const textYOffset = Math.round(fontSize * 0.34);
 
       for (let i = 0; i < count; i++) {
         const start = i * arc;
         const end = start + arc;
         const mid = start + arc / 2;
-        const baseColor = WHEEL_COLORS[i % WHEEL_COLORS.length];
+        const baseColor = palette[i % palette.length];
 
         ctx.save();
         ctx.beginPath();
@@ -3802,43 +4385,44 @@
         ctx.arc(cx, cy, wheelRadius, start, end);
         ctx.closePath();
 
-        const segGrad = ctx.createRadialGradient(cx, cy, 24, cx, cy, wheelRadius);
+        const segGrad = ctx.createRadialGradient(cx, cy, 28, cx, cy, wheelRadius);
         segGrad.addColorStop(0, lightenHexColor(baseColor, 18));
         segGrad.addColorStop(0.75, baseColor);
         segGrad.addColorStop(1, darkenHexColor(baseColor, 20));
         ctx.fillStyle = segGrad;
         ctx.fill();
 
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "rgba(255,255,255,0.28)";
+        ctx.lineWidth = count > 20 ? 1.25 : 2;
+        ctx.strokeStyle = "rgba(255,255,255,0.32)";
         ctx.stroke();
 
         ctx.translate(cx, cy);
         ctx.rotate(mid);
         ctx.textAlign = "right";
         ctx.fillStyle = "#ffffff";
-        ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
         ctx.shadowBlur = 4;
-        ctx.font = "700 18px 'Poppins', sans-serif";
-        const lbl = labels[i].length > 22 ? labels[i].slice(0, 20) + "…" : labels[i];
-        ctx.fillText(lbl, wheelRadius - 24, 6);
+        ctx.font = `700 ${fontSize}px 'Poppins', sans-serif`;
+        const lbl = labels[i].length > maxChars ? labels[i].slice(0, maxChars - 1) + "…" : labels[i];
+        ctx.fillText(lbl, wheelRadius - 20, textYOffset);
         ctx.restore();
       }
 
+      const pegRadius = count > 24 ? 3.2 : 4.5;
       for (let i = 0; i < count; i++) {
         const pegAngle = i * arc;
-        const px = cx + Math.cos(pegAngle) * (wheelRadius + 5);
-        const py = cy + Math.sin(pegAngle) * (wheelRadius + 5);
+        const px = cx + Math.cos(pegAngle) * (wheelRadius + 6);
+        const py = cy + Math.sin(pegAngle) * (wheelRadius + 6);
         ctx.beginPath();
-        ctx.arc(px, py, 4.5, 0, 2 * Math.PI);
+        ctx.arc(px, py, pegRadius, 0, 2 * Math.PI);
         ctx.fillStyle = "#FDE68A";
         ctx.fill();
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1;
         ctx.strokeStyle = "#102039";
         ctx.stroke();
       }
 
-      const domeGrad = ctx.createRadialGradient(cx - 50, cy - 60, 10, cx, cy, wheelRadius);
+      const domeGrad = ctx.createRadialGradient(cx - 56, cy - 66, 12, cx, cy, wheelRadius);
       domeGrad.addColorStop(0, "rgba(255,255,255,0.22)");
       domeGrad.addColorStop(0.5, "rgba(255,255,255,0.03)");
       domeGrad.addColorStop(1, "rgba(0,0,0,0.18)");
@@ -4022,7 +4606,7 @@
           }
           renderGame1SpinAndSpeak();
           const promptText = getGame1ContextualPrompt();
-          speakText(`${promptText} Speak in the style of a ${appState.g1SelectedStyle.name}.`);
+          speakText(`${promptText} ${formatStyleDirective(appState.g1SelectedStyle.name)}.`);
         }
       }
       requestAnimationFrame(step);
@@ -4280,7 +4864,7 @@
         cardGradientClass: "from-purple-50/95 to-indigo-50/95 border border-sfPurple/25 text-sfNavy",
         isDarkPromptCard: false,
         badgeText: `Think Tank · ${stmt.category}`,
-        structureHint: "3-Turn Discussion",
+        structureHint: "Debate + 3 Follow-Ups",
         turnIndex: appState.g4TurnIndex,
         history: appState.g4History,
         currentQuestion: appState.g4CurrentQuestion,
@@ -4315,7 +4899,11 @@
 
     // ========================================================================
     // UNIFIED CONVERSATIONAL ARCADE ENGINE (ARCADE 01, 02 & 03)
+    // Enforces at least THREE interactive examiner follow-up questions before
+    // unlocking Final Evaluation (Initial Response + Follow-Ups 1, 2 & 3).
     // ========================================================================
+    const ARCADE_MIN_FOLLOWUPS = 3; // Total required turns = 1 initial + 3 follow-ups = 4
+
     function speakActiveArcadeQuestion() {
       let q = "";
       if (appState.activeGameId === 2) q = appState.g2CurrentQuestion;
@@ -4334,14 +4922,16 @@
         speakText(ev.topicCheckReason || "Your response was off topic, so no band score was given. Try again staying focused on the question.", true);
         return;
       }
-      const tip = ev.improvements?.[0] || ev.strengths?.[0] || "Great conversation! Keep expanding your ideas with clear examples.";
+      const tip = ev.nextSteps?.[0] || ev.improvements?.[0] || ev.strengths?.[0] || "Great conversation! Keep expanding your ideas with clear examples.";
       speakText(tip, true);
     }
 
     function renderConversationalArcadeArena(cfg) {
       const col = document.getElementById("game-arena-main-col");
+      const totalTurns = 1 + ARCADE_MIN_FOLLOWUPS; // 4 turns: 1 initial + 3 follow-ups
       const turnNum = cfg.turnIndex + 1;
       const isComplete = cfg.isComplete && cfg.roundEvaluation;
+      const stageLabels = ["Initial", "Follow-Up 1", "Follow-Up 2", "Follow-Up 3"];
 
       const threadHTML = cfg.history.length > 0 ? `
         <div class="space-y-2.5">
@@ -4349,7 +4939,7 @@
             <div class="p-3 rounded-2xl bg-sfBg/85 border border-slate-200/90 space-y-1.5 text-xs">
               <div class="flex items-start justify-between gap-2">
                 <div class="font-heading font-bold text-sfNavy">
-                  <span class="px-1.5 py-0.5 rounded bg-sfNavy text-white text-[10px] mr-1">Q${i + 1}</span>
+                  <span class="px-1.5 py-0.5 rounded ${i === 0 ? "bg-sfNavy" : "bg-sfBlue"} text-white text-[10px] mr-1">${i === 0 ? "Initial" : `Follow-Up ${i}`}</span>
                   ${escapeHtml(h.question)}
                 </div>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${h.usedAudio ? "bg-emerald-100 text-sfTeal" : "bg-slate-200 text-slate-600"} shrink-0">
@@ -4364,7 +4954,7 @@
               ${h.microAnalysis ? `
                 <div class="px-2.5 py-1.5 rounded-xl ${h.turnOffTopic ? "bg-rose-50 border border-rose-200 text-rose-800" : "bg-sky-50/90 border border-sky-200/80 text-slate-700"} text-[11px] flex items-start gap-1.5">
                   <i class="fa-solid ${h.turnOffTopic ? "fa-triangle-exclamation text-rose-600" : "fa-sparkles text-sfBlue"} mt-0.5"></i>
-                  <span>${escapeHtml(h.microAnalysis)}</span>
+                  <span><strong>Examiner Analysis:</strong> ${escapeHtml(h.microAnalysis)}</span>
                 </div>
               ` : ""}
             </div>
@@ -4375,6 +4965,12 @@
       if (isComplete) {
         const ev = cfg.roundEvaluation;
         const offTopic = ev.isOnTopic === false;
+        const estimatedApproxBand = ev.overallBand !== null
+          ? ev.overallBand
+          : (!offTopic && ev.fcBand !== null && ev.lrBand !== null && ev.graBand !== null
+            ? roundToIeltsHalfBand((ev.fcBand + ev.lrBand + ev.graBand) / 3)
+            : null);
+        const followUpsCompleted = Math.max(0, cfg.history.length - 1);
 
         col.innerHTML = `
           <div class="sf-card p-5 sm:p-6 space-y-4 border-t-4 ${offTopic ? "border-t-rose-500" : "border-t-sfTeal"} sf-step-enter">
@@ -4394,13 +4990,26 @@
               </div>
             ` : `
               <div class="sf-score-pop p-5 rounded-2xl bg-gradient-to-r from-sfNavy to-[#1a345e] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
-                <div class="space-y-1">
-                  <span class="px-2.5 py-0.5 rounded-full bg-sfTeal text-white text-[10px] font-bold uppercase">
-                    <i class="fa-solid fa-check mr-1"></i>Topic Verified · ${escapeHtml(cfg.badgeText)}
-                  </span>
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-sfTeal text-white text-[10px] font-bold uppercase">
+                      <i class="fa-solid fa-check mr-1"></i>Final Evaluation · ${escapeHtml(cfg.badgeText)}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-sky-200 text-[10px] font-bold">
+                      1 Initial + ${followUpsCompleted} Follow-Ups Completed
+                    </span>
+                  </div>
                   <h4 class="font-heading font-extrabold text-xl sm:text-2xl">
-                    ${ev.overallBand !== null ? `Band ${ev.overallBand.toFixed(1)} / 9.0` : `FC ${ev.fcBand} · LR ${ev.lrBand} · GRA ${ev.graBand}`}
+                    ${ev.overallBand !== null
+                      ? `Estimated Band ${ev.overallBand.toFixed(1)} / 9.0`
+                      : estimatedApproxBand !== null
+                        ? `Estimated Band ~${estimatedApproxBand.toFixed(1)} / 9.0`
+                        : `FC ${ev.fcBand} · LR ${ev.lrBand} · GRA ${ev.graBand}`}
                   </h4>
+                  <p class="text-[11px] text-slate-300">
+                    ${ev.overallBand === null ? "Estimated from 3 text criteria (record with your microphone to unlock Pronunciation). " : ""}
+                    AI-generated IELTS-style approximation for practice only — not an official IELTS score.
+                  </p>
                 </div>
                 <button type="button" onclick="speakActiveArcadeRoundCoach()"
                   class="px-3.5 py-2 rounded-xl bg-sfTeal hover:bg-emerald-500 text-white font-heading font-bold text-xs flex items-center gap-1.5 shrink-0 transition">
@@ -4408,37 +5017,56 @@
                 </button>
               </div>
 
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                <div class="p-3 rounded-xl bg-blue-50/90 border border-blue-200">
-                  <span class="text-[11px] font-semibold text-slate-600 block">Fluency</span>
-                  <strong class="font-heading font-extrabold text-base text-sfBlue">Band ${ev.fcBand}</strong>
+              <!-- Individual Feedback on the Four IELTS Speaking Criteria -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="p-3.5 rounded-xl bg-blue-50/90 border border-blue-200 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-heading font-bold text-sfNavy">Fluency &amp; Coherence</span>
+                    <strong class="px-2 py-0.5 rounded-md bg-sfBlue text-white font-heading font-extrabold text-[11px]">Band ${ev.fcBand}</strong>
+                  </div>
+                  <p class="text-[11px] text-slate-700 leading-relaxed">${escapeHtml(ev.fcSummary || "")}</p>
                 </div>
-                <div class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200">
-                  <span class="text-[11px] font-semibold text-slate-600 block">Vocabulary</span>
-                  <strong class="font-heading font-extrabold text-base text-sfTeal">Band ${ev.lrBand}</strong>
+                <div class="p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-heading font-bold text-sfNavy">Lexical Resource</span>
+                    <strong class="px-2 py-0.5 rounded-md bg-sfTeal text-white font-heading font-extrabold text-[11px]">Band ${ev.lrBand}</strong>
+                  </div>
+                  <p class="text-[11px] text-slate-700 leading-relaxed">${escapeHtml(ev.lrSummary || "")}</p>
                 </div>
-                <div class="p-3 rounded-xl bg-purple-50/90 border border-purple-200">
-                  <span class="text-[11px] font-semibold text-slate-600 block">Grammar</span>
-                  <strong class="font-heading font-extrabold text-base text-sfPurple">Band ${ev.graBand}</strong>
+                <div class="p-3.5 rounded-xl bg-purple-50/90 border border-purple-200 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-heading font-bold text-sfNavy">Grammatical Range &amp; Accuracy</span>
+                    <strong class="px-2 py-0.5 rounded-md bg-sfPurple text-white font-heading font-extrabold text-[11px]">Band ${ev.graBand}</strong>
+                  </div>
+                  <p class="text-[11px] text-slate-700 leading-relaxed">${escapeHtml(ev.graSummary || "")}</p>
                 </div>
-                <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200">
-                  <span class="text-[11px] font-semibold text-slate-600 block">Pronunciation</span>
-                  <strong class="font-heading font-extrabold text-base text-amber-700">${ev.prBand !== null ? `Band ${ev.prBand}` : "Mic Needed"}</strong>
+                <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-heading font-bold text-sfNavy">Pronunciation</span>
+                    <strong class="px-2 py-0.5 rounded-md ${ev.prBand !== null ? "bg-amber-600 text-white" : "bg-slate-600 text-white"} font-heading font-extrabold text-[11px]">${ev.prBand !== null ? `Band ${ev.prBand}` : "Mic Needed"}</strong>
+                  </div>
+                  <p class="text-[11px] text-slate-700 leading-relaxed">${escapeHtml(ev.prSummary || "Record with your microphone to unlock live pronunciation feedback.")}</p>
                 </div>
               </div>
             `}
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               <div class="p-3.5 rounded-2xl bg-emerald-50/85 border border-emerald-200 space-y-1.5">
                 <h5 class="font-heading font-bold text-sfTeal"><i class="fa-solid fa-circle-check mr-1"></i>Strengths</h5>
                 <ul class="list-disc pl-4 space-y-1 text-slate-700">
-                  ${ev.strengths.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+                  ${(ev.strengths || []).map(s => `<li>${escapeHtml(s)}</li>`).join("")}
                 </ul>
               </div>
               <div class="p-3.5 rounded-2xl bg-amber-50/85 border border-amber-200 space-y-1.5">
-                <h5 class="font-heading font-bold text-amber-700"><i class="fa-solid fa-crosshairs mr-1"></i>Improve</h5>
+                <h5 class="font-heading font-bold text-amber-700"><i class="fa-solid fa-crosshairs mr-1"></i>Areas to Improve</h5>
                 <ul class="list-disc pl-4 space-y-1 text-slate-700">
-                  ${ev.improvements.map(imp => `<li>${escapeHtml(imp)}</li>`).join("")}
+                  ${(ev.improvements || []).map(imp => `<li>${escapeHtml(imp)}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-sky-50/85 border border-sky-200 space-y-1.5">
+                <h5 class="font-heading font-bold text-sfBlue"><i class="fa-solid fa-lightbulb mr-1"></i>Practical Next Steps</h5>
+                <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                  ${(ev.nextSteps || []).map(step => `<li>${escapeHtml(step)}</li>`).join("")}
                 </ul>
               </div>
             </div>
@@ -4471,14 +5099,30 @@
       const bridgeBoxClass = cfg.isDarkPromptCard
         ? "text-xs text-emerald-300 font-medium bg-white/10 px-3 py-1.5 rounded-xl border border-emerald-400/25"
         : "text-xs text-sfTeal font-semibold bg-white/90 px-3 py-1.5 rounded-xl border border-emerald-300/70";
+      const phaseBadgeText = turnNum === 1
+        ? `Initial Prompt · 1 / ${totalTurns}`
+        : `Follow-Up ${turnNum - 1} of ${ARCADE_MIN_FOLLOWUPS} · ${turnNum} / ${totalTurns}`;
+      const submitBtnLabel = turnNum === 1
+        ? "Submit Response → Follow-Up 1 of 3"
+        : turnNum < totalTurns
+          ? `Submit → Follow-Up ${turnNum} of ${ARCADE_MIN_FOLLOWUPS}`
+          : "Finish Follow-Ups & Get Final Evaluation";
 
       col.innerHTML = `
         <div class="sf-card p-4 sm:p-6 space-y-4 sf-step-enter">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg ${cfg.accentBadgeClass} font-heading font-bold text-xs">Turn ${turnNum} / 3</span>
-              <div class="flex items-center gap-1">
-                ${[0, 1, 2].map(i => `<span class="h-1.5 rounded-full transition-all ${i < cfg.turnIndex ? "w-5 bg-sfTeal" : i === cfg.turnIndex ? "w-7 bg-sfBlue" : "w-3 bg-slate-300"}"></span>`).join("")}
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg ${cfg.accentBadgeClass} font-heading font-bold text-xs">${phaseBadgeText}</span>
+              <div class="flex items-center gap-1" title="Initial Response + 3 Mandatory Examiner Follow-Ups">
+                ${stageLabels.map((lbl, i) => `
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold transition-all ${
+                    i < cfg.turnIndex
+                      ? "bg-sfTeal text-white"
+                      : i === cfg.turnIndex
+                        ? "bg-sfBlue text-white shadow-xs"
+                        : "bg-slate-200/80 text-slate-500"
+                  }">${i < cfg.turnIndex ? "✓ " : ""}${lbl}</span>
+                `).join("")}
               </div>
             </div>
             <button type="button" onclick="${cfg.switchFnName}" class="text-xs font-semibold ${cfg.accentTextClass} hover:underline">
@@ -4491,7 +5135,7 @@
           <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r ${cfg.cardGradientClass} space-y-2 shadow-md">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold uppercase tracking-wider ${speakerTagColor}">
-                <i class="fa-solid fa-robot mr-1"></i>Aria · ${turnNum === 1 ? "Question" : `Follow-Up #${turnNum - 1}`}
+                <i class="fa-solid fa-user-tie mr-1"></i>Aria (Examiner) · ${turnNum === 1 ? "Initial Question" : `Follow-Up Question #${turnNum - 1} of ${ARCADE_MIN_FOLLOWUPS}`}
               </span>
               <button type="button" onclick="speakActiveArcadeQuestion()" class="text-xs font-semibold ${replayBtnColor} shrink-0">
                 <i class="fa-solid fa-volume-high"></i> Replay
@@ -4508,7 +5152,7 @@
 
           ${cfg.extraBodyHTML}
 
-          ${renderRecorderBlockHTML(cfg.submitFnName, turnNum < 3 ? "Submit & Continue" : "Finish & Evaluate")}
+          ${renderRecorderBlockHTML(cfg.submitFnName, submitBtnLabel)}
         </div>
       `;
     }
@@ -4523,7 +5167,7 @@
       const btn = document.getElementById("btn-submit-game-response");
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Checking topic &amp; analysing...</span>';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Examiner analysing response...</span>';
       }
 
       const askedQ = ctrl.getCurrentQuestion();
@@ -4551,8 +5195,10 @@
         turnOffTopic: turnFeedback.isOnTopic === false
       });
 
-      if (turnIdx < 2) {
-        ctrl.setTurnIndex(turnIdx + 1);
+      // Enforce at least THREE interactive follow-up questions (turnIdx 0 -> FU#1, 1 -> FU#2, 2 -> FU#3)
+      if (turnIdx < ARCADE_MIN_FOLLOWUPS) {
+        const nextFollowUpNum = turnIdx + 1;
+        ctrl.setTurnIndex(nextFollowUpNum);
         ctrl.setLastBridge(turnFeedback.conversationalBridge);
         ctrl.setCurrentQuestion(turnFeedback.followUpQuestion);
 
@@ -4560,9 +5206,11 @@
         ctrl.renderFn();
         renderSmartHintsPanel();
         speakText(`${turnFeedback.conversationalBridge} ${turnFeedback.followUpQuestion}`);
-        showToast(turnFeedback.isOnTopic === false ? "Stay connected to the topic!" : "Follow-up ready!");
+        showToast(turnFeedback.isOnTopic === false
+          ? `Follow-Up ${nextFollowUpNum} of ${ARCADE_MIN_FOLLOWUPS} — stay connected to the topic!`
+          : `Follow-Up ${nextFollowUpNum} of ${ARCADE_MIN_FOLLOWUPS} ready!`);
       } else {
-        // Pass ONLY the learner's own spoken answers (never mix Aria's questions into the transcript!)
+        // All 3 mandatory follow-ups completed -> run comprehensive Final Evaluation!
         const learnerOnlyTranscript = history.map(t => t.answer).filter(Boolean).join(" ").trim();
         const combinedPrompt = [history.map(t => t.question).join(" "), ctrl.topicExtra || ""].join(" ").trim();
         const anyAudio = history.some(t => t.usedAudio);
@@ -4573,7 +5221,8 @@
           prompt: combinedPrompt,
           style: ctrl.styleLabel,
           transcript: learnerOnlyTranscript,
-          usedAudio: anyAudio
+          usedAudio: anyAudio,
+          conversationHistory: history
         }, { autoClose: false });
 
         ctrl.setRoundEvaluation(evaluation);
@@ -5519,6 +6168,18 @@
         "doctor","engineer","teacher","pilot","scientist","artist","astronaut","athlete","lawyer","nurse","firefighter","police",
         "designer","developer","programmer","writer","chef","dream","future","goal","goals","success","successful","ambition",
         "community","grow","adult","automation","economy","innovation","opportunity","opportunities","leadership"
+      ],
+      genz_culture: [
+        "opu","bhai","diu","petu","kappal","laila","mamun","genz","gen-z","viral","tiktok","tiktoker","reel","reels",
+        "meme","memes","celebrity","famous","overnight","fame","clout","followers","views","likes","subscribers","comments",
+        "influencer","vlogger","vlog","youtuber","podcast","gossip","drama","queen","crush","ex","breakup","proposal",
+        "wedding","date","dating","romance","romantic","jealous","girlfriend","boyfriend","relationship","expert","advice",
+        "ghost","ghosted","ghosting","seen","ignored","ignore","text","texting","screenshot","story","stories","instagram",
+        "secret","meeting","cafe","selfie","selfies","bodyguard","fans","cringe","hilarious","funny","comedy","comedian",
+        "roast","laugh","laughing","joke","jokes","prank","singer","singing","autotune","remix","luxury","billionaire",
+        "rich","flex","flexing","budget","taka","fuchka","kacchi","biryani","tong","cha","adda","rickshaw","dhaka","traffic",
+        "america","flight","airport","viva","copying","online","chatgpt","letter","shopping","eid","chand","raat","alarm",
+        "late","sprint","uncle","slang","trend","trends","trending","algorithm","attention","authenticity","awkward","blunder"
       ]
     };
 
@@ -5691,50 +6352,122 @@
       }
     }
 
+    function normalizeQuestionForDedup(q) {
+      return String(q || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    }
+
+    function pickUniqueFollowUp(candidates, askedQuestions) {
+      const askedSet = new Set((askedQuestions || []).map(normalizeQuestionForDedup));
+      for (const cand of candidates) {
+        const clean = String(cand || "").trim();
+        if (!clean) continue;
+        const norm = normalizeQuestionForDedup(clean);
+        if (!askedSet.has(norm)) return clean;
+      }
+      return candidates[0] || "Could you explain your reasoning with one more concrete example?";
+    }
+
+    const ANCHOR_EXCLUDE_WORDS = new Set([
+      "last","next","first","second","third","simple","easy","hard","fake","true","real","good","best","better","worst",
+      "nice","cool","wild","crazy","funny","hilarious","short","long","fast","slow","high","low","big","small","old","new",
+      "overnight","actually","basically","honestly","clearly","simply","mostly","usually","always","never","often","sometimes",
+      "maybe","perhaps","probably","still","even","just","only","also","very","really","quite","rather","pretty","almost",
+      "watch","watching","look","looking","make","making","made","take","taking","took","give","giving","gave","come","coming",
+      "going","went","know","knowing","want","need","feel","felt","seem","seems","told","said","says","used","using","think",
+      "thinking","believe","start","started","keep","kept","turn","turned","stay","show","showing","work","working","try","trying",
+      "possible","major","overall","different","similar","important","certain","special","another","other","every","everything",
+      "anything","something","nothing","someone","everyone","anyone","around","through","without","within","before","after"
+    ]);
+
+    const ALL_DOMAIN_VOCAB_SET = (() => {
+      const s = new Set();
+      Object.values(TOPIC_SEMANTIC_DOMAINS).forEach(arr => arr.forEach(w => s.add(w)));
+      return s;
+    })();
+
+    function extractBestExaminerAnchor(text, fallbackText = "") {
+      const scan = (src) => {
+        const toks = String(src || "")
+          .toLowerCase()
+          .replace(/[^a-z'\s-]/g, " ")
+          .split(/\s+/)
+          .map(w => w.replace(/^'+|'+$/g, ""))
+          .filter(w => w.length >= 4 && !TOPIC_STOP_WORDS.has(w) && !ANCHOR_EXCLUDE_WORDS.has(w) && !w.endsWith("ly"));
+        const domainHits = toks.filter(w => ALL_DOMAIN_VOCAB_SET.has(w) && w.length >= 4);
+        if (domainHits.length > 0) return domainHits[0];
+        const richNouns = toks.filter(w => w.length >= 5);
+        return richNouns[0] || toks[0] || "";
+      };
+      return scan(text) || scan(fallbackText) || "";
+    }
+
     async function analyzeTurnAndGenerateFollowUp(previousQ, learnerAnswer, level, context, turnIndex, priorHistory, gameId = 2) {
       const cleanAnswer = (learnerAnswer || "").trim();
       const words = cleanAnswer ? cleanAnswer.split(/\s+/).filter(Boolean) : [];
       const wc = words.length;
-      const turnRelevance = assessTopicRelevance(previousQ, cleanAnswer);
+      const originalQ = priorHistory?.[0]?.question || previousQ;
+      const originalA = priorHistory?.[0]?.answer || cleanAnswer;
+      const askedQuestions = [...(priorHistory || []).map(h => h.question), previousQ];
+      const totalTurns = 1 + ARCADE_MIN_FOLLOWUPS; // 4 turns (1 initial + 3 follow-ups)
+      const needsFollowUp = turnIndex < ARCADE_MIN_FOLLOWUPS;
+      const nextFollowUpNumber = turnIndex + 1; // 1, 2, or 3
+
+      // Check relevance against both the current question AND the initial topic so natural tangents stay connected
+      const currRel = assessTopicRelevance(previousQ, cleanAnswer);
+      const origRel = assessTopicRelevance(originalQ, cleanAnswer);
+      const turnRelevance = currRel.isOnTopic ? currRel : (origRel.isOnTopic ? origRel : currRel);
 
       const keyThemes = [...new Set(
         words
           .map(w => w.toLowerCase().replace(/[^a-z]/g, ""))
-          .filter(w => w.length >= 4 && !TOPIC_STOP_WORDS.has(w))
-      )].slice(0, 3);
+          .filter(w => w.length >= 4 && !TOPIC_STOP_WORDS.has(w) && !ANCHOR_EXCLUDE_WORDS.has(w))
+      )].slice(0, 4);
 
-      const hasReason = /\b(because|since|as a result|so that|the main reason)\b/i.test(cleanAnswer);
-      const hasExample = /\b(for example|for instance|such as|like when|one time)\b/i.test(cleanAnswer);
-      const hasCounterView = /\b(however|although|on the other hand|while it is true|whereas|nevertheless)\b/i.test(cleanAnswer);
+      const anchor = extractBestExaminerAnchor(cleanAnswer, originalA);
+      const hasReason = /\b(because|since|as a result|so that|the main reason|therefore|due to)\b/i.test(cleanAnswer);
+      const hasExample = /\b(for example|for instance|such as|like when|one time|personally|in my case)\b/i.test(cleanAnswer);
+      const hasCounterView = /\b(however|although|on the other hand|while it is true|whereas|nevertheless|even though|but)\b/i.test(cleanAnswer);
 
       const editionNote = isSchoolEdition()
-        ? "Speak in a warm, simple, encouraging way suitable for a school student."
-        : "Speak as an insightful IELTS-inspired speaking coach.";
+        ? "Use a warm, encouraging, school-friendly tone with clear, accessible phrasing."
+        : isGenZEdition()
+          ? "Maintain a supportive, witty, professional speaking examiner tone that appreciates Gen-Z humor and cultural references while keeping IELTS-style speaking standards."
+          : "Maintain a supportive, professional, and encouraging IELTS-style speaking examiner tone.";
 
-      const roleDescription = gameId === 2
-        ? "personal interviewer"
-        : gameId === 3
-          ? "Cue Card coach asking rounding-off follow-up questions"
-          : "discussion coach exploring wider perspectives";
+      const gameLabel = gameId === 2 ? "Quick Fire (Part 1-inspired)" : gameId === 3 ? "The Spotlight (Part 2-inspired Cue Card)" : "Think Tank (Part 3-inspired Critical Discussion)";
+      const depthStageInstruction = nextFollowUpNumber === 1
+        ? "Follow-Up #1 of 3: Directly reference an idea from the learner's original response and ask them to explain or elaborate on it further."
+        : nextFollowUpNumber === 2
+          ? "Follow-Up #2 of 3: Build on what the learner just shared and encourage them to justify their point, give a concrete example, or examine causes/effects."
+          : "Follow-Up #3 of 3: Ask a more thought-provoking final follow-up question that encourages deeper reflection, comparison, or critical thinking (especially important for The Spotlight and Think Tank).";
 
       try {
-        const historySummary = priorHistory.map((h, i) => `Turn ${i + 1} Q: ${h.question} | A: ${h.answer}`).join("\n");
+        const historySummary = (priorHistory || []).map((h, i) => `${i === 0 ? "Initial" : `Follow-Up ${i}`} Q: ${h.question} | Learner A: ${h.answer}`).join("\n");
 
         const payload = {
           contents: [{
             parts: [{
-              text: `You are Aria, a warm female ${roleDescription} coaching a ${level} learner (${appState.edition} edition) in a ${context} context. ${editionNote}
-Conversation so far:
-${historySummary}
-Current Question: "${previousQ}"
-Learner's Response: "${cleanAnswer || "[Empty]"}"
-Turn Number: ${turnIndex + 1} of 3.
+              text: `You are Aria, a real interactive speaking examiner conducting "${gameLabel}" for a ${level} learner (${appState.edition} segment, ${context} context). ${editionNote}
 
-First determine if the response is connected to the Current Question (isOnTopic: true/false).
-1. isOnTopic: boolean (false if off-topic, unrelated, empty, or gibberish).
-2. microAnalysis: ONE concise sentence (max 22 words). If off-topic, clearly warn them to stay connected to the topic so their round can earn a band score.
-3. conversationalBridge: ONE short natural reaction (max 12 words). If off-topic, gently bring them back to the question.
-4. followUpQuestion: ${turnIndex < 2 ? "Ask ONE relevant follow-up question (max 20 words) connected to the topic." : "Write a brief warm closing remark."}`
+STRICT EXAMINER RULES:
+- Act like a real speaking examiner: supportive, professional, encouraging, and never give model answers.
+- Ask ONE follow-up question at a time until at least THREE follow-up questions have been asked and answered (never skip follow-ups).
+- Each follow-up question MUST be directly related to the learner's response and encourage them to explain, elaborate, justify, or develop their ideas further.
+- NEVER repeat the original question or any previously asked follow-up question.
+- Keep questions clear, natural, and matched to the ${level} difficulty level.
+- For The Spotlight and Think Tank, encourage deeper discussion and critical thinking when relevant.
+
+Conversation so far:
+${historySummary || "(First turn — no prior history)"}
+Current Question Asked: "${previousQ}"
+Learner's Latest Response: "${cleanAnswer || "[Empty]"}"
+Progress: Turn ${turnIndex + 1} of ${totalTurns} (${needsFollowUp ? `Next step: Ask Follow-Up #${nextFollowUpNumber} of ${ARCADE_MIN_FOLLOWUPS}` : "All 3 follow-ups completed — transition to Final Evaluation"}).
+
+Return JSON with:
+1. isOnTopic: boolean (false only if unrelated, empty, or gibberish).
+2. microAnalysis: ONE concise, supportive examiner observation (max 24 words) analyzing their ideas, clarity, or reasoning (never give a model answer).
+3. conversationalBridge: ONE short, natural examiner reaction (max 14 words) acknowledging something specific the learner said.
+4. followUpQuestion: ${needsFollowUp ? `${depthStageInstruction} Max 24 words. Must be a single natural question that does NOT repeat any earlier question.` : "Write a brief, warm closing examiner remark thanking the learner before their Final Evaluation (max 18 words)."}`
             }]
           }],
           generationConfig: {
@@ -5754,63 +6487,180 @@ First determine if the response is connected to the Current Question (isOnTopic:
 
         const data = await callSpeakFlowGeminiEndpoint(payload);
         const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
-        if (parsed && parsed.microAnalysis && parsed.followUpQuestion) return parsed;
+        if (parsed && parsed.microAnalysis && parsed.followUpQuestion) {
+          const isDup = needsFollowUp && askedQuestions.some(q => normalizeQuestionForDedup(q) === normalizeQuestionForDedup(parsed.followUpQuestion));
+          if (!isDup) return parsed;
+        }
       } catch (e) {}
 
+      // Local Adaptive Interactive Examiner Fallback (guarantees 3 unique, progressive, answer-linked follow-ups!)
+      const topicKeywords = tokenizeMeaningfulWords(originalQ).filter(w => w.length >= 4 && !TOPIC_STOP_WORDS.has(w));
+      const topicFocus = topicKeywords.slice(0, 2).join(" and ") || "this topic";
+
       if (!turnRelevance.isOnTopic) {
+        const redirectCandidates = [
+          `To connect directly back to ${topicFocus}, what is your personal view or experience with it?`,
+          `Could you give one real or funny example specifically about ${topicFocus}?`,
+          `Thinking closely about ${topicFocus}, why do you think people care about this?`
+        ];
         return {
           isOnTopic: false,
-          microAnalysis: "Off-topic detected — connect your next answer directly to the question so your round qualifies for a band score.",
-          conversationalBridge: "Hmm, let's come back to our topic!",
-          followUpQuestion: turnIndex < 2
-            ? `Coming back to the question: ${previousQ}`
-            : "Thanks for trying! Remember to stay on topic to unlock your band score."
+          microAnalysis: "Let's connect your ideas more directly to the prompt — mentioning specific reasons or examples on the topic will strengthen your evaluation.",
+          conversationalBridge: "Let's gently steer back to our main topic.",
+          followUpQuestion: needsFollowUp
+            ? pickUniqueFollowUp(redirectCandidates, askedQuestions)
+            : "Thank you for completing all three follow-ups! Let's review your final evaluation now."
         };
       }
 
-      const themePhrase = keyThemes.length > 0 ? keyThemes.join(", ") : "the main topic";
+      const themePhrase = keyThemes.length > 0 ? keyThemes.slice(0, 2).join(", ") : topicFocus;
       let structureNote = "";
       if (gameId === 4) {
         structureNote = hasCounterView
-          ? "Great balanced view!"
+          ? "Strong critical balance with multiple perspectives."
           : hasReason
-            ? "Clear reasoning — try adding another viewpoint next."
-            : "Good start — add a reason or example next.";
+            ? "Clear justification — try weighing an alternative viewpoint next."
+            : "Good stance — back it up with a reason or real-world example next.";
+      } else if (gameId === 3) {
+        structureNote = hasReason && hasExample
+          ? "Vivid storytelling with clear reasoning and detail!"
+          : hasReason
+            ? "Nice explanation — adding a specific personal detail will make it even richer."
+            : "Clear response — expand with 'because...' or a specific moment next.";
       } else {
         structureNote = hasReason && hasExample
-          ? "Strong Opinion + Reason + Example!"
+          ? "Natural fluency with Opinion, Reason, and Example!"
           : hasReason
-            ? "Good reason — try adding a quick example next."
-            : "Clear answer — expand with 'because...' or 'for example...'.";
+            ? "Good reason — try adding a quick example to develop it further."
+            : "Clear answer — elaborate a little more with 'because...' or 'for example...'.";
       }
 
-      const microAnalysis = `On-topic (${wc} words on "${themePhrase}"). ${structureNote}`;
-      const conversationalBridge = keyThemes.length > 0
-        ? `Nice point about ${keyThemes[0]}!`
-        : "Thanks for sharing that!";
+      const microAnalysis = `On-topic (${wc} words touching on "${themePhrase}"). ${structureNote}`;
+      const conversationalBridge = anchor
+        ? (nextFollowUpNumber === 1
+            ? `That's an interesting point about ${anchor}.`
+            : nextFollowUpNumber === 2
+              ? `I like how you explained ${anchor} there.`
+              : nextFollowUpNumber === 3
+                ? `You've developed your thoughts on ${anchor} nicely.`
+                : `Thank you for sharing your thoughts on ${anchor}!`)
+        : (needsFollowUp ? "Thanks for sharing that — let's explore it a little further." : "Thank you for completing all three follow-up questions!");
 
-      let followUpQuestion = "";
+      if (!needsFollowUp) {
+        return {
+          isOnTopic: true,
+          microAnalysis,
+          conversationalBridge,
+          followUpQuestion: "Thank you! You have completed all three follow-up questions — preparing your final evaluation now."
+        };
+      }
+
+      let candidateQuestions = [];
       if (gameId === 2) {
-        const baseObj = appState.g2SelectedStarter || appState.g2QuestionsPool[0];
-        followUpQuestion = turnIndex === 0 ? baseObj.follow1 : baseObj.follow2;
+        // Quick Fire: blend bank follow1/follow2/follow3 with learner-anchored dynamic follow-ups
+        const baseObj = appState.g2SelectedStarter || appState.g2QuestionsPool[0] || {};
+        if (turnIndex === 0) {
+          candidateQuestions = [
+            anchor ? `You mentioned ${anchor} — could you explain a bit more about why that matters to you?` : "",
+            baseObj.follow1,
+            `What is the main reason you feel that way about ${topicFocus}?`
+          ];
+        } else if (turnIndex === 1) {
+          candidateQuestions = [
+            baseObj.follow2,
+            anchor ? `Could you share a specific example or moment involving ${anchor}?` : "",
+            `How do your friends or family usually react when it comes to ${topicFocus}?`
+          ];
+        } else {
+          candidateQuestions = [
+            baseObj.follow3,
+            anchor ? `Thinking a step deeper about ${anchor}, how might this change for people in the future?` : "",
+            level === "Elementary"
+              ? `If you could change one thing about ${topicFocus}, what would it be and why?`
+              : `Looking at the bigger picture, why do you think ${topicFocus} is such a talking point today?`
+          ];
+        }
       } else if (gameId === 3) {
-        followUpQuestion = turnIndex === 0
-          ? (isSchoolEdition() ? "What was your favourite part of that experience?" : "What is the most memorable lesson you took away from that?")
-          : (isSchoolEdition() ? "Would you like to do that again with your friends? Why?" : "Would you recommend a similar experience to others? Why?");
+        // The Spotlight: Cue card long turn -> 3 progressively deeper follow-ups
+        if (turnIndex === 0) {
+          candidateQuestions = [
+            anchor
+              ? (isSchoolEdition()
+                  ? `You mentioned ${anchor} in your story — what made that part the most exciting or memorable for you?`
+                  : `You highlighted ${anchor} in your response — could you elaborate on what made that detail stand out?`)
+              : (isSchoolEdition()
+                  ? "What was the most memorable detail from what you just described?"
+                  : "Which specific moment from what you described stood out the most to you, and why?"),
+            "Could you describe how the other people involved reacted during that moment?"
+          ];
+        } else if (turnIndex === 1) {
+          candidateQuestions = [
+            anchor
+              ? (isSchoolEdition()
+                  ? `Why do you think ${anchor} was so important in that situation?`
+                  : `Looking back at what you said about ${anchor}, how did that influence your feelings or perspective?`)
+              : (isSchoolEdition()
+                  ? "How did you feel afterward, and would you want to do it again?"
+                  : "How did that experience shape the way you handle similar situations now?"),
+            "If you could relive that moment today, would you do anything differently? Why?"
+          ];
+        } else {
+          candidateQuestions = [
+            anchor
+              ? (level === "Elementary"
+                  ? `Do you think other people would learn something good from ${anchor} too? Why?`
+                  : `Stepping back to a broader perspective, why do experiences connected to ${anchor} matter so much to people today?`)
+              : (isSchoolEdition()
+                  ? "What advice would you give a friend who goes through a similar experience?"
+                  : "More broadly, what do experiences like this teach our generation about life and people?"),
+            "In what ways do you think people in the future will experience something like this differently?"
+          ];
+        }
       } else {
-        followUpQuestion = turnIndex === 0
-          ? (isSchoolEdition() ? "What might someone who thinks differently say about this?" : "How would you respond to someone who holds the opposite view?")
-          : (isSchoolEdition() ? "What one small change would make this even better?" : "How do you expect this to change in the next ten years?");
+        // Think Tank: Critical-thinking Socratic progression across 3 follow-ups
+        if (turnIndex === 0) {
+          candidateQuestions = [
+            anchor
+              ? (isSchoolEdition()
+                  ? `You brought up ${anchor} — can you give a real-life example to support your idea?`
+                  : `You mentioned ${anchor} as a key point — what concrete example or evidence best justifies that view?`)
+              : "What real-world example best supports the opinion you just shared?",
+            `Why do you think ${topicFocus} affects young people more strongly today than in the past?`
+          ];
+        } else if (turnIndex === 1) {
+          candidateQuestions = [
+            anchor
+              ? (isSchoolEdition()
+                  ? `What might someone who disagrees with you about ${anchor} say instead?`
+                  : `How would you respond to someone who argues the opposite side regarding ${anchor}?`)
+              : (isSchoolEdition()
+                  ? "What might someone who thinks differently say about this topic?"
+                  : "How would you counter an opposing argument from someone with a different perspective?"),
+            "What hidden drawback or unintended consequence could arise if everyone followed your view?"
+          ];
+        } else {
+          candidateQuestions = [
+            anchor
+              ? (level === "Elementary"
+                  ? `What is one practical thing students or leaders could do to improve ${anchor}?`
+                  : `Looking ahead ten years, how should communities or decision-makers address ${anchor} more responsibly?`)
+              : (isSchoolEdition()
+                  ? "What one small positive change would make the biggest difference here?"
+                  : "How do you expect society's attitude toward this issue to evolve over the next decade?"),
+            "Who holds the greater responsibility for positive change here — individuals or institutions — and why?"
+          ];
+        }
       }
 
+      const followUpQuestion = pickUniqueFollowUp(candidateQuestions, askedQuestions);
       return { isOnTopic: true, microAnalysis, conversationalBridge, followUpQuestion };
     }
 
-    async function evaluateAndRecordEvidence({ gameId, gameName, prompt, topicCategory = "", style, transcript, usedAudio }, options = { autoClose: true }) {
+    async function evaluateAndRecordEvidence({ gameId, gameName, prompt, topicCategory = "", style, transcript, usedAudio, conversationHistory = null }, options = { autoClose: true }) {
       const btn = document.getElementById("btn-submit-game-response");
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Verifying topic connection &amp; scoring...</span>';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Examiner preparing final evaluation...</span>';
       }
 
       const cleanText = (transcript || "").trim();
@@ -5825,7 +6675,8 @@ First determine if the response is connected to the Current Question (isOnTopic:
         style,
         transcript: cleanText,
         wordCount,
-        usedAudio
+        usedAudio,
+        conversationHistory
       });
 
       appState.evidenceLog.push({
@@ -5853,13 +6704,18 @@ First determine if the response is connected to the Current Question (isOnTopic:
         showToast("Off-topic speech — no band score awarded.", "warn");
         speakText("Your response was not connected to the assigned topic, so no band score was awarded. Please try again staying focused on the prompt.");
       } else {
+        const approx3 = (evaluation.fcBand !== null && evaluation.lrBand !== null && evaluation.graBand !== null)
+          ? roundToIeltsHalfBand((evaluation.fcBand + evaluation.lrBand + evaluation.graBand) / 3)
+          : null;
         const bandBadgeText = evaluation.overallBand !== null
-          ? `Band ${evaluation.overallBand.toFixed(1)} / 9.0`
-          : `FC ${evaluation.fcBand} · LR ${evaluation.lrBand} · GRA ${evaluation.graBand}`;
+          ? `Estimated Band ${evaluation.overallBand.toFixed(1)} / 9.0`
+          : approx3 !== null
+            ? `Estimated ~${approx3.toFixed(1)} / 9.0 (Mic for PR)`
+            : `FC ${evaluation.fcBand} · LR ${evaluation.lrBand} · GRA ${evaluation.graBand}`;
         showToast(`${gameName}: ${bandBadgeText}`);
         const spokenFeedback = evaluation.overallBand !== null
-          ? `Great job! Your response matched the topic. Your practice band is ${evaluation.overallBand.toFixed(1)} out of 9. ${evaluation.improvements?.[0] || ""}`
-          : `Topic matched! Fluency band ${evaluation.fcBand}, vocabulary band ${evaluation.lrBand}, grammar band ${evaluation.graBand}. Record with your microphone to unlock your pronunciation band.`;
+          ? `Well done! Your estimated IELTS-style practice band is ${evaluation.overallBand.toFixed(1)} out of 9. Remember, this is an AI practice estimate. ${evaluation.nextSteps?.[0] || evaluation.improvements?.[0] || ""}`
+          : `Well done! Your fluency is band ${evaluation.fcBand}, vocabulary band ${evaluation.lrBand}, and grammar band ${evaluation.graBand}. Record with your microphone next time to unlock live pronunciation scoring.`;
         speakText(spokenFeedback);
       }
 
@@ -5912,7 +6768,7 @@ First determine if the response is connected to the Current Question (isOnTopic:
       };
     }
 
-    async function generateEvidenceBasedEvaluation({ gameId, level, context, prompt, topicCategory = "", style, transcript, wordCount, usedAudio }) {
+    async function generateEvidenceBasedEvaluation({ gameId, level, context, prompt, topicCategory = "", style, transcript, wordCount, usedAudio, conversationHistory = null }) {
       // Pre-gate: empty or ultra-short / gibberish / mic-test cannot pass even before hitting API
       const localRelevance = assessTopicRelevance(prompt, transcript, topicCategory);
       if (wordCount < 4) {
@@ -5922,20 +6778,42 @@ First determine if the response is connected to the Current Question (isOnTopic:
       try {
         const editionContext = isSchoolEdition()
           ? "SCHOOL EDITION (School Student): Use encouraging, age-appropriate wording and fair length expectations for school learners, while STILL strictly enforcing the Topic Relevance Gate."
-          : "UNIVERSITY/ADULT EDITION: Apply full IELTS Speaking Band Descriptors (0–9) with Note (i) positive-fit ceilings.";
+          : isGenZEdition()
+            ? "GEN-Z SEGMENT (Funny Bangladesh & Global Topics): Appreciate creativity, wit, and cultural humor while applying consistent IELTS-style speaking criteria (Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation) and enforcing the Topic Relevance Gate."
+            : "UNIVERSITY/ADULT EDITION: Apply full IELTS-style Speaking Band Descriptors (0–9) with supportive, professional examiner feedback.";
 
-        const sys = `You are a certified IELTS Speaking Examiner evaluating an impromptu response. ${editionContext}
+        const gameModeNote = gameId === 2
+          ? "Game: Quick Fire (Part 1-inspired personal Q&A + 3 interactive follow-ups)."
+          : gameId === 3
+            ? "Game: The Spotlight (Part 2-inspired Cue Card narrative + 3 deeper follow-ups)."
+            : gameId === 4
+              ? "Game: Think Tank (Part 3-inspired critical discussion + 3 Socratic follow-ups)."
+              : "Game: Spin & Speak impromptu style challenge.";
+
+        const sys = `You are Aria, a supportive, professional, and encouraging IELTS-style Speaking Examiner providing a Final Evaluation. ${editionContext} ${gameModeNote}
+Note: The estimated band score is an AI-generated approximation for educational practice, not an official IELTS score.
+
 CRITICAL RULE 0 — MANDATORY TOPIC CONNECTION CHECK (CHECK FIRST!):
-Before giving ANY band score, verify whether the learner's speech-to-text Transcript is genuinely connected to the ImpromptuTask/TopicCategory.
+Before giving ANY band score, verify whether the learner's Transcript is genuinely connected to the ImpromptuTask/TopicCategory.
 - If the transcript talks about an unrelated subject, avoids the prompt, is gibberish, or is a mic test (e.g., "hello testing 1 2 3"), you MUST set:
   isOnTopic = false, fcBand = null, lrBand = null, graBand = null, prBand = null, overallBand = null.
   Explain clearly in topicCheckReason why it did not connect to the topic and why no band was awarded.
-- ONLY if isOnTopic is true, evaluate on integer bands 0–9:
-  - fcBand (0–9), lrBand (0–9), graBand (0–9)
-  - prBand (0–9 ONLY if AudioRecorded is true; MUST be null if AudioRecorded is false!)
-  - overallBand: Mean of the 4 criteria rounded to nearest 0.5 (0.0–9.0), or null if AudioRecorded is false or wordCount < 10.`;
+- ONLY if isOnTopic is true, evaluate on integer bands 0–9 and provide rich, constructive, learner-specific feedback:
+  - fcBand (0–9) + fcSummary: specific feedback on fluency, coherence, linking, and idea development.
+  - lrBand (0–9) + lrSummary: specific feedback on vocabulary range, precision, and natural expression.
+  - graBand (0–9) + graSummary: specific feedback on sentence variety, complex structures, and accuracy.
+  - prBand (0–9 ONLY if AudioRecorded is true; MUST be null if AudioRecorded is false!) + prSummary.
+  - overallBand: Mean of the 4 criteria rounded to nearest 0.5 (0.0–9.0), or null if AudioRecorded is false or wordCount < 10.
+  - strengths: 2–3 concrete strengths demonstrated by the learner.
+  - improvements: 2–3 specific areas that need improvement.
+  - nextSteps: 2–3 practical, actionable suggestions for improving future speaking performance.`;
 
-        const userMsg = `Edition: ${appState.edition}, Tier: ${level}, Context: ${context}, TopicCategory: "${topicCategory}", ImpromptuTask: "${prompt}", Style: "${style}", AudioRecorded: ${usedAudio}, WordCount: ${wordCount}, Transcript: "${transcript}"`;
+        const convoBlock = Array.isArray(conversationHistory) && conversationHistory.length > 0
+          ? `\nFull Multi-Turn Examiner Dialogue (${conversationHistory.length} turns: 1 initial + ${conversationHistory.length - 1} follow-ups):\n` +
+            conversationHistory.map((h, i) => `${i === 0 ? "Initial" : `Follow-Up ${i}`} Q: ${h.question}\nLearner A: ${h.answer}`).join("\n")
+          : "";
+
+        const userMsg = `Edition: ${appState.edition}, Tier: ${level}, Context: ${context}, TopicCategory: "${topicCategory}", ImpromptuTask: "${prompt}", Style: "${style}", AudioRecorded: ${usedAudio}, WordCount: ${wordCount}, LearnerCombinedTranscript: "${transcript}"${convoBlock}`;
 
         const payload = {
           contents: [{ parts: [{ text: userMsg }] }],
@@ -6162,24 +7040,38 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
       if (!usedAudio) improvements.push("Record with your microphone next time to unlock Pronunciation and Overall Band.");
       if (improvements.length === 0) improvements.push("Keep building rich examples and clear tone to push toward Band 8+.");
 
-      const nextSteps = [
-        schoolMode ? "Spin again and try to speak for 45+ seconds with a fun example!" : "Spin a new Speaking Style and aim for 100+ cohesive words with zero fillers.",
-        "Check Toolkit (26) for quick sentence starters."
-      ];
+      const nextSteps = [];
+      if (gameId === 2) {
+        nextSteps.push("Use the Opinion → Reason → Example rhythm on every follow-up question to keep your answers naturally developed.");
+      } else if (gameId === 3) {
+        nextSteps.push("In your Cue Card long turn, cover all four bullets chronologically, then use follow-ups to add deeper reflection.");
+      } else if (gameId === 4) {
+        nextSteps.push("Strengthen Think Tank debates by contrasting two viewpoints ('While it is true that..., on the other hand...') before concluding.");
+      } else if (isGenZEdition()) {
+        nextSteps.push("Spin another Gen-Z topic & dramatic style and aim for 90+ lively, well-linked words with vivid comic examples.");
+      } else if (schoolMode) {
+        nextSteps.push("Spin again and try to speak for 45+ seconds with a fun personal example!");
+      } else {
+        nextSteps.push("Spin a new Speaking Style and aim for 100+ cohesive words with zero hesitation fillers.");
+      }
+      if (!usedAudio) {
+        nextSteps.push("Switch on your microphone on your next round so Aria can assess live pronunciation, stress, and speaking rhythm.");
+      }
+      nextSteps.push("Explore the Speaking Toolkit (26 structures) to practise natural connectors and high-band transitions.");
 
       return {
         isOnTopic: true,
         topicCheckReason: topicCheck.reason,
         fcBand,
-        fcSummary: `Band ${fcBand} (${getBandTitle(fcBand)}): ${wordCount} words, ${fillerCount} filler(s), ${sophisticatedDiscourse.length} linker(s).`,
+        fcSummary: `Band ${fcBand} (${getBandTitle(fcBand)}): Delivered ${wordCount} on-topic words with ${sophisticatedDiscourse.length} linking phrase(s) and ${fillerCount} hesitation filler(s).`,
         lrBand,
-        lrSummary: `Band ${lrBand} (${getBandTitle(lrBand)}): ${Math.round(ttr * 100)}% word variety, ${advancedLexis.length} descriptive word(s).`,
+        lrSummary: `Band ${lrBand} (${getBandTitle(lrBand)}): ${Math.round(ttr * 100)}% lexical variety with ${advancedLexis.length} descriptive/less-common word(s).`,
         graBand,
-        graSummary: `Band ${graBand} (${getBandTitle(graBand)}): ${sentences.length} sentence(s), ${subordinateMarkers.length} complex clause(s), ${grammarErrorHits} error(s).`,
+        graSummary: `Band ${graBand} (${getBandTitle(graBand)}): Produced ${sentences.length} sentence(s), ${subordinateMarkers.length} complex clause marker(s), and ${grammarErrorHits} detected accuracy slip(s).`,
         prBand,
         prSummary: usedAudio
-          ? `Band ${prBand} (${getBandTitle(prBand)}): Assessed from live mic speech clarity & flow.`
-          : "Pending — requires live microphone audio.",
+          ? `Band ${prBand} (${getBandTitle(prBand)}): Estimated from live microphone speech rhythm, clarity, and phrasing.`
+          : "Pending — record with your microphone to unlock live pronunciation feedback.",
         overallBand,
         relevance: `On-Topic (${topicCheck.score}%)`,
         ideaDevelopment: wordCount >= Math.round(75 * lenScale) ? "Well Developed" : wordCount >= Math.round(35 * lenScale) ? "Moderate" : "Brief",
@@ -7222,9 +8114,9 @@ Before giving ANY band score, verify whether the learner's speech-to-text Transc
     const TUTORIAL_CHAPTERS = [
       {
         start: 0, end: 9,
-        title: "1. Choose Your Edition",
-        caption: "Switch between University Mode and School Mode anytime from the top bar.",
-        narration: "Welcome to SpeakFlow AI! First, pick University Mode for academic topics, or switch to School Mode for everyday school topics."
+        title: "1. Choose Your Segment",
+        caption: "Switch between University, School, and Gen-Z segments anytime from the top bar.",
+        narration: "Welcome to SpeakFlow AI! First, pick University Mode for academic topics, School Mode for everyday school practice, or Gen-Z Segment for hilarious Bangladesh and global viral topics."
       },
       {
         start: 9, end: 18,
